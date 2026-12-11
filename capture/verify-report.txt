@@ -1,0 +1,92 @@
+
+> ipoedge-worker@0.1.0 verify-captures
+> tsx scripts/verify-captures.ts
+
+captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
+   403       368  nse-home
+   200       695  nse-upcoming
+   200      4623  nse-current
+   200     16275  nse-detail
+   200      2913  nse-bid-details
+   403       397  nse-quote
+   200     22083  nse-historical
+   200     16806  bse-issues
+   200        99  investorgain-api
+   200    345010  investorgain-page
+   200    228435  ipowatch-gmp
+   200    139384  chittorgarh-dashboard
+   200    155988  chittorgarh-list82
+   200    243185  chittorgarh-detail1
+   200    275609  chittorgarh-detail2
+   200    332817  chittorgarh-detail3
+
+== NSE upcoming: 2 rows
+   closeDate            2/2  null   0%
+   exchanges            2/2  null   0%
+   gmp                  0/2  null 100%
+   issueSizeCr          0/2  null 100%
+   lotSize              0/2  null 100%
+   openDate             2/2  null   0%
+   priceBandHigh        2/2  null   0%
+   priceBandLow         2/2  null   0%
+   symbol               2/2  null   0%
+   type                 2/2  null   0%
+   sample: Alps Digital Devices Limited | Dasra Healthcare Limited
+
+== NSE current: 8 rows
+   closeDate            8/8  null   0%
+   exchanges            8/8  null   0%
+   gmp                  0/8  null 100%
+   issueSizeCr          0/8  null 100%
+   lotSize              0/8  null 100%
+   openDate             8/8  null   0%
+   priceBandHigh        8/8  null   0%
+   priceBandLow         8/8  null   0%
+   subscription         8/8  null   0%
+   symbol               8/8  null   0%
+   type                 8/8  null   0%
+   sample: InCred Holdings Limited | Veritas Finance Limited | Aditya Creative Ornaments Limited
+
+== NSE ipo-detail: fields found = openDate, closeDate, lotSize, faceValue
+   bid details (inside detail): {"qib":8.55,"nii":0.71,"retail":0.32,"employee":0.78,"total":0.27,"updatedAt":"2026-12-11T09:42:28.707Z"}
+
+== NSE bid-details endpoint: {"qib":3.3,"nii":0.65,"retail":0.18,"employee":0.4,"total":1.14,"updatedAt":"2026-12-11T09:42:28.707Z"}
+
+== NSE quote: {"lastPrice":null,"listingDate":null}
+
+== NSE historical earliest session: null
+
+== BSE issues: 0 rows
+   !! zero rows parsed
+
+== investorgain (JSON api): 0 rows
+   !! zero rows parsed
+
+== investorgain (HTML page): 0 rows
+   !! zero rows parsed
+
+== ipowatch: 20 rows
+   closeDate           20/20  null   0%
+   exchanges            4/20  null  80%
+   gmp                 20/20  null   0%
+   gmpUpdatedAt        20/20  null   0%
+   issueSizeCr          0/20  null 100%
+   lotSize              0/20  null 100%
+   openDate            20/20  null   0%
+   priceBandHigh       20/20  null   0%
+   priceBandLow         0/20  null 100%
+   symbol               0/20  null 100%
+   type                17/20  null  15%
+   sample: Atomberg Technologies | Oravel Stays (Oyo) | Govindah Nutrition
+
+== chittorgarh-dashboard.html: 19 IPO links (e.g. Hotel Polo Towers -> https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/)
+
+== chittorgarh-list82.html: 17 IPO links (e.g. Svatantra Microfin -> https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/)
+
+== chittorgarh detail 1: 10 fields; MISSING: openDate, closeDate, priceBandHigh, lotSize, leadManagers, lots, about, objectsOfIssue, promoters, rhpUrl
+
+== chittorgarh detail 2: 11 fields; MISSING: openDate, priceBandHigh, lotSize, leadManagers, lots, about, objectsOfIssue, promoters, rhpUrl
+
+== chittorgarh detail 3: 15 fields; MISSING: openDate, leadManagers, kpis, about, objectsOfIssue, promoters
+
+3 problem(s) found

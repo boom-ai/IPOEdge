@@ -1,0 +1,153 @@
+{
+  "capturedAt": "2026-12-11T09:42:15.054Z",
+  "node": "v20.20.2",
+  "entries": [
+    {
+      "name": "nse-home",
+      "file": "nse-home.html",
+      "url": "https://www.nseindia.com/",
+      "status": 403,
+      "bytes": 368,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "nse-upcoming",
+      "file": "nse-upcoming.json",
+      "url": "https://www.nseindia.com/api/all-upcoming-issues?category=ipo",
+      "status": 200,
+      "bytes": 695,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-current",
+      "file": "nse-current.json",
+      "url": "https://www.nseindia.com/api/ipo-current-issue",
+      "status": 200,
+      "bytes": 4623,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail",
+      "file": "nse-detail.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=INCRDFIN&series=EQ",
+      "status": 200,
+      "bytes": 16275,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-bid-details",
+      "file": "nse-bid-details.json",
+      "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=INCRDFIN&series=EQ",
+      "status": 200,
+      "bytes": 2913,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-quote",
+      "file": "nse-quote.json",
+      "url": "https://www.nseindia.com/api/quote-equity?symbol=INCRDFIN",
+      "status": 403,
+      "bytes": 397,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "nse-historical",
+      "file": "nse-historical.json",
+      "url": "https://www.nseindia.com/api/historical/cm/equity?symbol=RELIANCE&series=%5B%22EQ%22%5D&from=01-12-2026&to=11-12-2026",
+      "status": 200,
+      "bytes": 22083,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-issues",
+      "file": "bse-issues.html",
+      "url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p",
+      "status": 200,
+      "bytes": 16806,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "investorgain-api",
+      "file": "investorgain-api.json",
+      "url": "https://webnodejs.investorgain.com/cloud/report/data-read/331/1/12/2026/2026-27/0/all",
+      "status": 200,
+      "bytes": 99,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "investorgain-page",
+      "file": "investorgain-page.html",
+      "url": "https://www.investorgain.com/report/live-ipo-gmp/331/",
+      "status": 200,
+      "bytes": 345010,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ipowatch-gmp",
+      "file": "ipowatch-gmp.html",
+      "url": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
+      "status": 200,
+      "bytes": 228435,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-dashboard",
+      "file": "chittorgarh-dashboard.html",
+      "url": "https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
+      "status": 200,
+      "bytes": 139384,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-list82",
+      "file": "chittorgarh-list82.html",
+      "url": "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/",
+      "status": 200,
+      "bytes": 155988,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail1",
+      "file": "chittorgarh-detail1.html",
+      "url": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
+      "status": 200,
+      "bytes": 243185,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail2",
+      "file": "chittorgarh-detail2.html",
+      "url": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
+      "status": 200,
+      "bytes": 275609,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail3",
+      "file": "chittorgarh-detail3.html",
+      "url": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
+      "status": 200,
+      "bytes": 332817,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    }
+  ],
+  "nseCookieNames": [],
+  "nseSymbol": "INCRDFIN",
+  "chittorgarhLinksFound": 26
+}
