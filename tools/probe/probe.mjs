@@ -146,17 +146,11 @@ R.MUFG = {
     throw new Error('GetDetails returned no issues (either body variant)');
   },
   async explore() {
-    for (const u of ['https://in.mpms.mufg.com/Initial_Offer/public-issues.html', 'https://in.mpms.mufg.com/', 'https://in.mpms.mufg.com/Initial_Offer/IPO.aspx', 'https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails', 'https://linkintime.co.in/initial_offer/public-issues.html', 'https://web.in.mpms.mufg.com/Initial_Offer/public-issues.html', 'https://ipo.in.mpms.mufg.com/']) {
+    for (const u of ['https://in.mpms.mufg.com/Investor/PublicIssues', 'https://webnew.in.mpms.mufg.com/Investor/PublicIssues', 'https://in.mpms.mufg.com/Resources/MUFGIPO']) {
       const r = await tryGet(u, { headers: BROWSER_HDRS });
       if (!r) continue;
-      const srcs = [...r.text.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).filter((x) => !/jquery|bootstrap|google|cdn/i.test(x));
-      for (const s of srcs.slice(0, 8)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
-    }
-    for (const body of ['{"MODE":"1"}', '{"mode":"1"}', '{}', '']) {
-      await tryGet(`${this.base}/GetDetails`, { method: 'POST', headers: this.hdr(), body });
-    }
-    for (const m of ['GetCompanyList', 'GetIssueList', 'GetPublicIssues', 'BindCompany', 'GetCompanyDetails']) {
-      await tryGet(`${this.base}/${m}`, { method: 'POST', headers: this.hdr(), body: '{}' });
+      const srcs = [...r.text.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).filter((x) => !/jquery|bootstrap|google|cdn|wow|easing|waypoints|counterup|lightbox|gsap|Accessibility|owl|swiper|select2|sweetalert/i.test(x));
+      for (const s of srcs.slice(0, 10)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
     }
   },
   enc(token) { const k = Buffer.from('8080808080808080'); const c = createCipheriv('aes-128-cbc', k, k); return Buffer.concat([c.update(token, 'utf8'), c.final()]).toString('base64'); },
@@ -280,9 +274,11 @@ R.PURVA = {
   page: 'https://www.purvashare.com/investor-service/ipo-query',
   async list() {
     const r = await http(this.page);
-    const rows = [...stripComments(r.text).matchAll(/<option value="(\d+)"\s*>\s*([^<]+?)\s*<\/option>/g)].map((x) => ({ id: x[1], name: decodeHtml(x[2]) }));
-    if (!rows.length) throw new Error(`no options (HTTP ${r.status})`);
-    return rows;
+    if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
+    const html = stripComments(r.text);
+    if (!/<select[^>]*name=["']company_id["']/i.test(html) || !/csrfmiddlewaretoken/.test(html)) throw new Error('query form not found (HTTP 200)');
+    // An empty <select> is legitimate: Purva lists only currently active issues.
+    return [...html.matchAll(/<option value="(\d+)"\s*>\s*([^<]+?)\s*<\/option>/g)].map((x) => ({ id: x[1], name: decodeHtml(x[2]) }));
   },
   async explore() {
     const alt = ['https://www.purvashare.com/', 'https://purvashare.com/investor-service/ipo-query', 'https://www.purvashare.com/investor-service/ipo-query/', 'http://www.purvashare.com/investor-service/ipo-query', 'https://www.purvashare.com/investor-service/ipo-query-status', 'https://www.purvashare.com/investor-services/ipo-query'];
@@ -373,7 +369,7 @@ async function runOne(code, reg) {
   phase = 'list'; dumpCode = code;
   try {
     issues = await reg.list();
-    row.list = issues.length ? 'PASS' : 'FAIL';
+    row.list = issues.length ? 'PASS' : 'PASS(empty list)';
     row.issues = issues.length;
   } catch (e) {
     row.note = redact(`list: ${e.cause?.code || e.message}`).slice(0, 90);
@@ -407,5 +403,5 @@ console.log(line(Object.fromEntries(cols.map((c) => [c, c]))));
 console.log(w.map((n) => '-'.repeat(n)).join('-+-'));
 rows.forEach((r) => console.log(line(r)));
 try { writeFileSync(process.env.PROBE_JSON || 'probe-results.json', JSON.stringify({ at: new Date().toISOString(), pan: PAN_OK ? mask(PAN) : null, rows }, null, 2)); } catch { /* read-only fs */ }
-const listFails = rows.filter((r) => r.list !== 'PASS').length;
+const listFails = rows.filter((r) => !r.list.startsWith('PASS')).length;
 if (process.env.PROBE_STRICT && listFails) process.exit(1);
