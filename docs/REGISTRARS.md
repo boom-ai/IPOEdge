@@ -45,4 +45,4 @@ Unit-test fixtures are labelled REAL-FIXTURE (copied from an OSS project's tests
 
 ## Verification
 `PROBE_PAN=<your PAN> node tools/probe/probe.mjs` (Node 20) from an Indian-reachable runner. Prints a pass/fail table (PAN masked, bodies never printed) and writes `probe-results.json`. After a registrar passes, set its `verified = true`.
-For MUFG the probe reports which token variant (aes/raw) was accepted; drop the other from `MufgClient`.
+`PROBE_DUMP=1` additionally saves raw list/page/bundle responses (never PAN checks) under `probe-dump/`. MUFG's check uses the new form POST with an AES-encrypted PAN (no token step any more).
