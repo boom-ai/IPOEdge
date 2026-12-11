@@ -1,0 +1,1 @@
+https://webnew.in.mpms.mufg.com POST dummy-PAN -> HTTP 200 ctype=text/html; charset=utf-8 len=99440 body-starts="<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <meta charset=\"utf-8\" /"
