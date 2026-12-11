@@ -1,3 +1,4 @@
+import type { HistDoc } from "./history";
 import type { Health, HealthSource, IpoDetail, IpoSummary, SourceName, SourceRecord } from "./types";
 
 export const KEYS = {
@@ -7,6 +8,7 @@ export const KEYS = {
   src: (n: SourceName) => `src:${n}`,
   idMap: "idmap",
   ids: "ipos:ids",
+  history: (year: number) => `history:${year}`,
 } as const;
 
 export interface IndexDoc { updatedAt: string; ipos: IpoSummary[] }
@@ -53,6 +55,9 @@ export const writeIpo = (kv: KVNamespace, d: IpoDetail) => putIfChanged(kv, KEYS
 export const writeSrc = (kv: KVNamespace, n: SourceName, d: SrcDoc) => putIfChanged(kv, KEYS.src(n), d);
 export const writeHealth = (kv: KVNamespace, h: HealthSource[], now = new Date()) => putIfChanged(kv, KEYS.health, h, 30 * 60_000, now);
 export const writeIdMap = (kv: KVNamespace, m: Record<string, string>) => putIfChanged(kv, KEYS.idMap, m);
+export const readHistory = (kv: KVNamespace, year: number) => getJson<HistDoc>(kv, KEYS.history(year));
+/** One KV write per changed year doc (timestamp-only changes are skipped). */
+export const writeHistory = (kv: KVNamespace, d: HistDoc) => putIfChanged(kv, KEYS.history(d.year), d);
 export const readIds = async (kv: KVNamespace) => (await getJson<string[]>(kv, KEYS.ids)) ?? [];
 export const writeIds = (kv: KVNamespace, ids: string[]) => putIfChanged(kv, KEYS.ids, ids);
 export const deleteIpo = (kv: KVNamespace, id: string) => kv.delete(KEYS.ipo(id));

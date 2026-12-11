@@ -81,6 +81,19 @@ export function parseDateRange(input: unknown, now: Date): [string | null, strin
     const one = parseDate(input, now);
     return [one, null];
   }
+  // "17 to 21 Dec, 2026": the open day has neither month nor year; borrow them from the close part.
+  if (/^\d{1,2}(?:st|nd|rd|th)?$/.test(parts[0])) {
+    const close = parseDate(parts[1], now);
+    if (!close) return [null, null];
+    const [y, m] = close.split("-").map(Number);
+    const day = parseInt(parts[0], 10);
+    let open = valid(y, m, day) ? ymd(y, m, day) : null;
+    if (open && open > close) {                                   // range crosses a month boundary
+      const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1;
+      open = valid(py, pm, day) ? ymd(py, pm, day) : null;
+    }
+    return [open, close];
+  }
   const closeYear = parts[1].match(/\d{4}/)?.[0];
   // "11 Dec - 15 Dec 2026": open inherits the close year (and rolls back one year if it would be after close).
   let open = parseDate(parts[0], now);

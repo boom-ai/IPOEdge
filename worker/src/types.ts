@@ -37,13 +37,38 @@ export interface IpoSummary {
 export type LotCategory = "RETAIL" | "S_HNI" | "B_HNI";
 export interface LotRow { category: LotCategory; minLots: number; maxLots: number; shares: number; amount: number }
 export interface ReservationRow { category: string; percent: number }
-export interface SubscriptionByDay { date: string; total: number | null; qib: number | null; nii: number | null; retail: number | null }
+export interface SubscriptionByDay {
+  date: string; total: number | null; qib: number | null; nii: number | null; bnii: number | null; snii: number | null;
+  retail: number | null; employee: number | null; shareholder: number | null;
+}
+export type SubCategoryCode =
+  | "QIB" | "QIB_EX_ANCHOR" | "NII" | "BNII" | "SNII" | "RETAIL" | "EMPLOYEE" | "SHAREHOLDER" | "POLICYHOLDER" | "ANCHOR" | "TOTAL";
+export interface SubscriptionCategory {
+  category: SubCategoryCode;
+  times: number | null; sharesOffered: number | null; sharesBid: number | null;
+  applications: number | null; amountCr: number | null;
+}
+export type SubscriptionSource = "NSE" | "BSE" | "COMBINED" | "AGGREGATOR";
 export interface Subscription {
   updatedAt: string | null;
   total: number | null; qib: number | null; nii: number | null; bnii: number | null; snii: number | null;
-  retail: number | null; employee: number | null; shareholder: number | null;
+  retail: number | null; employee: number | null; shareholder: number | null; policyholder: number | null;
+  categories: SubscriptionCategory[];
   byDay: SubscriptionByDay[];
   applications: number | null;
+  source: SubscriptionSource | null;
+}
+
+/** One past IPO (contract v2 GET /v1/history). */
+export interface HistoryIpo {
+  id: string; name: string; type: IpoType; exchanges: string[]; symbol: string | null; logoUrl: string | null;
+  openDate: string | null; closeDate: string | null; listingDate: string | null;
+  issuePrice: number | null; issueSizeCr: number | null; lotSize: number | null;
+  subscriptionTotal: number | null; qib: number | null; nii: number | null; retail: number | null;
+  gmpAtListing: number | null;
+  listingOpen: number | null; listingClose: number | null; listingGainPercent: number | null;
+  currentPrice: number | null; currentGainPercent: number | null;
+  registrar: Registrar | null;
 }
 export interface FinancialRow {
   period: string; revenueCr: number | null; patCr: number | null; assetsCr: number | null;
@@ -80,7 +105,7 @@ export interface Health { ok: true; sources: HealthSource[] }
 // ---------------------------------------------------------------------------
 // Internal (not part of the HTTP contract)
 // ---------------------------------------------------------------------------
-export type SourceName = "nse" | "nsedetail" | "bse" | "investorgain" | "ipowatch" | "chittorgarh" | "nsequote";
+export type SourceName = "nse" | "nsedetail" | "bse" | "investorgain" | "ipowatch" | "chittorgarh" | "chsub" | "nsequote";
 
 /** Partial, source-level facts about one IPO. Absent / null = this source does not know. */
 export interface Fields {
@@ -96,7 +121,10 @@ export interface Fields {
   issueSizeCr?: number | null;
   gmp?: number | null;
   gmpUpdatedAt?: string | null;
-  subscription?: Partial<Omit<Subscription, "byDay">> | null;
+  subscription?: Partial<Subscription> | null;
+  /** GMP on listing day as shown by an aggregator (history only). */
+  gmpAtListing?: number | null;
+  listingClose?: number | null;
   listingPrice?: number | null;
   currentPrice?: number | null;
   registrarName?: string | null;

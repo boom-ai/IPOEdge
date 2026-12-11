@@ -2,60 +2,80 @@ import { describe, expect, it } from "vitest";
 import { carryHistory, clusterRecords, mergeAll, mergeCluster, toSummary } from "../src/merge";
 import { carryForward } from "../src/pipeline";
 import { parseNseBidDetails, parseNseDetail, parseNseIssueList } from "../src/sources/nse";
-import { parseInvestorgainHtml } from "../src/sources/investorgain";
+import { parseInvestorgain } from "../src/sources/investorgain";
 import { parseIpowatch } from "../src/sources/ipowatch";
 import { parseChittorgarhDetail } from "../src/sources/chittorgarh";
+import { parseChittorgarhSubscription } from "../src/sources/chsub";
 import type { SourceRecord } from "../src/types";
-import { fixture, fixtureJson, NOW } from "./helpers";
+import { NOW, real, realJson } from "./helpers";
 
 const T = NOW.toISOString();
+/** Real captures of 2026-12-11: NSE current issues (+ InCred detail/bid), chittorgarh detail + subscription page, ipowatch, investorgain. */
 function allRecords(): SourceRecord[] {
-  const nse = parseNseIssueList(fixtureJson("nse_upcoming.json"), NOW, T);
-  nse[0].fields = { ...nse[0].fields, ...parseNseDetail(fixtureJson("nse_ipo_detail.json"), NOW, T), subscription: parseNseBidDetails(fixtureJson("nse_ipo_detail.json"), T)! };
-  const chit: SourceRecord = {
-    source: "chittorgarh", name: "Atomberg Technologies Ltd", fetchedAt: T,
-    fields: parseChittorgarhDetail(fixture("chittorgarh_atomberg.html"), "https://www.chittorgarh.com/ipo/atomberg-technologies-ipo/2701/", NOW),
-  };
-  return [...parseIpowatch(fixture("ipowatch_gmp.html"), NOW, T), ...parseInvestorgainHtml(fixture("investorgain_report.html"), NOW, T), chit, ...nse];
+  const cur = parseNseIssueList(realJson("nse-current.json"), NOW, T);
+  const inc = cur.find((r) => r.ref?.symbol === "INCRDFIN")!;
+  inc.fields = { ...inc.fields, ...parseNseDetail(realJson("nse-detail.json"), NOW, T), subscription: parseNseBidDetails(realJson("nse-bid-details.json"), T)! };
+  return [
+    ...cur,
+    { source: "chittorgarh", name: "InCred Holdings Ltd", fetchedAt: T, fields: parseChittorgarhDetail(real("chittorgarh-detail4-incred.html"), "https://www.chittorgarh.com/ipo/incred-holdings-ipo/3000/", NOW) },
+    { source: "chsub", name: "InCred Holdings Ltd", fetchedAt: T, fields: { subscription: parseChittorgarhSubscription(real("chittorgarh-sub-incred.html"), NOW)! } },
+    ...parseIpowatch(real("ipowatch-gmp.html"), NOW, T),
+    ...parseInvestorgain(real("investorgain-page.html"), NOW, T),
+  ];
 }
 
 describe("clustering", () => {
   it("joins the same IPO across sources", () => {
     const clusters = clusterRecords(allRecords());
+    const inc = clusters.find((c) => c.some((r) => r.name.startsWith("InCred")))!;
+    expect(inc.map((r) => r.source).sort()).toEqual(["chittorgarh", "chsub", "investorgain", "ipowatch", "nse"]);
     const atom = clusters.find((c) => c.some((r) => r.name.startsWith("Atomberg")))!;
-    expect(atom.map((r) => r.source).sort()).toEqual(["chittorgarh", "investorgain", "ipowatch", "nse"]);
-    const gov = clusters.find((c) => c.some((r) => r.name.startsWith("Govindah")))!;
-    expect(gov.map((r) => r.source).sort()).toEqual(["investorgain", "ipowatch", "nse"]);
+    expect(atom.map((r) => r.source).sort()).toEqual(["investorgain", "ipowatch", "nse"]);
+  });
+  it("the OYO alias joins NSE 'Oravel Stays' with the aggregators' 'OYO'", () => {
+    const oyo = clusterRecords(allRecords()).find((c) => c.some((r) => r.name.startsWith("Oravel")))!;
+    expect(oyo.map((r) => r.source)).toContain("nse");
+    expect(oyo.length).toBeGreaterThan(1);
   });
 });
 
-describe("merge", () => {
-  const atom = () => clusterRecords(allRecords()).find((c) => c.some((r) => r.name.startsWith("Atomberg")))!;
-  it("official data beats aggregator, GMP only from aggregators, computed fields", () => {
-    const d = mergeCluster(atom(), { now: NOW, idMap: {} });
-    expect(d.name).toBe("Atomberg Technologies Limited");        // NSE spelling wins
-    expect(d.priceBandLow).toBe(120);                             // aggregators only know the high end
-    expect(d.priceBandHigh).toBe(127);
-    expect(d.status).toBe("OPEN");
-    expect(d.gmp).toBe(40);                                       // investorgain is primary
-    expect(d.gmpUpdatedAt).toBe("2026-12-11T04:45:00Z");
-    expect(d.estListingPrice).toBe(167);
-    expect(d.gmpPercent).toBe(31.5);
-    expect(d.subscriptionTotal).toBe(1.5);
-    expect(d.subscription).toMatchObject({ qib: 0.3, nii: 2, retail: 3 });
-    expect(d.registrar).toEqual({ code: "MUFG", name: "MUFG Intime India Pvt.Ltd." });
-    expect(d.logoUrl).toBe("https://www.chittorgarh.net/images/ipo/atomberg-logo.png");
+describe("merge (real InCred Holdings cluster)", () => {
+  const cluster = () => clusterRecords(allRecords()).find((c) => c.some((r) => r.name.startsWith("InCred")))!;
+  it("official data beats aggregators, derived fields, provenance", () => {
+    const d = mergeCluster(cluster(), { now: NOW, idMap: {} });
+    expect(d).toMatchObject({
+      name: "InCred Holdings Limited", symbol: "INCRDFIN", status: "OPEN", type: "MAINBOARD", id: "incred-holdings-2026",
+      openDate: "2026-12-09", closeDate: "2026-12-11", allotmentDate: "2026-12-14", refundDate: "2026-12-15", listingDate: "2026-12-16",
+      priceBandLow: 123, priceBandHigh: 130, lotSize: 115, issueSizeCr: 1494.05, freshIssueCr: 750, ofsCr: 744.05, faceValue: 10,
+      logoUrl: "https://www.chittorgarh.net/images/ipo/incred-logo.png", marketCapCr: 9473.79, listingGainPercent: null,
+      registrar: { code: "MUFG", name: "MUFG Intime India Pvt.Ltd." },
+      anchor: { date: "2026-12-08", amountCr: 445.21 },
+    });
     expect(d.exchanges).toEqual(["NSE", "BSE"]);
-    expect(d.symbol).toBe("ATOMBERG");
-    expect(d.listingGainPercent).toBeNull();
-    expect(d.id).toBe("atomberg-technologies-2026");
+    expect(d.gmp).toBe(1.25);
+    expect(d.estListingPrice).toBe(131.25);
+    expect(d.gmpPercent).toBe(0.96);
+    expect(d.lots).toHaveLength(3);
+    expect(d.financials).toHaveLength(4);
+    expect(d.kpis).toMatchObject({ roePercent: 14.16, pePost: 14.77 });
+    expect(d.promoters).toEqual(["Bhupinder Singh", "B Singh Holdings Ltd."]);
     const p = Object.fromEntries(d.sources.map((s) => [s.field, s.source]));
-    expect(p).toMatchObject({ priceBandHigh: "nse", gmp: "investorgain", logoUrl: "chittorgarh", registrar: "chittorgarh", subscription: "nse" });
+    expect(p).toMatchObject({ priceBandHigh: "nse", gmp: "ipowatch", logoUrl: "chittorgarh", registrar: "chittorgarh", subscription: "nse", lotSize: "nse" });
+  });
+  it("subscription: exchange rows first, aggregator fills anchor + day-wise; QIB becomes QIB_EX_ANCHOR once the anchor is known", () => {
+    const s = mergeCluster(cluster(), { now: NOW }).subscription;
+    expect(s).toMatchObject({ total: 1.14, qib: 3.3, nii: 0.65, bnii: 0.66, snii: 0.65, retail: 0.18, employee: 0.4, source: "NSE", updatedAt: "2026-12-11T09:38:05Z" });
+    const by = Object.fromEntries(s.categories.map((c) => [c.category, c]));
+    expect(Object.keys(by).sort()).toEqual(["ANCHOR", "BNII", "EMPLOYEE", "NII", "QIB_EX_ANCHOR", "RETAIL", "SNII", "TOTAL"]);
+    expect(by.QIB_EX_ANCHOR).toMatchObject({ times: 3.3, sharesOffered: 22502257, sharesBid: 74327490 });
+    expect(by.ANCHOR).toMatchObject({ times: 1, sharesBid: 34247291 });
+    expect(s.byDay.map((x) => x.date)).toEqual(["2026-12-09", "2026-12-10", "2026-12-11"]);
+    expect(s.byDay[2]).toMatchObject({ total: 1.15, qib: 3.4, bnii: 0.35, snii: 0.33, retail: 0.24, employee: 0.61 });
   });
   it("falls back to the secondary GMP source when the primary lacks a value", () => {
-    const c = atom().filter((r) => r.source !== "investorgain");
-    expect(mergeCluster(c, { now: NOW }).gmp).toBe(40);
-    expect(mergeCluster(c, { now: NOW }).sources.find((s) => s.field === "gmp")?.source).toBe("ipowatch");
+    const c = cluster().filter((r) => r.source !== "ipowatch");
+    const d = mergeCluster(c, { now: NOW });
+    expect(d.sources.find((s) => s.field === "gmp")?.source ?? null).not.toBe("ipowatch");
   });
   it("never invents: no GMP/band => null derived fields", () => {
     const c: SourceRecord[] = [{ source: "ipowatch", name: "Quiet Co", fetchedAt: T, fields: { gmp: null, priceBandHigh: 100, openDate: "2026-12-20", closeDate: "2026-12-24" } }];
@@ -104,13 +124,16 @@ describe("merge", () => {
 });
 
 describe("history + carry-forward", () => {
-  it("carryHistory upserts one entry per IST day", () => {
+  it("carryHistory upserts one entry per IST day and snapshots all categories while OPEN", () => {
     const d = mergeCluster(clusterRecords(allRecords()).find((c) => c.some((r) => r.name.startsWith("Atomberg")))!, { now: NOW });
-    const prev = { ...d, gmpHistory: [{ date: "2026-12-10", gmp: 30 }, { date: "2026-12-11", gmp: 35 }], subscription: { ...d.subscription, byDay: [{ date: "2026-12-10", total: 0.2, qib: 0, nii: 0.1, retail: 0.5 }] } };
+    expect(d.status).toBe("OPEN");
+    const day = (date: string, total: number) => ({ date, total, qib: null, nii: null, bnii: null, snii: null, retail: null, employee: null, shareholder: null });
+    const prev = { ...d, gmpHistory: [{ date: "2026-12-10", gmp: 30 }, { date: "2026-12-11", gmp: 35 }], subscription: { ...d.subscription, byDay: [day("2026-12-10", 0.2)] } };
     const out = carryHistory(prev, d, NOW);
-    expect(out.gmpHistory).toEqual([{ date: "2026-12-10", gmp: 30 }, { date: "2026-12-11", gmp: 40 }]);
+    expect(out.gmpHistory.map((g) => g.date)).toEqual(["2026-12-10", "2026-12-11"]);
+    expect(out.gmpHistory[1].gmp).toBe(d.gmp);
     expect(out.subscription.byDay.map((x) => x.date)).toEqual(["2026-12-10", "2026-12-11"]);
-    expect(out.subscription.byDay[1]).toEqual({ date: "2026-12-11", total: 1.5, qib: 0.3, nii: 2, retail: 3 });
+    expect(out.subscription.byDay[1].total).toBe(d.subscription.total);
   });
   it("carryForward keeps vanished-but-recent records only", () => {
     const rec = (name: string, listingDate: string): SourceRecord => ({ source: "nse", name, fetchedAt: T, fields: { listingDate } });

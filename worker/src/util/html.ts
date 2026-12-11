@@ -1,4 +1,9 @@
-const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rupee: "₹" };
+const ENT: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rupee: "₹",
+  lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", ndash: "–", minus: "−", mdash: "—", hellip: "…", bull: "•", middot: "·",
+  eacute: "é", egrave: "è", agrave: "à", aacute: "á", uacute: "ú", iacute: "í", oacute: "ó", ouml: "ö", uuml: "ü", auml: "ä", ntilde: "ñ", ccedil: "ç",
+  reg: "®", copy: "©", trade: "™", deg: "°", times: "×", plusmn: "±", laquo: "«", raquo: "»",
+};
 
 export function decodeEntities(s: string): string {
   return s

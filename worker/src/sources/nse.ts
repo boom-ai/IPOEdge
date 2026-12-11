@@ -1,6 +1,6 @@
 import { BROWSER_UA, MAX_NSE_DETAIL } from "../config";
-import { addDays, istDate, parseDate, parseDateRange } from "../util/dates";
-import type { Exchange, Fields, SourceRecord, SourceResult, Subscription } from "../types";
+import { addDays, istDate, parseDate, parseDateRange, parseIstDateTime } from "../util/dates";
+import type { Exchange, Fields, SourceRecord, SourceResult, SubCategoryCode, Subscription, SubscriptionCategory, SubscriptionSource } from "../types";
 import { BudgetExceeded, getJson, fetchWithTimeout, setCookies, type SourceCtx } from "../util/http";
 import { parseCrore, parseNumber, parsePriceBand, round2 } from "../util/num";
 import { cleanDisplayName } from "../util/names";
@@ -36,6 +36,8 @@ export function parseNseIssueList(json: unknown, now: Date, fetchedAt: string): 
     const rawName = str(first(o, "companyName", "company", "name", "issuerName"));
     if (!rawName) continue;
     const series = (str(first(o, "series")) ?? "").toUpperCase();
+    // The current-issue feed also lists debt issues (NCDs: series DEBT / segment Debt); they are not IPOs.
+    if (/^(DEBT|GS|TB|SG)$/.test(series) || /^debt$/i.test(str(first(o, "segment")) ?? "")) continue;
     const symbol = str(first(o, "symbol"));
     const isSme = series === "SME" || series === "SM" || /\bsme\b/i.test(str(first(o, "issueType", "category")) ?? "") || /\bsme\b/i.test(rawName);
     const { name } = cleanDisplayName(rawName);
@@ -53,13 +55,34 @@ export function parseNseIssueList(json: unknown, now: Date, fetchedAt: string): 
       openDate, closeDate,
       priceBandLow: band.low, priceBandHigh: band.high,
       lotSize: lot,
+      // "issueSize" is a share count (NOT crore); parseCrore refuses it, so this stays null unless NSE adds a Cr figure.
       issueSizeCr: parseCrore(str(first(o, "issueSize"))),
     };
-    const times = parseNumber(first(o, "noOfTime", "noOfTimes", "subscriptionTimes"));
-    if (times !== null) fields.subscription = { total: round2(times), updatedAt: fetchedAt };
+    // Total row. "...cons" keys are the consolidated (NSE + BSE) figures; plain keys are NSE-only.
+    const consTimes = parseNumber(first(o, "noOfTotalMeantcons"));
+    const nseTimes = parseNumber(first(o, "noOfTime", "noOfTimes", "subscriptionTimes"));
+    const times = consTimes ?? nseTimes;
+    if (times !== null) {
+      const cons = consTimes !== null;
+      const offered = parseNumber(first(o, cons ? "noOfShareOfferedcons" : "noOfSharesOffered", "noOfSharesOffered"));
+      const bid = parseNumber(first(o, cons ? "noOfSharesBidcons" : "noOfsharesBid", "noOfsharesBid"));
+      fields.subscription = {
+        total: round2(times), updatedAt: fetchedAt, source: cons ? "COMBINED" : "NSE",
+        categories: [{ category: "TOTAL", times: round2(times), sharesOffered: offered, sharesBid: bid, applications: null, amountCr: null }],
+      };
+    }
     out.push({ source: "nse", name, fetchedAt, fields, ref: { ...(symbol ? { symbol } : {}), series: series || (isSme ? "SME" : "EQ") } });
   }
   return out;
+}
+
+const LEGAL_SUFFIX = "(?:Limited|Ltd\\.?|LLP|Pvt\\.?\\s*Ltd\\.?|Private\\s+Limited|Inc\\.?)";
+/** "A Limited, B Private Limited and C Limited" -> ["A Limited","B Private Limited","C Limited"] (names may contain "and"). */
+export function splitCompanyList(text: string | null): string[] {
+  if (!text) return [];
+  const t = text.replace(/\s+/g, " ").trim();
+  const parts = t.split(new RegExp(`(?<=${LEGAL_SUFFIX})\\s*(?:,\\s*(?:and\\s+)?|\\s+and\\s+)`, "i"));
+  return parts.map((p) => p.trim().replace(/[.,;]+$/g, "")).filter(Boolean);
 }
 
 /** Walk any JSON and collect {label -> value} for {title|label|name|key|heading: ..., value|data: ...} pairs. */
@@ -84,23 +107,82 @@ function lv(m: Map<string, string>, ...needles: RegExp[]): string | null {
   return null;
 }
 
+const UNIT_TO_CR: Record<string, number> = { crore: 1, cr: 1, million: 0.1, billion: 100, lakh: 0.01, lakhs: 0.01 };
+function amountCr(text: string, re: RegExp): number | null {
+  const m = text.match(re);
+  if (!m) return null;
+  const n = parseNumber(m[1]);
+  const unit = UNIT_TO_CR[m[2].toLowerCase()];
+  return n !== null && unit !== undefined ? round2(n * unit) : null;
+}
+const sharesOf = (text: string, re: RegExp): number | null => { const m = text.match(re); return m ? parseNumber(m[1]) : null; };
+
+/**
+ * NSE's "Issue Size" label is prose ("Fresh issue aggregating up to Rs. 7,500 million and Offer for Sale of up to
+ * 57,234,563 Equity Shares ... Anchor Investor Portion of 3,42,47,291 Equity Shares"). Amounts in Rs. are converted exactly;
+ * a share count is converted at the UPPER price-band price (a derived figure, flagged in docs/DATA_SOURCES.md).
+ */
+export function parseNseIssueSize(text: string | null, priceHigh: number | null): { freshIssueCr: number | null; ofsCr: number | null; issueSizeCr: number | null; anchorShares: number | null } {
+  const none = { freshIssueCr: null, ofsCr: null, issueSizeCr: null, anchorShares: null };
+  if (!text) return none;
+  const AMT = "Rs\\.?\\s*([\\d,]+(?:\\.\\d+)?)\\s*(million|crore|cr|lakhs?|billion)";
+  let fresh = amountCr(text, new RegExp(`fresh\\s+issue[^.]*?${AMT}`, "i"));
+  if (fresh === null) {
+    const n = sharesOf(text, /fresh\s+issue\s+of\s+(?:up\s*to\s+)?([\d,]+)\s+equity\s+shares/i);
+    if (n !== null && priceHigh) fresh = round2((n * priceHigh) / 1e7);
+  }
+  // OFS: prefer the share count adjacent to the phrase; a Rs. amount only when it directly follows it
+  // (a later "Eligible Employee Reservation ... Rs. 100 million" must not be mistaken for the OFS size).
+  let ofs: number | null = null;
+  const ofsShares = sharesOf(text, /offer\s+for\s+sale\s+of\s+(?:up\s*to\s+)?([\d,]+)\s+equity\s+shares/i);
+  if (ofsShares !== null && priceHigh) ofs = round2((ofsShares * priceHigh) / 1e7);
+  if (ofs === null) ofs = amountCr(text, new RegExp(`offer\\s+for\\s+sale\\s+(?:of\\s+)?(?:aggregating\\s+)?(?:up\\s*to\\s+)?${AMT}`, "i"));
+  const anchorShares = sharesOf(text, /anchor\s+investor\s+portion\s+of\s+([\d,]+)\s+equity\s+shares/i);
+  const total = fresh !== null || ofs !== null ? round2((fresh ?? 0) + (ofs ?? 0)) : null;
+  return { freshIssueCr: fresh, ofsCr: ofs, issueSizeCr: total, anchorShares };
+}
+
+/** The label/value rows of ipo-detail (issueInfo.dataList); falls back to a generic walk for unknown shapes. */
+function detailLabels(json: unknown): Map<string, string> {
+  const list = isObj(json) && isObj(json.issueInfo) && Array.isArray(json.issueInfo.dataList) ? json.issueInfo.dataList : null;
+  if (!list) return collectLabelValues(json);
+  const m = new Map<string, string>();
+  for (const row of list) {
+    if (!isObj(row)) continue;
+    const t = str(row.title), v = str(row.value);
+    if (t && v !== null) m.set(t.toLowerCase(), v.replace(/^"|"$/g, "").trim());
+  }
+  return m;
+}
+
 /** ipo-detail?symbol=X&series=Y */
 export function parseNseDetail(json: unknown, now: Date, fetchedAt: string): Fields {
-  const m = collectLabelValues(json);
+  const m = detailLabels(json);
   const f: Fields = {};
-  const [pOpen, pClose] = parseDateRange(lv(m, /issue\s*period/), now);
+  const [pOpen, pClose] = parseDateRange(lv(m, /^issue\s*period/), now);
   f.openDate = pOpen ?? parseDate(lv(m, /^(issue\s*)?(start|open)/), now);
   f.closeDate = pClose ?? parseDate(lv(m, /^(issue\s*)?(end|close)/), now);
-  const band = parsePriceBand(lv(m, /price\s*band|issue\s*price/));
+  const band = parsePriceBand(lv(m, /^price\s*(band|range)|^issue\s*price$/));
   f.priceBandLow = band.low; f.priceBandHigh = band.high;
-  f.lotSize = parseNumber(lv(m, /market\s*lot|lot\s*size|minimum\s*order\s*quantity|min.*order.*qty/));
-  f.faceValue = parseNumber(lv(m, /face\s*value/));
-  f.allotmentDate = parseDate(lv(m, /(basis\s*of\s*)?allotment/), now);
-  f.refundDate = parseDate(lv(m, /refund/), now);
-  f.creditDate = parseDate(lv(m, /credit/), now);
-  f.listingDate = parseDate(lv(m, /listing\s*date|^listing$|date\s*of\s*listing/), now);
-  const size = lv(m, /issue\s*size/);
-  f.issueSizeCr = parseCrore(size);
+  f.lotSize = parseNumber(lv(m, /^bid\s*lot|^market\s*lot|^lot\s*size|^minimum\s*order\s*quantity/));
+  f.faceValue = parseNumber(lv(m, /^face\s*value/));
+  f.allotmentDate = parseDate(lv(m, /^(date of )?(basis of )?allotment/), now);
+  f.refundDate = parseDate(lv(m, /^(date of )?(initiation of )?refund/), now);
+  f.creditDate = parseDate(lv(m, /^(date of )?credit/), now);
+  f.listingDate = parseDate(lv(m, /^listing\s*date|^listing$|^date\s*of\s*listing/), now);
+  const size = parseNseIssueSize(lv(m, /^issue\s*size/), band.high);
+  f.issueSizeCr = parseCrore(lv(m, /^issue\s*size/)) ?? size.issueSizeCr;
+  f.freshIssueCr = size.freshIssueCr; f.ofsCr = size.ofsCr;
+  const symbol = lv(m, /^symbol$/);
+  if (symbol) f.symbol = symbol;
+  const reg = lv(m, /^name of the registrar/);
+  if (reg) f.registrarName = reg;
+  const lms = splitCompanyList(lv(m, /^book running lead managers?|^lead managers?/));
+  if (lms.length) f.leadManagers = lms;
+  const rhp = lv(m, /^red herring prospectus$/);
+  if (rhp && /^https?:\/\//i.test(rhp)) f.rhpUrl = rhp;
+  const drhp = lv(m, /^draft red herring prospectus$/);
+  if (drhp && /^https?:\/\//i.test(drhp)) f.drhpUrl = drhp;
   return stripUndefinedNull(f);
 }
 
@@ -110,19 +192,90 @@ function stripUndefinedNull(f: Fields): Fields {
   return out;
 }
 
-const BID_CATEGORIES: [RegExp, keyof Subscription][] = [
-  [/qualified|\bqib\b/i, "qib"],
-  [/retail|\brii\b/i, "retail"],
-  [/employee/i, "employee"],
-  [/shareholder/i, "shareholder"],
-  [/(above|more than|>)\s*(rs\.?|₹)?\s*10\s*(lakh|l)|b-?nii|bnii/i, "bnii"],
-  [/(up\s*to|below|<)\s*(rs\.?|₹)?\s*10\s*(lakh|l)|s-?nii|snii/i, "snii"],
-  [/non[\s-]*institutional|\bnii\b/i, "nii"],
-  [/^total|total$|\btotal\b/i, "total"],
-];
+// ---------------------------------------------------------------------------
+// Subscription by category (ipo-detail.activeCat / ipo-detail.bidDetails / ipo-bid-details)
+// ---------------------------------------------------------------------------
+type ScalarKey = "total" | "qib" | "nii" | "bnii" | "snii" | "retail" | "employee" | "shareholder" | "policyholder";
+const CAT_SCALAR: Partial<Record<SubCategoryCode, ScalarKey>> = {
+  TOTAL: "total", QIB: "qib", NII: "nii", BNII: "bnii", SNII: "snii", RETAIL: "retail",
+  EMPLOYEE: "employee", SHAREHOLDER: "shareholder", POLICYHOLDER: "policyholder",
+};
 
-/** Bid details (rows with category / shares offered / shares bid / times). */
+/** Maps an NSE category label to the contract category. Rows that are sub-splits (FII, cut-off, corporates, ...) -> null. */
+export function nseCategory(label: string, srNo: string | null): SubCategoryCode | null {
+  const sr = (srNo ?? "").trim();
+  if (sr && !/^\d+(\.\d+)?$/.test(sr)) return null;           // "1(a)", "2.1(b)", "3(a)" are sub-splits
+  const l = label.toLowerCase();
+  if (/^total\b/.test(l)) return "TOTAL";
+  if (/anchor/.test(l)) return "ANCHOR";
+  if (/qualified|\bqibs?\b/.test(l)) return "QIB";
+  if (/non[\s-]*institutional/.test(l)) {
+    if (/more than ten lakh|above\s*(rs\.?|₹)?\s*10\s*l|>\s*10\s*l/.test(l)) return "BNII";
+    if (/two lakh|2\s*lakh|upto ten lakh|up to ten lakh/.test(l)) return "SNII";
+    return "NII";
+  }
+  if (/retail|\brii/.test(l)) return "RETAIL";
+  if (/employee/.test(l)) return "EMPLOYEE";
+  if (/shareholder/.test(l)) return "SHAREHOLDER";
+  if (/policy\s*holder/.test(l)) return "POLICYHOLDER";
+  return null;
+}
+
+function rowsToSubscription(rows: Obj[], fetchedAt: string, updatedAt: string | null, source: SubscriptionSource): Partial<Subscription> | null {
+  const sub: Partial<Subscription> = {};
+  const cats: SubscriptionCategory[] = [];
+  for (const r of rows) {
+    const label = str(first(r, "category", "investorCategory", "clientCategory"));
+    if (!label || label === "Category") continue;
+    const code = nseCategory(label, str(first(r, "srNo")));
+    if (!code || cats.some((c) => c.category === code)) continue;
+    let offered = parseNumber(first(r, "noOfSharesOffered", "noOfShareOffered", "noOfShareOfferedcons", "sharesOffered"));
+    if (offered !== null && offered <= 0) offered = null;    // SME issues publish "0" here: the quota is unknown, not zero
+    const bid = parseNumber(first(r, "noOfsharesBid", "noOfSharesBid", "noOfshareBid", "sharesBid"));
+    let times = parseNumber(first(r, "noOfTime", "noOfTimes", "noOfTotalMeant", "subscriptionTimes", "times"));
+    if (times === 0 && offered === null) times = null;       // "0.00" placeholder without a quota
+    if (times === null && offered && offered > 0 && bid !== null) times = bid / offered;
+    const apps = parseNumber(first(r, "noOfApplications", "applications", "noOfApplication", "noofapplication", "noOfapplication"));
+    if (times === null && offered === null && bid === null) continue;
+    const cat: SubscriptionCategory = {
+      category: code, times: times === null ? null : round2(times), sharesOffered: offered, sharesBid: bid, applications: apps, amountCr: null,
+    };
+    cats.push(cat);
+    const k = CAT_SCALAR[code];
+    if (k && cat.times !== null) sub[k] = cat.times;
+    if (code === "TOTAL" && apps !== null) sub.applications = apps;
+  }
+  if (!cats.length) return null;
+  sub.categories = cats;
+  sub.updatedAt = updatedAt ?? fetchedAt;
+  sub.source = source;
+  return sub;
+}
+
+/** "Updated as on 11-Dec-2026 15:08:05 hrs" -> UTC instant (IST wall clock). */
+function nseUpdateTime(v: unknown, now: Date): string | null {
+  return typeof v === "string" ? parseIstDateTime(v.replace(/^updated as on\s*/i, ""), now) : null;
+}
+
+/**
+ * Subscription by category. Accepts the whole ipo-detail JSON (uses `activeCat` = NSE+BSE consolidated, else `bidDetails` =
+ * NSE only) or the ipo-bid-details JSON ({data:[...], updateTime}; NSE only).
+ */
 export function parseNseBidDetails(json: unknown, fetchedAt: string): Partial<Subscription> | null {
+  if (!isObj(json)) return null;
+  const now = new Date(fetchedAt);
+  const rowsOf = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
+  const ac = isObj(json.activeCat) ? json.activeCat : null;
+  if (ac) {
+    const s = rowsToSubscription(rowsOf(ac.dataList), fetchedAt, nseUpdateTime(ac.updateTime, now), "COMBINED");
+    if (s) return s;
+  }
+  const nseRows = rowsOf(json.bidDetails).length ? rowsOf(json.bidDetails) : rowsOf(json.data);
+  if (nseRows.length) {
+    const s = rowsToSubscription(nseRows, fetchedAt, nseUpdateTime(json.updateTime, now), "NSE");
+    if (s) return s;
+  }
+  // legacy / unknown layouts: find any array of {category,...} rows
   const rows: Obj[] = [];
   const visit = (x: unknown) => {
     if (Array.isArray(x)) {
@@ -131,26 +284,7 @@ export function parseNseBidDetails(json: unknown, fetchedAt: string): Partial<Su
     } else if (isObj(x)) Object.values(x).forEach(visit);
   };
   visit(json);
-  if (!rows.length) return null;
-  const sub: Partial<Subscription> = {};
-  for (const r of rows) {
-    const cat = str(first(r, "category", "investorCategory", "clientCategory"));
-    if (!cat) continue;
-    const key = BID_CATEGORIES.find(([re]) => re.test(cat))?.[1];
-    if (!key || key === "byDay" || key === "updatedAt" || key === "applications") continue;
-    let times = parseNumber(first(r, "noOfTimes", "noOfTime", "subscriptionTimes", "times"));
-    if (times === null) {
-      const offered = parseNumber(first(r, "noOfShareOffered", "noOfSharesOffered", "sharesOffered"));
-      const bid = parseNumber(first(r, "noOfSharesBid", "noOfsharesBid", "sharesBid"));
-      if (offered && offered > 0 && bid !== null) times = bid / offered;
-    }
-    if (times !== null) (sub as Record<string, unknown>)[key] = round2(times);
-    const apps = parseNumber(first(r, "noOfApplications", "applications", "noOfApplication"));
-    if (apps !== null && key === "total") sub.applications = apps;
-  }
-  if (Object.keys(sub).length === 0) return null;
-  sub.updatedAt = fetchedAt;
-  return sub;
+  return rows.length ? rowsToSubscription(rows, fetchedAt, null, "NSE") : null;
 }
 
 // ---------------------------------------------------------------------------

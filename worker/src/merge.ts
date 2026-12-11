@@ -1,6 +1,7 @@
 import { RETENTION_DAYS } from "./config";
 import type {
   Exchange, Fields, FieldKey, IpoDetail, IpoSummary, IpoType, Kpis, Provenance, SourceName, SourceRecord, Subscription,
+  SubscriptionByDay, SubscriptionCategory,
 } from "./types";
 import { addDays, deriveStatus, istDate } from "./util/dates";
 import { canonicalKey, namesMatch, slugify, OVERRIDES, type Overrides } from "./util/names";
@@ -8,11 +9,11 @@ import { normalizeRegistrar } from "./util/registrar";
 import { round2 } from "./util/num";
 
 /** Official exchange data first, then aggregators. */
-const DEFAULT_ORDER: SourceName[] = ["nse", "nsedetail", "bse", "nsequote", "chittorgarh", "investorgain", "ipowatch"];
+const DEFAULT_ORDER: SourceName[] = ["nse", "nsedetail", "bse", "nsequote", "chittorgarh", "chsub", "investorgain", "ipowatch"];
 const FIELD_ORDER: Partial<Record<FieldKey, SourceName[]>> = {
   gmp: ["investorgain", "ipowatch"],
   gmpUpdatedAt: ["investorgain", "ipowatch"],
-  listingPrice: ["nsequote", "nse"],
+  listingPrice: ["nsequote", "nse", "investorgain", "ipowatch", "chittorgarh"],
   currentPrice: ["nsequote", "nse"],
   logoUrl: ["chittorgarh"],
   registrarName: ["chittorgarh", "nse", "bse"],
@@ -49,6 +50,13 @@ function pick<K extends FieldKey>(cluster: SourceRecord[], key: K): { value: Non
   return c ? { value: c.fields[key] as NonNullable<Fields[K]>, rec: c } : null;
 }
 
+export function emptySubscription(): Subscription {
+  return {
+    updatedAt: null, total: null, qib: null, nii: null, bnii: null, snii: null, retail: null, employee: null,
+    shareholder: null, policyholder: null, categories: [], byDay: [], applications: null, source: null,
+  };
+}
+
 export function emptyDetail(): Omit<IpoDetail, "id" | "name" | "status"> {
   return {
     symbol: null, logoUrl: null, type: "MAINBOARD", exchanges: [],
@@ -59,7 +67,7 @@ export function emptyDetail(): Omit<IpoDetail, "id" | "name" | "status"> {
     listingPrice: null, currentPrice: null, listingGainPercent: null, registrar: null,
     about: null, faceValue: null, freshIssueCr: null, ofsCr: null, marketCapCr: null,
     lots: [], reservation: [],
-    subscription: { updatedAt: null, total: null, qib: null, nii: null, bnii: null, snii: null, retail: null, employee: null, shareholder: null, byDay: [], applications: null },
+    subscription: emptySubscription(),
     gmpHistory: [], financials: [],
     kpis: { roePercent: null, rocePercent: null, debtToEquity: null, pePost: null, patMarginPercent: null },
     anchor: null, leadManagers: [], promoters: [], objectsOfIssue: [],
@@ -73,7 +81,8 @@ const SCALARS = [
   "about", "faceValue", "freshIssueCr", "ofsCr", "marketCapCr", "website", "rhpUrl", "drhpUrl",
 ] as const;
 const ARRAYS = ["lots", "reservation", "financials", "leadManagers", "promoters", "objectsOfIssue"] as const;
-const SUB_KEYS = ["updatedAt", "total", "qib", "nii", "bnii", "snii", "retail", "employee", "shareholder", "applications"] as const;
+const SUB_KEYS = ["updatedAt", "total", "qib", "nii", "bnii", "snii", "retail", "employee", "shareholder", "policyholder", "applications"] as const;
+const CAT_FILL = ["times", "sharesOffered", "sharesBid", "applications", "amountCr"] as const;
 const KPI_KEYS: (keyof Kpis)[] = ["roePercent", "rocePercent", "debtToEquity", "pePost", "patMarginPercent"];
 
 export interface MergeOptions {
@@ -127,18 +136,36 @@ export function mergeCluster(cluster: SourceRecord[], opts: MergeOptions): IpoDe
   const rn = pick(cluster, "registrarName");
   if (rn) { d.registrar = normalizeRegistrar(rn.value as string); note("registrar", rn.rec); }
 
-  // subscription: field-wise by priority
+  // subscription: official sources first (the freshest NSE snapshot wins), aggregators only fill what is missing
   const sub = { ...d.subscription } as Subscription;
-  // official sources first; within the NSE pair the freshest snapshot wins
-  const grp = (r: SourceRecord) => (r.source === "nse" || r.source === "nsedetail" ? 0 : 1);
+  const grp = (r: SourceRecord) => (r.source === "nse" || r.source === "nsedetail" ? 0 : r.source === "bse" ? 1 : 2);
   const subOrder = cluster.filter((r) => r.fields.subscription).sort((a, b) =>
-    grp(a) - grp(b) || (grp(a) === 0 ? b.fetchedAt.localeCompare(a.fetchedAt) : 0) || DEFAULT_ORDER.indexOf(a.source) - DEFAULT_ORDER.indexOf(b.source));
+    grp(a) - grp(b) || (grp(a) <= 1 ? b.fetchedAt.localeCompare(a.fetchedAt) : 0) || DEFAULT_ORDER.indexOf(a.source) - DEFAULT_ORDER.indexOf(b.source));
   for (const key of SUB_KEYS) {
     for (const r of subOrder) {
       const v = r.fields.subscription?.[key];
       if (v !== null && v !== undefined) { (sub as unknown as Record<string, unknown>)[key] = v; break; }
     }
   }
+  // categories: the best source's rows; lower-priority sources add missing categories / missing cells (e.g. applications)
+  const cats: SubscriptionCategory[] = [];
+  // Exchange "QIB" rows never include the anchor portion, so once anchor data exists anywhere they are the QIB_EX_ANCHOR row.
+  const anchorKnown = cluster.some((r) => r.fields.anchor || r.fields.subscription?.categories?.some((c) => c.category === "ANCHOR" || c.category === "QIB_EX_ANCHOR"));
+  for (const r of subOrder) {
+    for (const c0 of r.fields.subscription?.categories ?? []) {
+      const c = anchorKnown && grp(r) < 2 && c0.category === "QIB" ? { ...c0, category: "QIB_EX_ANCHOR" as const } : c0;
+      const have = cats.find((x) => x.category === c.category);
+      if (!have) { cats.push({ ...c }); continue; }
+      for (const k of CAT_FILL) if (have[k] === null && c[k] !== null) have[k] = c[k];
+    }
+  }
+  sub.categories = cats;
+  const top = subOrder.find((r) => r.fields.subscription?.categories?.length) ?? subOrder[0];
+  sub.source = top ? (top.fields.subscription?.source ?? (grp(top) === 2 ? "AGGREGATOR" : top.source === "bse" ? "BSE" : "NSE")) : null;
+  // day-wise rows: the aggregator history is the base, exchange snapshots taken by us override same-day rows
+  const days = new Map<string, SubscriptionByDay>();
+  for (const r of [...subOrder].reverse()) for (const x of r.fields.subscription?.byDay ?? []) days.set(x.date, { ...(days.get(x.date) ?? {}), ...x } as SubscriptionByDay);
+  sub.byDay = [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
   d.subscription = sub;
   d.subscriptionTotal = sub.total;
   d.subscriptionUpdatedAt = sub.updatedAt;
@@ -225,19 +252,23 @@ export function toSummary(d: IpoDetail): IpoSummary {
  */
 export function carryHistory(prev: IpoDetail | null, next: IpoDetail, now: Date): IpoDetail {
   const today = istDate(now);
-  const byDay = [...(prev?.subscription.byDay ?? [])];
+  const byDay = new Map<string, SubscriptionByDay>();
+  for (const x of prev?.subscription.byDay ?? []) byDay.set(x.date, x);
+  for (const x of next.subscription.byDay) byDay.set(x.date, { ...(byDay.get(x.date) ?? {}), ...x });
   const s = next.subscription;
-  if (s.total !== null || s.qib !== null || s.retail !== null) {
-    const entry = { date: today, total: s.total, qib: s.qib, nii: s.nii, retail: s.retail };
-    const i = byDay.findIndex((x) => x.date === today);
-    if (i >= 0) byDay[i] = entry; else byDay.push(entry);
+  // Only snapshot the live numbers while the issue is actually taking bids (an old total must not be filed under today).
+  if (next.status === "OPEN" && (s.total !== null || s.qib !== null || s.retail !== null)) {
+    byDay.set(today, {
+      date: today, total: s.total, qib: s.qib, nii: s.nii, bnii: s.bnii, snii: s.snii,
+      retail: s.retail, employee: s.employee, shareholder: s.shareholder,
+    });
   }
   const gmpHistory = [...(prev?.gmpHistory ?? [])];
   if (next.gmp !== null) {
     const i = gmpHistory.findIndex((x) => x.date === today);
     if (i >= 0) gmpHistory[i] = { date: today, gmp: next.gmp }; else gmpHistory.push({ date: today, gmp: next.gmp });
   }
-  byDay.sort((a, b) => a.date.localeCompare(b.date));
+  const days = [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date));
   gmpHistory.sort((a, b) => a.date.localeCompare(b.date));
-  return { ...next, subscription: { ...next.subscription, byDay: byDay.slice(-30) }, gmpHistory: gmpHistory.slice(-60) };
+  return { ...next, subscription: { ...next.subscription, byDay: days.slice(-30) }, gmpHistory: gmpHistory.slice(-60) };
 }
