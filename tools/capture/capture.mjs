@@ -92,7 +92,7 @@ for (const [i, r] of pastSym.entries()) {
   await get(`nse-detail-past${i + 1}`, "json", `${NSE}/api/ipo-detail?symbol=${encodeURIComponent(r.symbol)}&series=${r.securityType === "SME" ? "SME" : "EQ"}`, nseH);
 }
 // bhavcopy of the most recent listing day among the picks (validates listing open/close from the archive)
-const lastListed = pastSym[0];
+const lastListed = pastSym[1] ?? pastSym[0];   // an issue that listed long enough ago for its file to exist
 if (lastListed) {
   const mon = { JAN: "01", FEB: "02", MAR: "03", APR: "04", MAY: "05", JUN: "06", JUL: "07", AUG: "08", SEP: "09", OCT: "10", NOV: "11", DEC: "12" };
   const [dd, mmm, yyyy] = lastListed.listingDate.split("-");

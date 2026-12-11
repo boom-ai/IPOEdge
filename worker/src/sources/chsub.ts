@@ -151,7 +151,8 @@ export function parseChittorgarhSubscription(html: string, now: Date): Partial<S
   if (fi >= 0) final = parseFinal(tableHtmls[fi]);
 
   // final (basis of allotment) numbers are authoritative and carry applications; live rows fill any category they lack
-  const cats: SubscriptionCategory[] = [...final];
+  const empty = (c: SubscriptionCategory) => c.times === null && c.sharesOffered === null && c.sharesBid === null && c.applications === null && c.amountCr === null;
+  const cats: SubscriptionCategory[] = final.filter((c) => !empty(c));   // gated/preview tables leave blank cells
   for (const c of live) if (!cats.some((x) => x.category === c.category)) cats.push(c);
   if (!cats.length && !daily.length) return null;
 

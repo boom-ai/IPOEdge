@@ -164,6 +164,12 @@ describe("Chittorgarh (real pages)", () => {
     expect(f).toMatchObject({ priceBandLow: 774, priceBandHigh: 819, lotSize: 18, marketCapCr: expect.any(Number) });
     expect(f.lots![0]).toMatchObject({ category: "RETAIL", minLots: 1, shares: 18 });
   });
+  it("older listed issue (Gujarat Kidney, listed 2025-12-30)", () => {
+    const f = parseChittorgarhDetail(real("chittorgarh-detail-old-gksl.html"), U, NOW);
+    expect(f).toMatchObject({ listingDate: "2025-12-30", priceBandHigh: 114, symbol: "GKSL", issueSizeCr: 250.8 });
+    expect(f.anchor).toMatchObject({ date: "2025-12-19", amountCr: 100.01 });
+    expect(parseChittorgarhRefs(real("chittorgarh-detail-old-gksl.html"))).toMatchObject({ nseSymbol: "GKSL", bseCode: "544666", isin: "INE0V0W01025" });
+  });
   it("empty page yields no fields", () => expect(parseChittorgarhDetail("<html></html>", U, NOW)).toEqual({}));
 });
 
@@ -185,6 +191,13 @@ describe("Chittorgarh subscription page (aggregator)", () => {
     expect(by.RETAIL).toMatchObject({ times: 5.18, applications: 158735 });
     expect(by.QIB_EX_ANCHOR).toMatchObject({ times: 1.97, applications: 26 });
     expect(s.applications).toBe(167892);
+  });
+  it("older listed issue: the site shows only a preview (paywall) - totals are read, blank rows are dropped, nothing invented", () => {
+    const s = parseChittorgarhSubscription(real("chittorgarh-sub-gated-old.html"), NOW)!;
+    expect(s.total).toBe(3.42);
+    expect(s.applications).toBe(249303);
+    expect(s.categories!.map((c) => c.category)).toEqual(["TOTAL"]);
+    expect(s.qib ?? null).toBeNull();
   });
   it("garbage -> null", () => expect(parseChittorgarhSubscription("<html></html>", NOW)).toBeNull());
 });
