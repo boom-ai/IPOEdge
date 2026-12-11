@@ -1,0 +1,16 @@
+  [ALANKIT] list keys: CompanyCode,CompanyName,Category
+IPOEdge registrar probe  2026-12-11T09:42:51.625Z  PAN=(none)
+registrar  | list | issues | check | note                                                     
+-----------+------+--------+-------+----------------------------------------------------------
+KFINTECH   | FAIL | 0      | -     | list: issue list literal not found in bundle             
+MUFG       | FAIL | 0      | -     | list: GetDetails returned no issues (either body variant)
+BIGSHARE   | FAIL | 0      | -     | list: ddlCompany not found on any mirror                 
+MAASHITLA  | PASS | 3      | -     |                                                          
+SKYLINE    | PASS | 36     | -     |                                                          
+PURVA      | FAIL | 0      | -     | list: no options (HTTP 403)                              
+INTEGRATED | PASS | 7      | -     |                                                          
+CAMEO      | PASS | 26     | -     |                                                          
+ALANKIT    | PASS | 1      | -     |                                                          
+BEETAL     | PASS | 1      | -     |                                                          
+MAHESHWARI | PASS | 1      | -     |                                                          
+CIL        | PASS | 1      | -     |                                                          

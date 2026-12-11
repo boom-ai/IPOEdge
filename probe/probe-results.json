@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-11T09:42:51.626Z",
+  "pan": null,
+  "rows": [
+    {
+      "registrar": "KFINTECH",
+      "list": "FAIL",
+      "issues": 0,
+      "check": "-",
+      "note": "list: issue list literal not found in bundle"
+    },
+    {
+      "registrar": "MUFG",
+      "list": "FAIL",
+      "issues": 0,
+      "check": "-",
+      "note": "list: GetDetails returned no issues (either body variant)"
+    },
+    {
+      "registrar": "BIGSHARE",
+      "list": "FAIL",
+      "issues": 0,
+      "check": "-",
+      "note": "list: ddlCompany not found on any mirror"
+    },
+    {
+      "registrar": "MAASHITLA",
+      "list": "PASS",
+      "issues": 3,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "SKYLINE",
+      "list": "PASS",
+      "issues": 36,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "PURVA",
+      "list": "FAIL",
+      "issues": 0,
+      "check": "-",
+      "note": "list: no options (HTTP 403)"
+    },
+    {
+      "registrar": "INTEGRATED",
+      "list": "PASS",
+      "issues": 7,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "CAMEO",
+      "list": "PASS",
+      "issues": 26,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "ALANKIT",
+      "list": "PASS",
+      "issues": 1,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "BEETAL",
+      "list": "PASS",
+      "issues": 1,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "MAHESHWARI",
+      "list": "PASS",
+      "issues": 1,
+      "check": "-",
+      "note": ""
+    },
+    {
+      "registrar": "CIL",
+      "list": "PASS",
+      "issues": 1,
+      "check": "-",
+      "note": ""
+    }
+  ]
+}
