@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-11T09:58:53.665Z",
+  "capturedAt": "2026-12-11T10:04:20.438Z",
   "node": "v20.20.2",
   "entries": [
     {
@@ -7,7 +7,7 @@
       "file": "nse-home.html",
       "url": "https://www.nseindia.com/",
       "status": 403,
-      "bytes": 366,
+      "bytes": 368,
       "contentType": "text/html",
       "error": null
     },
@@ -25,7 +25,7 @@
       "file": "nse-current.json",
       "url": "https://www.nseindia.com/api/ipo-current-issue",
       "status": 200,
-      "bytes": 4624,
+      "bytes": 4623,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -34,7 +34,7 @@
       "file": "nse-detail.json",
       "url": "https://www.nseindia.com/api/ipo-detail?symbol=INCRDFIN&series=EQ",
       "status": 200,
-      "bytes": 16305,
+      "bytes": 16310,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -43,7 +43,7 @@
       "file": "nse-bid-details.json",
       "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=INCRDFIN&series=EQ",
       "status": 200,
-      "bytes": 2920,
+      "bytes": 2918,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -52,7 +52,7 @@
       "file": "nse-detail-2.json",
       "url": "https://www.nseindia.com/api/ipo-detail?symbol=VERITASFIN&series=EQ",
       "status": 200,
-      "bytes": 18315,
+      "bytes": 18318,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -70,7 +70,7 @@
       "file": "nse-detail-3.json",
       "url": "https://www.nseindia.com/api/ipo-detail?symbol=ACOL&series=SME",
       "status": 200,
-      "bytes": 11207,
+      "bytes": 11209,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -79,7 +79,25 @@
       "file": "nse-bid-details-3.json",
       "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=ACOL&series=SME",
       "status": 200,
-      "bytes": 1967,
+      "bytes": 1968,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-past-issues-equities",
+      "file": "nse-past-issues-equities.json",
+      "url": "https://www.nseindia.com/api/public-past-issues?index=equities&start_date=01-01-2025&end_date=31-12-2025",
+      "status": 200,
+      "bytes": 467133,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-past-issues-sme",
+      "file": "nse-past-issues-sme.json",
+      "url": "https://www.nseindia.com/api/public-past-issues?index=sme&start_date=01-01-2025&end_date=31-12-2025",
+      "status": 200,
+      "bytes": 467133,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -88,7 +106,7 @@
       "file": "nse-quote.json",
       "url": "https://www.nseindia.com/api/quote-equity?symbol=INCRDFIN",
       "status": 403,
-      "bytes": 395,
+      "bytes": 399,
       "contentType": "text/html",
       "error": null
     },
@@ -97,7 +115,7 @@
       "file": "nse-historical.json",
       "url": "https://www.nseindia.com/api/historical/cm/equity?symbol=RELIANCE&series=%5B%22EQ%22%5D&from=01-12-2026&to=11-12-2026",
       "status": 200,
-      "bytes": 22082,
+      "bytes": 22084,
       "contentType": "text/html",
       "error": null
     },
@@ -111,11 +129,29 @@
       "error": null
     },
     {
-      "name": "yahoo-chart-sme",
-      "file": "yahoo-chart-sme.json",
-      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACOL.NS?range=1mo&interval=1d",
+      "name": "yahoo-chart-sm",
+      "file": "yahoo-chart-sm.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AATMAJ.NS?range=max&interval=1d",
+      "status": 200,
+      "bytes": 16796,
+      "contentType": "application/json;charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "yahoo-chart-bo",
+      "file": "yahoo-chart-bo.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/544666.BO?range=max&interval=1d",
       "status": 404,
       "bytes": 108,
+      "contentType": "application/json;charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "yahoo-chart-ipo",
+      "file": "yahoo-chart-ipo.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GKSL.NS?range=max&interval=1d",
+      "status": 200,
+      "bytes": 24801,
       "contentType": "application/json;charset=utf-8",
       "error": null
     },
@@ -138,6 +174,24 @@
       "error": null
     },
     {
+      "name": "nse-bhavcopy-10062022",
+      "file": "nse-bhavcopy-10062022.csv",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_10062022.csv",
+      "status": 200,
+      "bytes": 247789,
+      "contentType": "text/csv",
+      "error": null
+    },
+    {
+      "name": "nse-bhavcopy-15092020",
+      "file": "nse-bhavcopy-15092020.csv",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_15092020.csv",
+      "status": 200,
+      "bytes": 218059,
+      "contentType": "text/csv",
+      "error": null
+    },
+    {
       "name": "bse-bhavcopy",
       "file": "bse-bhavcopy.csv",
       "url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
@@ -152,6 +206,51 @@
       "url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p",
       "status": 200,
       "bytes": 16806,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-api-public-issue",
+      "file": "bse-api-public-issue.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1",
+      "status": 403,
+      "bytes": 439,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-api-public-issue-filter",
+      "file": "bse-api-public-issue-filter.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1&status=&exchange=&ir_flag=IPO",
+      "status": 403,
+      "bytes": 439,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-api-tracker-2025",
+      "file": "bse-api-tracker-2025.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/IPOTrackerN/w?Fromdt=2025",
+      "status": 403,
+      "bytes": 416,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-api-more-company",
+      "file": "bse-api-more-company.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/MoreCompanyN/w?Fromdt=2025&company=&flag=1&type=2",
+      "status": 403,
+      "bytes": 417,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-api-ipoyear",
+      "file": "bse-api-ipoyear.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/IPOYear/w",
+      "status": 403,
+      "bytes": 407,
       "contentType": "text/html",
       "error": null
     },
@@ -187,7 +286,7 @@
       "file": "ipowatch-gmp.html",
       "url": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
       "status": 200,
-      "bytes": 228664,
+      "bytes": 228291,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -223,7 +322,7 @@
       "file": "chittorgarh-detail2.html",
       "url": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
       "status": 200,
-      "bytes": 275609,
+      "bytes": 274499,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -241,7 +340,7 @@
       "file": "chittorgarh-detail4.html",
       "url": "https://www.chittorgarh.com/ipo/incred-holdings-ipo/2797/",
       "status": 200,
-      "bytes": 409552,
+      "bytes": 409514,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -250,7 +349,7 @@
       "file": "chittorgarh-detail5.html",
       "url": "https://www.chittorgarh.com/ipo/veritas-finance-ipo/2006/",
       "status": 200,
-      "bytes": 368364,
+      "bytes": 368365,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -259,7 +358,7 @@
       "file": "chittorgarh-detail6.html",
       "url": "https://www.chittorgarh.com/ipo/aditya-creative-ornaments-ipo/3237/",
       "status": 200,
-      "bytes": 375400,
+      "bytes": 375182,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -277,7 +376,7 @@
       "file": "chittorgarh-sub1.html",
       "url": "https://www.chittorgarh.com/ipo_subscription/incred-holdings-ipo/2797/",
       "status": 200,
-      "bytes": 231064,
+      "bytes": 231066,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -286,16 +385,25 @@
       "file": "chittorgarh-sub2.html",
       "url": "https://www.chittorgarh.com/ipo_subscription/veritas-finance-ipo/2006/",
       "status": 200,
-      "bytes": 223800,
+      "bytes": 223797,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
     {
       "name": "chittorgarh-sub3",
       "file": "chittorgarh-sub3.html",
+      "url": "https://www.chittorgarh.com/ipo_subscription/aditya-creative-ornaments-ipo/3237/",
+      "status": 200,
+      "bytes": 191696,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-sub4",
+      "file": "chittorgarh-sub4.html",
       "url": "https://www.chittorgarh.com/ipo_subscription/tmc-transformers-india-ipo/3177/",
       "status": 200,
-      "bytes": 243469,
+      "bytes": 243119,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
@@ -309,26 +417,26 @@
       "error": null
     },
     {
-      "name": "ch-list-2025-all",
-      "file": "ch-list-2025-all.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/all?search=&v=1",
+      "name": "ch-list-cur-main",
+      "file": "ch-list-cur-main.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2026/2026-27/0/mainboard?search=&v=1",
       "status": 200,
-      "bytes": 6864,
+      "bytes": 176720,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
     {
-      "name": "ch-list-2025-m1",
-      "file": "ch-list-2025-m1.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/1/2025/2024-25/0/all?search=&v=1",
+      "name": "ch-list-prevmonth",
+      "file": "ch-list-prevmonth.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/11/2026/2026-27/0/all?search=&v=1",
       "status": 200,
-      "bytes": 6863,
+      "bytes": 458367,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
     {
-      "name": "ch-list-2025-main",
-      "file": "ch-list-2025-main.json",
+      "name": "ch-list-2025-main-p1",
+      "file": "ch-list-2025-main-p1.json",
       "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/mainboard?search=&v=1",
       "status": 200,
       "bytes": 7097,
@@ -336,48 +444,120 @@
       "error": null
     },
     {
-      "name": "ch-list-2025-sme",
-      "file": "ch-list-2025-sme.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/sme?search=&v=1",
+      "name": "ch-list-2025-main-p2",
+      "file": "ch-list-2025-main-p2.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/2/12/2025/2025-26/0/mainboard?search=&v=1",
       "status": 200,
-      "bytes": 6864,
+      "bytes": 6554,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
     {
-      "name": "ch-list-2023-sme-p2",
-      "file": "ch-list-2023-sme-p2.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/2/12/2023/2023-24/0/sme?search=&v=1",
+      "name": "ch-list-2025-main-m0",
+      "file": "ch-list-2025-main-m0.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/0/2025/2025-26/0/mainboard?search=&v=1",
       "status": 200,
-      "bytes": 6810,
+      "bytes": 47,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
     {
-      "name": "ch-rep25-2025-main",
-      "file": "ch-rep25-2025-main.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/25/1/12/2025/2025-26/0/mainboard?search=&v=1",
+      "name": "ch-list-2025-main-noq",
+      "file": "ch-list-2025-main-noq.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/mainboard",
+      "status": 200,
+      "bytes": 7099,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2025-main-ref",
+      "file": "ch-list-2025-main-ref.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 7097,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2024-sme-p1",
+      "file": "ch-list-2024-sme-p1.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2024/2024-25/0/sme?search=&v=1",
+      "status": 200,
+      "bytes": 6743,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2021-main-p1",
+      "file": "ch-list-2021-main-p1.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2021/2021-22/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 6741,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep236-cur-main",
+      "file": "ch-rep236-cur-main.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/1/12/2026/2026-27/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 52407,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep236-2025-main-p2",
+      "file": "ch-rep236-2025-main-p2.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/2/12/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 2373,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep236-cur-sme",
+      "file": "ch-rep236-cur-sme.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/1/12/2026/2026-27/0/sme?search=&v=1",
+      "status": 200,
+      "bytes": 85289,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep25-all",
+      "file": "ch-rep25-all.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/25/1/12/2026/2026-27/0/all?search=&v=1",
       "status": 200,
       "bytes": 38,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
     {
-      "name": "ch-rep236-2025-main",
-      "file": "ch-rep236-2025-main.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/1/12/2025/2025-26/0/mainboard?search=&v=1",
+      "name": "ch-rep25-0",
+      "file": "ch-rep25-0.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/25/1/12/2026/2026-27/0/0?search=&v=1",
       "status": 200,
-      "bytes": 2496,
+      "bytes": 42,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
     {
-      "name": "ch-rep21-cur",
-      "file": "ch-rep21-cur.json",
-      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/21/1/12/2026/2026-27/0/all?search=&v=1",
+      "name": "chittorgarh-hist-main-2025",
+      "file": "chittorgarh-hist-main-2025.html",
+      "url": "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/mainboard/?year=2025",
       "status": 200,
-      "bytes": 42,
-      "contentType": "application/json; charset=utf-8",
+      "bytes": 148722,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-hist-sme-2025",
+      "file": "chittorgarh-hist-sme-2025.html",
+      "url": "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/sme/?year=2025",
+      "status": 200,
+      "bytes": 149295,
+      "contentType": "text/html; charset=utf-8",
       "error": null
     }
   ],
@@ -390,8 +570,16 @@
   ],
   "bhavcopyDate": "10122026",
   "bhavcopyLines": 3564,
+  "bhavcopy10062022Lines": 2202,
+  "bhavcopy15092020Lines": 1965,
   "bseScripts": 4,
-  "bseApiCandidates": [],
+  "bseApiCandidates": [
+    "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1",
+    "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1&status=&exchange=&ir_flag=IPO",
+    "https://api.bseindia.com/BseIndiaAPI/api/IPOTrackerN/w?Fromdt=2025",
+    "https://api.bseindia.com/BseIndiaAPI/api/MoreCompanyN/w?Fromdt=2025&company=&flag=1&type=2",
+    "https://api.bseindia.com/BseIndiaAPI/api/IPOYear/w"
+  ],
   "chittorgarhLinksFound": 26,
   "chittorgarhDetailUrls": [
     "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
@@ -405,6 +593,7 @@
   "chittorgarhSubUrls": [
     "https://www.chittorgarh.com/ipo_subscription/incred-holdings-ipo/2797/",
     "https://www.chittorgarh.com/ipo_subscription/veritas-finance-ipo/2006/",
+    "https://www.chittorgarh.com/ipo_subscription/aditya-creative-ornaments-ipo/3237/",
     "https://www.chittorgarh.com/ipo_subscription/tmc-transformers-india-ipo/3177/"
   ],
   "chittorgarhScripts": 24

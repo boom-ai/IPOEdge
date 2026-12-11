@@ -3,48 +3,68 @@
 > tsx scripts/verify-captures.ts
 
 captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
-   403       366  nse-home
+   403       368  nse-home
    200       695  nse-upcoming
-   200      4624  nse-current
-   200     16305  nse-detail
-   200      2920  nse-bid-details
-   200     18315  nse-detail-2
+   200      4623  nse-current
+   200     16310  nse-detail
+   200      2918  nse-bid-details
+   200     18318  nse-detail-2
    200      2576  nse-bid-details-2
-   200     11207  nse-detail-3
-   200      1967  nse-bid-details-3
-   403       395  nse-quote
-   200     22082  nse-historical
+   200     11209  nse-detail-3
+   200      1968  nse-bid-details-3
+   200    467133  nse-past-issues-equities
+   200    467133  nse-past-issues-sme
+   403       399  nse-quote
+   200     22084  nse-historical
    200      3226  yahoo-chart
-   404       108  yahoo-chart-sme
+   200     16796  yahoo-chart-sm
+   404       108  yahoo-chart-bo
+   200     24801  yahoo-chart-ipo
    404      3534  nse-bhavcopy
    200    402388  nse-bhavcopy
+   200    247789  nse-bhavcopy-10062022
+   200    218059  nse-bhavcopy-15092020
    200     16612  bse-bhavcopy
    200     16806  bse-issues
+   403       439  bse-api-public-issue
+   403       439  bse-api-public-issue-filter
+   403       416  bse-api-tracker-2025
+   403       417  bse-api-more-company
+   403       407  bse-api-ipoyear
    200        99  investorgain-api
    200     52352  investorgain-api-v2
    200    345010  investorgain-page
-   200    228664  ipowatch-gmp
+   200    228291  ipowatch-gmp
    200    139384  chittorgarh-dashboard
    200    155988  chittorgarh-list82
    200    243185  chittorgarh-detail1
-   200    275609  chittorgarh-detail2
+   200    274499  chittorgarh-detail2
    200    331673  chittorgarh-detail3
-   200    409552  chittorgarh-detail4
-   200    368364  chittorgarh-detail5
-   200    375400  chittorgarh-detail6
+   200    409514  chittorgarh-detail4
+   200    368365  chittorgarh-detail5
+   200    375182  chittorgarh-detail6
    200    426535  chittorgarh-detail7
-   200    231064  chittorgarh-sub1
-   200    223800  chittorgarh-sub2
-   200    243469  chittorgarh-sub3
+   200    231066  chittorgarh-sub1
+   200    223797  chittorgarh-sub2
+   200    191696  chittorgarh-sub3
+   200    243119  chittorgarh-sub4
    200    458367  ch-list-cur
-   200      6864  ch-list-2025-all
-   200      6863  ch-list-2025-m1
-   200      7097  ch-list-2025-main
-   200      6864  ch-list-2025-sme
-   200      6810  ch-list-2023-sme-p2
-   200        38  ch-rep25-2025-main
-   200      2496  ch-rep236-2025-main
-   200        42  ch-rep21-cur
+   200    176720  ch-list-cur-main
+   200    458367  ch-list-prevmonth
+   200      7097  ch-list-2025-main-p1
+   200      6554  ch-list-2025-main-p2
+   200        47  ch-list-2025-main-m0
+   200      7099  ch-list-2025-main-noq
+   200      7097  ch-list-2025-main-ref
+   200      6743  ch-list-2024-sme-p1
+   200      6741  ch-list-2021-main-p1
+   200     52407  ch-rep236-cur-main
+   200      2373  ch-rep236-2025-main-p2
+   200     85289  ch-rep236-cur-sme
+   200        38  ch-rep25-all
+   200        42  ch-rep25-0
+   200    148722  chittorgarh-hist-main-2025
+   200    149295  chittorgarh-hist-sme-2025
 
 == NSE upcoming: 2 rows
    closeDate            2/2  null   0%
@@ -74,12 +94,12 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    sample: InCred Holdings Limited | Veritas Finance Limited | Aditya Creative Ornaments Limited
 
 == NSE ipo-detail: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
-   subscription (inside detail): source=COMBINED total=5.55 categories=QIB:18.12 NII:1.4 BNII:1.45 SNII:1.3 RETAIL:0.53 EMPLOYEE:1.23 TOTAL:5.55
-== NSE bid-details endpoint: source=NSE total=1.53 categories=QIB:4.39 NII:1 BNII:1.06 SNII:0.88 RETAIL:0.22 EMPLOYEE:0.43 TOTAL:1.53
+   subscription (inside detail): source=COMBINED total=3.99 categories=QIB:12.66 NII:1.44 BNII:1.54 SNII:1.23 RETAIL:0.4 EMPLOYEE:0.85 TOTAL:3.99
+== NSE bid-details endpoint: source=NSE total=1.65 categories=QIB:4.65 NII:1.2 BNII:1.31 SNII:0.97 RETAIL:0.23 EMPLOYEE:0.43 TOTAL:1.65
 
 == NSE ipo-detail-2: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
-   subscription (inside detail): source=COMBINED total=1.43 categories=QIB:4.31 NII:0.61 BNII:0.78 SNII:0.26 RETAIL:0.17 TOTAL:1.43
-== NSE bid-details-2 endpoint: source=NSE total=0.52 categories=QIB:1.4 NII:0.39 BNII:0.51 SNII:0.14 RETAIL:0.08 TOTAL:0.52
+   subscription (inside detail): source=COMBINED total=1 categories=QIB:2.94 NII:0.5 BNII:0.65 SNII:0.21 RETAIL:0.13 TOTAL:1
+== NSE bid-details-2 endpoint: source=NSE total=0.52 categories=QIB:1.4 NII:0.39 BNII:0.51 SNII:0.15 RETAIL:0.08 TOTAL:0.52
 
 == NSE ipo-detail-3: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, symbol, registrarName, leadManagers, rhpUrl
    subscription (inside detail): source=COMBINED total=0 categories=QIB:0 NII:0 BNII:0 SNII:0 TOTAL:0
