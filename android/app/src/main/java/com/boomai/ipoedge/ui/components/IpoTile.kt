@@ -1,7 +1,8 @@
 package com.boomai.ipoedge.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,9 +28,11 @@ import com.boomai.ipoedge.data.remote.IpoSummary
 import com.boomai.ipoedge.data.repo.IpoFlags
 import com.boomai.ipoedge.ui.theme.extra
 import com.boomai.ipoedge.util.Fmt
+import com.boomai.ipoedge.util.HomeLogic
 import com.boomai.ipoedge.util.IpoLogic
 import java.time.LocalDate
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun IpoTile(
     ipo: IpoSummary,
@@ -37,14 +40,17 @@ fun IpoTile(
     today: LocalDate,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
+    /** True when the tile is picked for comparison. */
+    selected: Boolean = false,
 ) {
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = if (selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -85,7 +91,7 @@ fun IpoTile(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatBlock("Price band", Fmt.priceBand(ipo.priceBandLow, ipo.priceBandHigh), Modifier.weight(1.3f))
                 if (ipo.status == IpoStatus.LISTED) {
-                    StatBlock("Listed at", Fmt.rupee(ipo.listingPrice), Modifier.weight(1f))
+                    StatBlock("Listing open", Fmt.rupee(ipo.listingPrice), Modifier.weight(1f))
                     StatBlock("Current", Fmt.rupee(ipo.currentPrice), Modifier.weight(1f))
                 } else {
                     StatBlock(
@@ -102,8 +108,9 @@ fun IpoTile(
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
                 if (ipo.status == IpoStatus.LISTED) {
-                    StatBlock("Gain vs issue", Fmt.percent(ipo.listingGainPercent, signed = true), Modifier.weight(1.3f), signColor(ipo.listingGainPercent))
-                    StatBlock("Subscribed", Fmt.times(ipo.subscriptionTotal), Modifier.weight(1f))
+                    StatBlock("Listing gain", Fmt.percent(ipo.listingGainPercent, signed = true), Modifier.weight(1.3f), signColor(ipo.listingGainPercent))
+                    val cg = HomeLogic.currentGainPercent(ipo)
+                    StatBlock("Current gain", Fmt.percent(cg, signed = true), Modifier.weight(1f), signColor(cg))
                 } else {
                     StatBlock("Subscription", Fmt.times(ipo.subscriptionTotal), Modifier.weight(1.3f))
                     StatBlock("Lot size", Fmt.count(ipo.lotSize), Modifier.weight(1f))

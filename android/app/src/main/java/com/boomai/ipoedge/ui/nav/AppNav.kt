@@ -6,11 +6,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -30,6 +32,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.boomai.ipoedge.ui.allotment.AllotmentScreen
+import com.boomai.ipoedge.ui.calendar.CalendarScreen
+import com.boomai.ipoedge.ui.compare.CompareScreen
+import com.boomai.ipoedge.ui.history.HistoryScreen
+import com.boomai.ipoedge.ui.subscription.SubscriptionScreen
 import com.boomai.ipoedge.ui.detail.DetailScreen
 import com.boomai.ipoedge.ui.home.HomeScreen
 import com.boomai.ipoedge.ui.pans.PansScreen
@@ -43,6 +49,12 @@ private object Routes {
     const val WATCHLIST = "watchlist"
     const val DETAIL = "detail"
     const val DETAIL_PATTERN = "detail/{id}"
+    const val HISTORY = "history"
+    const val CALENDAR = "calendar"
+    const val SUBSCRIPTION = "subscription"
+    const val SUBSCRIPTION_PATTERN = "subscription/{id}"
+    const val COMPARE = "compare"
+    const val COMPARE_PATTERN = "compare/{ids}"
 }
 
 private data class TopLevel(
@@ -54,9 +66,10 @@ private data class TopLevel(
 
 private val TOP_LEVEL = listOf(
     TopLevel(Routes.IPOS, "IPOs", Icons.Outlined.Home, Icons.Filled.Home),
+    TopLevel(Routes.CALENDAR, "Calendar", Icons.Outlined.CalendarMonth, Icons.Filled.CalendarMonth),
+    TopLevel(Routes.HISTORY, "History", Icons.Outlined.History, Icons.Filled.History),
     TopLevel(Routes.ALLOTMENT, "Allotment", Icons.Outlined.CheckCircle, Icons.Filled.CheckCircle),
     TopLevel(Routes.PANS, "My PANs", Icons.Outlined.CreditCard, Icons.Filled.CreditCard),
-    TopLevel(Routes.WATCHLIST, "Watchlist", Icons.Outlined.StarBorder, Icons.Filled.Star),
 )
 
 /** [openIpoId]: set when a notification was tapped; consumed through [onOpenIpoHandled]. */
@@ -104,7 +117,32 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
         ) {
             composable(Routes.IPOS) {
-                HomeScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+                HomeScreen(
+                    onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") },
+                    onOpenWatchlist = { navController.navigate(Routes.WATCHLIST) { launchSingleTop = true } },
+                    onCompare = { ids ->
+                        navController.navigate("${Routes.COMPARE}/${android.net.Uri.encode(ids.joinToString(","))}")
+                    },
+                )
+            }
+            composable(Routes.CALENDAR) {
+                CalendarScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+            }
+            composable(Routes.HISTORY) {
+                HistoryScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+            }
+            composable(
+                route = Routes.COMPARE_PATTERN,
+                arguments = listOf(navArgument("ids") { type = NavType.StringType }),
+            ) { entry ->
+                val ids = entry.arguments?.getString("ids").orEmpty().split(",").filter { it.isNotBlank() }
+                CompareScreen(ids = ids, onBack = { navController.popBackStack() })
+            }
+            composable(
+                route = Routes.SUBSCRIPTION_PATTERN,
+                arguments = listOf(navArgument("id") { type = NavType.StringType }),
+            ) { entry ->
+                SubscriptionScreen(ipoId = entry.arguments?.getString("id").orEmpty(), onBack = { navController.popBackStack() })
             }
             composable(
                 route = Routes.ALLOTMENT_PATTERN,
@@ -117,7 +155,10 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
             }
             composable(Routes.PANS) { PansScreen() }
             composable(Routes.WATCHLIST) {
-                WatchlistScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+                WatchlistScreen(
+                    onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") },
+                    onBack = { navController.popBackStack() },
+                )
             }
             composable(
                 route = Routes.DETAIL_PATTERN,
@@ -127,6 +168,7 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
                 DetailScreen(
                     ipoId = id,
                     onBack = { navController.popBackStack() },
+                    onOpenSubscription = { navController.navigate("${Routes.SUBSCRIPTION}/${android.net.Uri.encode(it)}") },
                     onCheckAllotment = { ipoId ->
                         navController.navigate("${Routes.ALLOTMENT}?ipoId=${android.net.Uri.encode(ipoId)}") {
                             launchSingleTop = true

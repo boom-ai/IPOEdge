@@ -7,6 +7,7 @@ import com.boomai.ipoedge.data.pan.PanVault
 import com.boomai.ipoedge.data.remote.IpoApi
 import com.boomai.ipoedge.data.repo.IpoRepository
 import com.boomai.ipoedge.work.AlertStore
+import com.boomai.ipoedge.work.UpiReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -35,4 +36,5 @@ class AppContainer(context: Context) {
     val repository = IpoRepository(database, api, json)
     val panVault = PanVault(appContext, appScope)
     val alertStore = AlertStore(appContext)
+    val upiReminders = UpiReminderScheduler(appContext) { alertStore.sentKeys() }
 }

@@ -175,6 +175,13 @@ object Fmt {
         return "${z.dayOfMonth} ${MONTHS[z.monthValue - 1]}, $h12:$min $ampm"
     }
 
+    /** "14:32 IST" (24 h). */
+    fun timeIst(instant: Instant?): String {
+        if (instant == null) return DASH
+        val z = instant.atZone(IST)
+        return "${z.hour.toString().padStart(2, '0')}:${z.minute.toString().padStart(2, '0')} IST"
+    }
+
     /** "just now", "5 min ago", "3 h ago", "2 d ago". */
     fun relativeAgo(then: Instant?, now: Instant): String {
         if (then == null) return DASH

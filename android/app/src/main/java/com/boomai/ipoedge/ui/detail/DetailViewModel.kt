@@ -7,6 +7,7 @@ import com.boomai.ipoedge.data.remote.IpoSummary
 import com.boomai.ipoedge.data.remote.toUserMessage
 import com.boomai.ipoedge.data.repo.IpoFlags
 import com.boomai.ipoedge.data.repo.IpoRepository
+import com.boomai.ipoedge.work.UpiReminderScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +26,11 @@ data class DetailUiState(
     val error: String? = null,
 )
 
-class DetailViewModel(private val repo: IpoRepository, private val ipoId: String) : ViewModel() {
+class DetailViewModel(
+    private val repo: IpoRepository,
+    private val ipoId: String,
+    private val reminders: UpiReminderScheduler? = null,
+) : ViewModel() {
 
     private data class Refresh(val running: Boolean = false, val error: String? = null)
 
@@ -66,6 +71,14 @@ class DetailViewModel(private val repo: IpoRepository, private val ipoId: String
     }
 
     fun toggleApplied() {
-        viewModelScope.launch { repo.toggleApplied(ipoId) }
+        viewModelScope.launch {
+            val applied = repo.toggleApplied(ipoId)
+            if (applied) {
+                val s = state.value.summary
+                if (s != null) reminders?.schedule(s.id, s.name, s.closeDate)
+            } else {
+                reminders?.cancel(ipoId)
+            }
+        }
     }
 }

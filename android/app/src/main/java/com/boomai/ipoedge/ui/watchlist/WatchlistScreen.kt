@@ -3,6 +3,12 @@ package com.boomai.ipoedge.ui.watchlist
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,7 +31,7 @@ import com.boomai.ipoedge.ui.vmFactory
 import com.boomai.ipoedge.util.Fmt
 
 @Composable
-fun WatchlistScreen(onOpenIpo: (String) -> Unit) {
+fun WatchlistScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: WatchlistViewModel = viewModel(factory = vmFactory { WatchlistViewModel(container.repository) })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -33,13 +39,16 @@ fun WatchlistScreen(onOpenIpo: (String) -> Unit) {
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp)) {
-                Text("Watchlist", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "You get alerts for starred IPOs: opening day, allotment and listing.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(Modifier.padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                Column {
+                    Text("Watchlist", style = MaterialTheme.typography.headlineSmall)
+                    Text(
+                        "You get alerts for starred IPOs: opening day, allotment and listing.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             when {
                 state.loading -> LoadingView()

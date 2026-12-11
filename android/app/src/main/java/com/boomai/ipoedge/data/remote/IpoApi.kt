@@ -43,6 +43,17 @@ class IpoApi(
         return decode(body) { json.decodeFromString(IpoListResponse.serializer(), it) }
     }
 
+    /** GET /v1/history?year=&type=&q= (all parameters optional). */
+    suspend fun history(year: Int?, type: String?, query: String?): HistoryResponse {
+        val url = base.newBuilder().addPathSegments("v1/history").apply {
+            if (year != null) addQueryParameter("year", year.toString())
+            if (!type.isNullOrBlank()) addQueryParameter("type", type)
+            if (!query.isNullOrBlank()) addQueryParameter("q", query.trim())
+        }.build()
+        val body = fetchBody(url)
+        return decode(body) { json.decodeFromString(HistoryResponse.serializer(), it) }
+    }
+
     /** Raw JSON body of /v1/ipos/{id} (stored verbatim in the cache after validation by [parseDetail]). */
     suspend fun fetchDetailBody(id: String): String {
         val url = base.newBuilder().addPathSegments("v1/ipos").addPathSegment(id).build()

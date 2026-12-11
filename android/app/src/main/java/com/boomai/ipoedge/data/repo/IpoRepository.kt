@@ -86,16 +86,29 @@ class IpoRepository(
         Result.failure(e)
     }
 
+    /** Past IPOs (not cached offline; the History tab shows an error when offline). */
+    suspend fun history(year: Int?, type: String?, query: String?): Result<com.boomai.ipoedge.data.remote.HistoryResponse> = try {
+        Result.success(api.history(year, type, query))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+    suspend fun appliedIds(): Set<String> = dao.getFlags().filter { it.applied }.map { it.ipoId }.toSet()
+
     suspend fun toggleWatch(id: String) = updateFlags(id) { it.copy(watched = !it.watched) }
 
-    suspend fun toggleApplied(id: String) = updateFlags(id) { it.copy(applied = !it.applied) }
+    /** @return the new "applied" state. */
+    suspend fun toggleApplied(id: String): Boolean = updateFlags(id) { it.copy(applied = !it.applied) }.applied
 
-    private suspend fun updateFlags(id: String, change: (IpoFlags) -> IpoFlags) {
-        db.withTransaction {
+    private suspend fun updateFlags(id: String, change: (IpoFlags) -> IpoFlags): IpoFlags {
+        return db.withTransaction {
             val cur = dao.getFlag(id)?.let { IpoFlags(it.watched, it.applied) } ?: IpoFlags()
             val next = change(cur)
             dao.upsertFlag(IpoFlagsEntity(id, next.watched, next.applied))
             dao.deleteEmptyFlags()
+            next
         }
     }
 
