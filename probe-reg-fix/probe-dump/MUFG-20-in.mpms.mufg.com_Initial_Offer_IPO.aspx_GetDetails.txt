@@ -1,0 +1,7 @@
+POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+req-body: {"MODE":"1"}
+status: 401
+resp-headers: {"access-control-allow-credentials":"true","access-control-allow-headers":"Origin, X-Requested-With, Content-Type, Accept","access-control-allow-methods":"GET,POST","alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"91","content-security-policy":"nosniff","content-type":"application/json; charset=utf-8","date":"Fri, 11 Dec 2026 09:46:06 GMT","expires":"Fri, 11 Dec 2026 09:46:06 GMT","feature-policy":"vibrate 'self'; usermedia *; sync-xhr 'self'","jsonerror":"true","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server-timing":"cdn-cache; desc=MISS, edge; dur=159, origin; dur=154, ak_p; desc=\"1796982366446_389380947_2887933990_31333_7859_11_0_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","x-content-type-options":"nosniff","x-frame-options":"DENY","x-xss-protection":"1; mode=block"}
+length: 91
+-----
+{"Message":"There was an error processing the request.","StackTrace":"","ExceptionType":""}

@@ -1,0 +1,4616 @@
+GET https://www.purvashare.com/investor-service/ipo-query
+req-body: -
+status: 200
+resp-headers: {"connection":"keep-alive","content-length":"152484","content-type":"text/html; charset=utf-8","cross-origin-opener-policy":"same-origin","date":"Fri, 11 Dec 2026 09:46:24 GMT","referrer-policy":"same-origin","server":"nginx","strict-transport-security":"max-age=31536000; includeSubDomains; preload","vary":"Cookie, User-Agent","x-content-type-options":"nosniff, nosniff","x-frame-options":"SAMEORIGIN","x-xss-protection":"1; mode=block"}
+length: 152410
+-----
+<!doctype html>
+
+
+
+
+<html lang='en' data-ng-csp="no-unsafe-eval">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="keywords" content=", Sharegistry, Initial Public Offer, Share Transfer Agents, Custodians, Registrars">
+    <meta name="description"
+        content="Purva Sharegistry (India) Pvt. Ltd. Purva Is SEBI Regd. Category I - Registrars to Initial Public Offer (IPO) &amp; Share Transfer Agents (STA) since 1991.">
+    <meta name="author" content="purva_sharegitry">
+
+    <title>IPO Allotment Query - Purva Sharegistry India Pvt Ltd</title>
+    <base target="_self">
+
+    <!-- favicon - Updated to force browser refresh -->
+    <!-- Root level favicon.ico (Safari requires this) -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20250102" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=20250102" />
+    <!-- PNG format for modern browsers -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon.png?v=20250102" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon.png?v=20250102" />
+    <!-- Apple touch icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/img/favicon.png?v=20250102" />
+    <!-- Windows tile -->
+    <meta name="msapplication-TileImage" content="/static/img/favicon.png?v=20250102" />
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css" href="/static/vendors/bootstrap/css/bootstrap.min.css" media="all" />
+    <!-- Fonts Awesome CSS -->
+    <link rel="stylesheet" type="text/css" type="text/css" href="/static/vendors/fontawesome/css/all.min.css" />
+    <!-- Elmentkit Icon CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="/static/vendors/elementskit-icon-pack/assets/css/ekiticons.css" />
+    <!-- progress bar CSS -->
+    <link rel="stylesheet" type="text/css" href="/static/vendors/progressbar-fill-visible/css/progressBar.css" />
+    <!-- jquery-ui css -->
+    <!-- <link rel="stylesheet" type="text/css" href="/static/vendors/jquery-ui/jquery-ui.css" /> -->
+    <link rel="stylesheet" type="text/css" href='https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css' />
+
+    <!-- modal video css -->
+    <link rel="stylesheet" type="text/css" href="/static/vendors/modal-video/modal-video.min.css" />
+    <!-- light box css -->
+    <link rel="stylesheet" type="text/css" href="/static/vendors/fancybox/dist/jquery.fancybox.min.css" />
+    <!-- slick slider css -->
+    <link rel="stylesheet" type="text/css" href="/static/vendors/slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="/static/vendors/slick/slick-theme.css" />
+    <!-- owl slider css -->
+    <link rel="stylesheet" type="text/css" href="/static/vendors/owl/owl.carousel.css" />
+    <link rel="stylesheet" type="text/css" href="/static/vendors/owl/owl.theme.css" />
+    <!-- Google Font -->
+    <link rel="stylesheet" type="text/css" href="/static/google_css2.css" />
+    <link rel="stylesheet" type="text/css" href="/static/style.css" />
+
+    <!-- Accessibility Toolbar Styles -->
+    <style>
+        :root {
+            --acc-toolbar-height: 40px;
+            --site-switch-banner-height: 0px;
+            --site-header-top: calc(var(--acc-toolbar-height) + var(--site-switch-banner-height));
+            --site-fixed-offset: calc(var(--site-header-top) + 80px);
+        }
+
+        /* Tablet + phone: stacked toolbar (prevents DP notice overlapping controls) */
+        @media (max-width: 1199px) {
+            :root {
+                --acc-toolbar-height: 76px;
+                --site-switch-banner-height: 0px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            :root {
+                --acc-toolbar-height: 72px;
+                --site-switch-banner-height: 0px;
+            }
+        }
+
+        /* ==================== ACCESSIBILITY TOOLBAR ==================== */
+        .accessibility-toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000000;
+            background: #1e1e1e;
+            border-bottom: 1px solid #333;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .accessibility-toolbar > .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .accessibility-bar-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+            height: 40px;
+            width: 100%;
+            position: relative;
+        }
+
+        .acc-site-switch {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            max-width: min(720px, calc(100vw - 320px));
+            color: #ffffff;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+            text-align: center;
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .acc-site-switch span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+        }
+
+        .acc-site-switch i {
+            flex-shrink: 0;
+            color: #f0c040;
+            font-size: 14px;
+        }
+
+        .acc-site-switch a {
+            flex-shrink: 0;
+            color: #89a6ef;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            white-space: nowrap;
+            cursor: pointer;
+            position: relative;
+            z-index: 3;
+        }
+
+        .acc-site-switch a:hover,
+        .acc-site-switch a:focus-visible {
+            color: #ffffff;
+        }
+
+        .acc-toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+            margin-left: auto;
+            position: relative;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        /* Skip / main landmark focus: scroll below fixed toolbar + banner + header */
+        html {
+            scroll-padding-top: var(--site-fixed-offset);
+        }
+
+        #main-content {
+            scroll-margin-top: var(--site-fixed-offset);
+        }
+
+        .acc-label {
+            color: #aaa;
+            font-size: 11px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            margin-right: 4px;
+        }
+
+        .acc-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .acc-group-label {
+            color: #888;
+            font-size: 10px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            margin-right: 4px;
+        }
+
+        .acc-separator {
+            width: 1px;
+            height: 20px;
+            background: #444;
+        }
+
+        .acc-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            border: 1.5px solid #444;
+            background: #2a2a2a;
+            color: #f0c040;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+            padding: 0;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .acc-btn:hover {
+            border-color: #4a90e2;
+            background: #333;
+            color: #fff;
+        }
+
+        .acc-btn.acc-active {
+            border-color: #4a90e2 !important;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.4);
+        }
+
+        /* Theme-specific button appearances */
+        .acc-btn.theme-default-btn {
+            background: #172852;
+            color: #fff;
+            border-color: #2a4a8f;
+        }
+
+        .acc-btn.theme-light-btn {
+            background: #fff;
+            color: #333;
+            border-color: #ccc;
+        }
+
+        .acc-btn.theme-dark-btn {
+            background: #555;
+            color: #fff;
+            border-color: #666;
+        }
+
+        .acc-btn.theme-default-btn.acc-active,
+        .acc-btn.theme-light-btn.acc-active,
+        .acc-btn.theme-dark-btn.acc-active {
+            border-color: #4a90e2 !important;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.5);
+        }
+
+        /* Zoom button sizes */
+        .acc-btn.zoom-out-btn {
+            font-size: 11px;
+        }
+
+        .acc-btn.zoom-in-btn {
+            font-size: 14px;
+        }
+
+        /* iPad / tablet / phone: stack notice above controls — no absolute overlay */
+        @media (max-width: 1199px) {
+            .accessibility-toolbar {
+                height: auto;
+                min-height: 76px;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+            }
+
+            .acc-site-switch {
+                position: static;
+                left: auto;
+                top: auto;
+                transform: none;
+                width: 100%;
+                max-width: none;
+                padding: 8px 16px;
+                font-size: 12px;
+                gap: 5px;
+                border-bottom: 1px solid #333;
+                box-sizing: border-box;
+                justify-content: center;
+                text-align: center;
+                flex-wrap: wrap;
+            }
+
+            .acc-site-switch span {
+                white-space: normal;
+                overflow: visible;
+                text-overflow: unset;
+                text-align: center;
+            }
+
+            .acc-site-switch i {
+                font-size: 12px;
+            }
+
+            .accessibility-toolbar > .container {
+                width: 100%;
+                max-width: none;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .accessibility-bar-content {
+                height: 36px;
+                gap: 8px;
+                justify-content: flex-end;
+            }
+
+            .acc-label,
+            .acc-group-label {
+                display: none;
+            }
+
+            .acc-btn {
+                width: 26px;
+                height: 26px;
+                font-size: 11px;
+            }
+
+            .acc-separator {
+                height: 16px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .accessibility-toolbar {
+                min-height: 72px;
+            }
+
+            .acc-site-switch {
+                padding: 8px 14px;
+                font-size: 11px;
+                gap: 4px;
+                line-height: 1.45;
+            }
+
+            .acc-site-switch i {
+                font-size: 11px;
+            }
+
+            .accessibility-toolbar > .container {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .acc-site-switch {
+                font-size: 10.5px;
+                padding: 8px 12px;
+                gap: 4px;
+            }
+        }
+
+        /* ==================== THEME: DARK ==================== */
+        /* No background images; black replaces every image/blue background */
+        html.theme-dark * {
+            background-image: none !important;
+        }
+
+        /* Global black background + white text */
+        html.theme-dark body,
+        html.theme-dark #page,
+        html.theme-dark .site-main,
+        html.theme-dark section,
+        html.theme-dark div,
+        html.theme-dark main,
+        html.theme-dark article,
+        html.theme-dark aside {
+            background-color: #000 !important;
+            color: #e8e8e8 !important;
+        }
+
+        /* No blue anywhere — headings white */
+        html.theme-dark h1,
+        html.theme-dark h2,
+        html.theme-dark h3,
+        html.theme-dark h4,
+        html.theme-dark h5,
+        html.theme-dark h6 {
+            color: #ffffff !important;
+        }
+
+        html.theme-dark p,
+        html.theme-dark li,
+        html.theme-dark span,
+        html.theme-dark td,
+        html.theme-dark th,
+        html.theme-dark label {
+            color: #e8e8e8 !important;
+        }
+
+        html.theme-dark a:not(.acc-btn) {
+            color: #cccccc !important;
+        }
+
+        /* Header — black, not blue */
+        html.theme-dark .financity-style-header,
+        html.theme-dark .financity-style-header.financity-sticky-header,
+        html.theme-dark .financity-header-background {
+            background: #000 !important;
+            background-color: #000 !important;
+        }
+
+        /* Nav links stay white */
+        html.theme-dark .financity-menu-list>li>a,
+        html.theme-dark .financity-menu-list>li>.nav-submenu-toggle,
+        html.theme-dark .mobile-drawer-menu>li>a,
+        html.theme-dark .mobile-submenu li a {
+            color: #e8e8e8 !important;
+        }
+
+        /* Dropdowns — dark */
+        html.theme-dark .financity-menu-list .sub-menu,
+        html.theme-dark .profile-dropdown-menu {
+            background: #111 !important;
+        }
+
+        html.theme-dark .financity-menu-list .sub-menu li a,
+        html.theme-dark .profile-dropdown-item {
+            color: #e8e8e8 !important;
+        }
+
+        html.theme-dark .financity-menu-list .sub-menu li a:hover,
+        html.theme-dark .profile-dropdown-item:hover {
+            background: #1a1a1a !important;
+        }
+
+        /* Cards, tables */
+        html.theme-dark .card,
+        html.theme-dark .card-body,
+        html.theme-dark table,
+        html.theme-dark .table {
+            background-color: #111 !important;
+            color: #e8e8e8 !important;
+        }
+
+        html.theme-dark table thead th,
+        html.theme-dark .table thead th {
+            background-color: #1a1a1a !important;
+            color: #fff !important;
+            border-color: #333 !important;
+        }
+
+        html.theme-dark table td,
+        html.theme-dark table th,
+        html.theme-dark .table td,
+        html.theme-dark .table th {
+            border-color: #222 !important;
+            color: #e8e8e8 !important;
+        }
+
+        /* Forms — black bg, white text, gray border (no blue) */
+        html.theme-dark .form-control,
+        html.theme-dark input[type="text"],
+        html.theme-dark input[type="email"],
+        html.theme-dark input[type="tel"],
+        html.theme-dark input[type="number"],
+        html.theme-dark input[type="password"],
+        html.theme-dark input[type="date"],
+        html.theme-dark input[type="file"],
+        html.theme-dark textarea,
+        html.theme-dark select {
+            background-color: #111 !important;
+            color: #e8e8e8 !important;
+            border-color: #444 !important;
+        }
+
+        html.theme-dark .financity-form-wrapper,
+        html.theme-dark .financity-form-title,
+        html.theme-dark .financity-form-description,
+        html.theme-dark label.control-label,
+        html.theme-dark form label {
+            background-color: #000 !important;
+            color: #e8e8e8 !important;
+        }
+
+        /* Buttons — dark gray instead of blue */
+        html.theme-dark .button-round-primary,
+        html.theme-dark button[type="submit"],
+        html.theme-dark input[type="submit"],
+        html.theme-dark .btn-primary {
+            background-color: #333 !important;
+            border-color: #555 !important;
+            color: #fff !important;
+        }
+
+        html.theme-dark .button-round-primary:hover,
+        html.theme-dark button[type="submit"]:hover,
+        html.theme-dark .btn-primary:hover {
+            background-color: #444 !important;
+        }
+
+        /* Footer */
+        html.theme-dark .financity-footer,
+        html.theme-dark .financity-footer-top {
+            background-color: #000 !important;
+        }
+
+        html.theme-dark .financity-footer-bottom {
+            background-color: #000 !important;
+            border-top: 1px solid #222 !important;
+        }
+
+        /* Mobile drawer */
+        html.theme-dark .mobile-drawer {
+            background: #000 !important;
+        }
+
+        html.theme-dark .mobile-profile-section {
+            border-bottom-color: #333 !important;
+        }
+
+        /* ---- DARK THEME: High-contrast overrides ---- */
+        /* Kill every rgba/muted colour that causes low contrast on black */
+        html.theme-dark .mobile-profile-header i,
+        html.theme-dark .mobile-profile-name,
+        html.theme-dark .mobile-profile-email,
+        html.theme-dark .mobile-acc-label,
+        html.theme-dark .mobile-drawer-close,
+        html.theme-dark .mobile-drawer-menu>li>a,
+        html.theme-dark .mobile-submenu li a {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-dark .mobile-profile-btn {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-dark .mobile-profile-btn.logout-btn {
+            color: #ff8080 !important;
+        }
+
+        html.theme-dark .mobile-drawer-menu>li {
+            border-bottom-color: #222 !important;
+        }
+
+        html.theme-dark .mobile-submenu {
+            background: #0a0a0a !important;
+        }
+
+        html.theme-dark .mobile-submenu li {
+            border-top-color: #222 !important;
+        }
+
+        /* Profile dropdown */
+        html.theme-dark .profile-dropdown-header {
+            background: #111 !important;
+        }
+
+        html.theme-dark .profile-name {
+            color: #ffffff !important;
+        }
+
+        html.theme-dark .profile-email {
+            color: #cccccc !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-dark .profile-dropdown-item {
+            color: #e8e8e8 !important;
+        }
+
+        html.theme-dark .profile-dropdown-item i {
+            color: #aaaaaa !important;
+        }
+
+        html.theme-dark .profile-dropdown-divider {
+            background: #333 !important;
+        }
+
+        html.theme-dark .profile-dropdown-item.logout-item {
+            color: #ff8080 !important;
+        }
+
+        html.theme-dark .profile-dropdown-item.logout-item i {
+            color: #ff8080 !important;
+        }
+
+        /* Footer text — white, not muted grey */
+        html.theme-dark .financity-footer-description,
+        html.theme-dark .financity-footer-contact-item,
+        html.theme-dark .financity-footer-contact-item a,
+        html.theme-dark .financity-footer-links li a,
+        html.theme-dark .financity-footer-social a,
+        html.theme-dark .financity-footer-title,
+        html.theme-dark .copyright {
+            color: #e8e8e8 !important;
+            opacity: 1 !important;
+        }
+
+        /* Form placeholders */
+        html.theme-dark ::placeholder {
+            color: #888 !important;
+            opacity: 1 !important;
+        }
+
+        /* User name in header */
+        html.theme-dark .user-name-text {
+            color: #ffffff !important;
+        }
+
+        /* ==================== THEME: LIGHT ==================== */
+        /* No background images; white replaces every image/blue background */
+        html.theme-light * {
+            background-image: none !important;
+        }
+
+        /* Global white background + dark text */
+        html.theme-light body,
+        html.theme-light #page,
+        html.theme-light .site-main,
+        html.theme-light section,
+        html.theme-light div,
+        html.theme-light main,
+        html.theme-light article,
+        html.theme-light aside {
+            background-color: #fff !important;
+            color: #1a1a1a !important;
+        }
+
+        /* No blue — headings dark */
+        html.theme-light h1,
+        html.theme-light h2,
+        html.theme-light h3,
+        html.theme-light h4,
+        html.theme-light h5,
+        html.theme-light h6 {
+            color: #000 !important;
+        }
+
+        html.theme-light p,
+        html.theme-light li,
+        html.theme-light span,
+        html.theme-light td,
+        html.theme-light th,
+        html.theme-light label {
+            color: #1a1a1a !important;
+        }
+
+        html.theme-light a:not(.acc-btn) {
+            color: #333 !important;
+        }
+
+        /* lt-1: Header — white with a visible bottom border for separation */
+        html.theme-light .financity-style-header,
+        html.theme-light .financity-style-header.financity-sticky-header {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #ddd !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        html.theme-light .financity-header-background {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+        }
+
+        /* lt-2: Nav links — dark text on white header */
+        html.theme-light .financity-menu-list>li>a,
+        html.theme-light .financity-menu-list>li>.nav-submenu-toggle {
+            color: #1a1a1a !important;
+        }
+
+        html.theme-light .financity-menu-list>li>a:hover,
+        html.theme-light .financity-menu-list>li>.nav-submenu-toggle:hover {
+            color: #333 !important;
+        }
+
+        /* lt-3: Active nav item underline — dark, not white */
+        html.theme-light .financity-menu-list>li.current-menu-item>a,
+        html.theme-light .financity-menu-list>li.active>a,
+        html.theme-light .financity-menu-list>li.current-menu-item>.nav-submenu-toggle,
+        html.theme-light .financity-menu-list>li.active>.nav-submenu-toggle {
+            border-bottom-color: #1a1a1a !important;
+            color: #000 !important;
+        }
+
+        /* lt-4: Hamburger bars — dark on white header */
+        html.theme-light .mobile-menu-toggle span {
+            background-color: #1a1a1a !important;
+        }
+
+        /* lt-5 + lt-6 + lt-7: Profile trigger — match nav link look on light theme */
+        html.theme-light .financity-main-menu-cart {
+            color: #1a1a1a !important;
+            background: transparent !important;
+        }
+
+        html.theme-light .financity-main-menu-cart:hover {
+            background: transparent !important;
+            color: #2d4a7c !important;
+        }
+
+        html.theme-light .user-name-text {
+            color: inherit !important;
+        }
+
+        html.theme-light .financity-main-menu-cart .dropdown-arrow,
+        html.theme-light .financity-main-menu-cart i {
+            color: inherit !important;
+        }
+
+        /* Dropdowns — white panel with dark text */
+        html.theme-light .financity-menu-list .sub-menu,
+        html.theme-light .profile-dropdown-menu {
+            background: #fff !important;
+            border: 1px solid #ddd !important;
+        }
+
+        html.theme-light .financity-menu-list .sub-menu li a {
+            color: #1a1a1a !important;
+            border-bottom-color: #eee !important;
+        }
+
+        html.theme-light .financity-menu-list .sub-menu li a:hover {
+            background: #f5f5f5 !important;
+            color: #000 !important;
+        }
+
+        html.theme-light .profile-dropdown-item {
+            color: #1a1a1a !important;
+        }
+
+        html.theme-light .profile-dropdown-item:hover {
+            background: #f5f5f5 !important;
+        }
+
+        /* Cards, tables */
+        html.theme-light .card,
+        html.theme-light .card-body {
+            background-color: #fff !important;
+            color: #1a1a1a !important;
+            border: 1px solid #ddd !important;
+        }
+
+        html.theme-light table thead th,
+        html.theme-light .table thead th {
+            background-color: #f0f0f0 !important;
+            color: #000 !important;
+            border-color: #ddd !important;
+        }
+
+        html.theme-light table td,
+        html.theme-light table th,
+        html.theme-light .table td,
+        html.theme-light .table th {
+            color: #1a1a1a !important;
+            border-color: #eee !important;
+        }
+
+        /* Forms — white bg, dark text, gray border (no blue) */
+        html.theme-light .form-control,
+        html.theme-light input[type="text"],
+        html.theme-light input[type="email"],
+        html.theme-light input[type="tel"],
+        html.theme-light input[type="number"],
+        html.theme-light input[type="password"],
+        html.theme-light input[type="date"],
+        html.theme-light input[type="file"],
+        html.theme-light textarea,
+        html.theme-light select {
+            background-color: #fff !important;
+            color: #1a1a1a !important;
+            border-color: #aaa !important;
+        }
+
+        html.theme-light .financity-form-wrapper,
+        html.theme-light .financity-form-title,
+        html.theme-light .financity-form-description,
+        html.theme-light label.control-label,
+        html.theme-light form label {
+            background-color: #fff !important;
+            color: #1a1a1a !important;
+        }
+
+        /* Buttons — dark gray instead of blue */
+        html.theme-light .button-round-primary,
+        html.theme-light button[type="submit"],
+        html.theme-light input[type="submit"],
+        html.theme-light .btn-primary {
+            background-color: #333 !important;
+            border-color: #333 !important;
+            color: #fff !important;
+        }
+
+        html.theme-light .button-round-primary:hover,
+        html.theme-light button[type="submit"]:hover,
+        html.theme-light .btn-primary:hover {
+            background-color: #000 !important;
+        }
+
+        /* Footer — light gray so it's distinct from page content */
+        html.theme-light .financity-footer,
+        html.theme-light .financity-footer-top {
+            background-color: #f0f0f0 !important;
+        }
+
+        html.theme-light .financity-footer-bottom {
+            background-color: #e5e5e5 !important;
+        }
+
+        html.theme-light .financity-footer-title {
+            color: #000 !important;
+        }
+
+        html.theme-light .financity-footer-links li a,
+        html.theme-light .financity-footer-contact-item,
+        html.theme-light .financity-footer-contact-item a,
+        html.theme-light .financity-footer-description,
+        html.theme-light .copyright {
+            color: #333 !important;
+        }
+
+        /* Mobile drawer */
+        html.theme-light .mobile-drawer {
+            background: #f0f0f0 !important;
+        }
+
+        html.theme-light .mobile-drawer-close {
+            color: #333 !important;
+        }
+
+        html.theme-light .mobile-drawer-menu>li>a {
+            color: #1a1a1a !important;
+        }
+
+        html.theme-light .mobile-drawer-menu>li {
+            border-bottom-color: #ddd !important;
+        }
+
+        html.theme-light .mobile-submenu {
+            background: #e5e5e5 !important;
+        }
+
+        html.theme-light .mobile-submenu li a {
+            color: #1a1a1a !important;
+        }
+
+        html.theme-light .mobile-submenu li {
+            border-top-color: #ccc !important;
+        }
+
+        /* ---- LIGHT THEME: High-contrast overrides ---- */
+        /* rgba colours that become invisible on light backgrounds */
+        html.theme-light .mobile-profile-header i {
+            color: #333 !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-light .mobile-profile-name {
+            color: #000 !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-light .mobile-profile-email {
+            color: #333 !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-light .mobile-acc-label {
+            color: #333 !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-light .mobile-profile-section {
+            border-bottom-color: #ccc !important;
+        }
+
+        html.theme-light .mobile-profile-btn {
+            color: #1a1a1a !important;
+            background: rgba(0, 0, 0, 0.06) !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-light .mobile-profile-btn.logout-btn {
+            color: #cc0000 !important;
+            background: rgba(204, 0, 0, 0.08) !important;
+        }
+
+        /* Profile dropdown */
+        html.theme-light .profile-dropdown-header {
+            background: #222 !important;
+        }
+
+        html.theme-light .profile-name {
+            color: #ffffff !important;
+        }
+
+        html.theme-light .profile-email {
+            color: #cccccc !important;
+            opacity: 1 !important;
+        }
+
+        html.theme-light .profile-dropdown-menu {
+            background: #ffffff !important;
+        }
+
+        html.theme-light .profile-dropdown-item {
+            color: #1a1a1a !important;
+        }
+
+        html.theme-light .profile-dropdown-item i {
+            color: #555 !important;
+        }
+
+        html.theme-light .profile-dropdown-divider {
+            background: #ddd !important;
+        }
+
+        html.theme-light .profile-dropdown-item.logout-item {
+            color: #cc0000 !important;
+        }
+
+        html.theme-light .profile-dropdown-item.logout-item i {
+            color: #cc0000 !important;
+        }
+
+        /* Footer text — dark on light footer */
+        html.theme-light .financity-footer-description,
+        html.theme-light .financity-footer-contact-item,
+        html.theme-light .financity-footer-contact-item a,
+        html.theme-light .financity-footer-links li a,
+        html.theme-light .financity-footer-social a,
+        html.theme-light .copyright {
+            color: #333 !important;
+            opacity: 1 !important;
+        }
+
+        /* Form placeholders */
+        html.theme-light ::placeholder {
+            color: #666 !important;
+            opacity: 1 !important;
+        }
+
+        /* lt-8: Select dropdown arrow — dark fill on white background */
+        html.theme-light select,
+        html.theme-light .form-select,
+        html.theme-light select.form-control {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231a1a1a' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 18px center !important;
+        }
+
+        /* lt-9: Form focus ring — neutral gray, not blue */
+        html.theme-light .form-control:focus,
+        html.theme-light input:focus,
+        html.theme-light textarea:focus,
+        html.theme-light select:focus {
+            border-color: #888 !important;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.10) !important;
+        }
+
+        /* dk-1: Select dropdown arrow — light fill on dark background */
+        html.theme-dark select,
+        html.theme-dark .form-select,
+        html.theme-dark select.form-control {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23e8e8e8' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 18px center !important;
+        }
+
+        /* dk-2: Form focus ring — neutral on dark */
+        html.theme-dark .form-control:focus,
+        html.theme-dark input:focus,
+        html.theme-dark textarea:focus,
+        html.theme-dark select:focus {
+            border-color: #777 !important;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.10) !important;
+        }
+
+        /* dk-3: Sub-menu item dividers — dark bg needs dark border */
+        html.theme-dark .financity-menu-list .sub-menu li a {
+            border-bottom-color: #333 !important;
+        }
+
+        /* ==================== ZOOM LEVELS ==================== */
+        /* Zoom is applied via CSS custom property --acc-zoom on #page only.
+           The accessibility toolbar lives outside #page and is never scaled.
+           Min: 80%  |  Default: 100%  |  Max: 130%  |  Step: 10% per click */
+        #page {
+            zoom: var(--acc-zoom, 1);
+            transform-origin: top left;
+        }
+
+        /* Disabled state for zoom buttons at limits */
+        .acc-btn.acc-disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
+
+    <!-- Financity Theme Styles for Header and Hero -->
+    <style>
+        /* PREVENT HORIZONTAL SCROLL - Global Fix */
+        html {
+            overflow-x: hidden !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        body {
+            overflow-x: hidden !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            position: relative;
+        }
+
+        /* Wrapper fix */
+        #page,
+        .full-page,
+        #main-content,
+        .site-main {
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+
+        /* Financity Style Header */
+        .financity-style-header {
+            position: absolute;
+            top: var(--site-header-top);
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 99;
+            background: transparent;
+            border-bottom: none;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        /* Sticky Header State */
+        .financity-style-header.financity-sticky-header {
+            position: fixed !important;
+            top: var(--site-header-top);
+            background: #172852 !important;
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .financity-style-header.financity-sticky-header .financity-header-background {
+            background: #172852;
+            opacity: 1;
+        }
+
+        .financity-style-header.financity-sticky-header .site-identity img {
+            max-height: 45px;
+            transition: all 0.3s ease;
+        }
+
+        /* Prevent content jump when header becomes fixed */
+        body.header-sticky-active {
+            padding-top: 0;
+        }
+
+        /* Add smooth transition to main content */
+        #page-container,
+        .full-page {
+            transition: padding-top 0.4s ease;
+        }
+
+        .financity-header-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: transparent;
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            pointer-events: none;
+            transition: background 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .fixed-header .financity-header-background {
+            background: rgba(23, 40, 82, 0.85);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .financity-style-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .financity-style-header .hgroup-wrap {
+            position: relative;
+            z-index: 3;
+            pointer-events: auto;
+        }
+
+        .financity-style-header .main-navigation,
+        .financity-style-header .site-identity {
+            position: relative;
+            pointer-events: auto;
+        }
+
+        .financity-style-header .site-identity img {
+            max-height: 50px;
+            width: auto;
+        }
+
+        /* Financity Menu Styling */
+        .financity-main-menu {
+            /* display: flex; */
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Ensure navigation is visible on desktop */
+        @media (min-width: 1200px) {
+            .financity-style-header nav#navigation.navigation {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                align-items: center;
+            }
+
+            /* .financity-style-header .main-navigation.financity-main-menu {
+                display: flex !important;
+            } */
+        }
+
+        .financity-menu-list {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 40px;
+        }
+
+        .financity-menu-list>li {
+            position: relative;
+            display: inline-block;
+            padding: 0;
+        }
+
+        .financity-menu-list>li>a {
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            white-space: nowrap;
+        }
+
+        .financity-menu-list>li>a i {
+            margin-right: 8px;
+            line-height: 1;
+            font-size: 16px;
+        }
+
+        .financity-menu-list>li.current-menu-item>a,
+        .financity-menu-list>li.active>a,
+        .financity-menu-list>li.current-menu-item>.nav-submenu-toggle,
+        .financity-menu-list>li.active>.nav-submenu-toggle {
+            border-bottom: 2px solid #ffffff;
+        }
+
+        .financity-menu-list>li>a:hover {
+            color: #89a6ef !important;
+        }
+
+        /* Dropdown Menu Styling */
+        .financity-menu-list>li.menu-item-has-children>a,
+        .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .financity-menu-list>li.menu-item-has-children>a:after,
+        .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle:after {
+            content: "\f0d7";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            font-size: 12px;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        /* DP nav: same RTA look, slightly tighter spacing for 6 items */
+        .dp-site-header .financity-menu-list {
+            gap: 40px;
+        }
+
+        .dp-site-header .financity-menu-list>li>a,
+        .dp-site-header .financity-menu-list>li>.nav-submenu-toggle {
+            font-size: 14px;
+            padding: 10px 16px;
+        }
+
+        .dp-site-header .financity-menu-list>li>a i {
+            margin-right: 6px;
+            font-size: 15px;
+        }
+
+        /* DP ID badge — pinned to far top-right of DP header */
+        .dp-header-id {
+            display: none;
+        }
+
+        .dp-site-header .dp-header-id {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            position: absolute;
+            top: 50%;
+            right: 24px;
+            transform: translateY(-50%);
+            z-index: 5;
+            color: #ffffff;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 6px;
+            line-height: 1.2;
+            pointer-events: auto;
+        }
+
+        .dp-header-id strong {
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        html.theme-light .dp-site-header .dp-header-id {
+            color: #172852;
+            border-color: rgba(23, 40, 82, 0.25);
+        }
+
+        /* Shared responsive desktop layout: logo left, navigation centered */
+        @media (min-width: 1200px) {
+            .financity-style-header .hgroup-wrap {
+                display: flex !important;
+                width: 100%;
+                min-width: 0;
+                justify-content: flex-start !important;
+                align-items: center !important;
+                flex-wrap: nowrap;
+                gap: clamp(12px, 2vw, 40px);
+            }
+
+            .financity-style-header .site-identity {
+                flex: 0 0 auto;
+            }
+
+            .financity-style-header .main-navigation.financity-main-menu {
+                flex: 1 1 auto;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-left: 0;
+            }
+
+            .financity-style-header nav#navigation.navigation {
+                display: flex;
+                min-width: 0;
+                align-items: center;
+                justify-content: center;
+                gap: 0;
+            }
+
+            /* Logo↔Home only — do not add the same gap before admin */
+            .financity-style-header nav#navigation > .site-identity {
+                margin-right: 20px;
+            }
+
+            .financity-style-header nav#navigation > .site-identity .site-title {
+                margin: 0;
+            }
+
+            .financity-style-header .financity-menu-list {
+                justify-content: center;
+                gap: clamp(0px, 0.8vw, 12px);
+            }
+
+            /* Reserve the right edge for the DP ID without disturbing menu centering. */
+            .dp-site-header .main-navigation.financity-main-menu {
+                padding-right: 108px;
+            }
+        }
+
+        @media (max-width: 1199px) {
+            .dp-site-header .dp-header-id {
+                right: 64px;
+                font-size: 12px;
+                padding: 5px 10px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .dp-site-header .dp-header-id {
+                right: 52px;
+                top: 50%;
+                font-size: 10px;
+                padding: 4px 8px;
+                max-width: calc(100vw - 170px);
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .dp-site-header .site-identity img {
+                max-height: 36px;
+            }
+        }
+
+        @media (max-width: 1399px) and (min-width: 1200px) {
+            .financity-style-header .hgroup-wrap {
+                gap: 12px;
+            }
+
+            .financity-style-header nav#navigation > .site-identity {
+                margin-right: 8px;
+            }
+
+            .financity-style-header .site-identity img {
+                max-width: 150px;
+                max-height: 42px;
+            }
+
+            .financity-style-header .financity-menu-list {
+                gap: 0;
+            }
+
+            .financity-style-header.site-header .main-navigation ul.financity-menu-list>li>a,
+            .financity-style-header.site-header .main-navigation ul.financity-menu-list>li>.nav-submenu-toggle {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+
+            .dp-site-header .financity-menu-list>li>a,
+            .dp-site-header .financity-menu-list>li>.nav-submenu-toggle,
+            .financity-style-header.dp-site-header .main-navigation ul.financity-menu-list>li>a,
+            .financity-style-header.dp-site-header .main-navigation ul.financity-menu-list>li>.nav-submenu-toggle {
+                font-size: 12px;
+                padding: 10px 7px;
+            }
+
+            .dp-site-header .main-navigation.financity-main-menu {
+                padding-right: 96px;
+            }
+
+            .dp-site-header .dp-header-id {
+                font-size: 11px;
+                padding: 5px 10px;
+                right: 12px;
+            }
+        }
+
+        /* Match top-level links; button used for WCAG keyboard disclosure */
+        .financity-menu-list>li>.nav-submenu-toggle {
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            white-space: nowrap;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            width: auto;
+            box-sizing: border-box;
+        }
+
+        /* Beat theme style.css so links and dropdown titles share font + horizontal padding */
+        .financity-style-header.site-header .main-navigation .navigation>ul.financity-menu-list>li {
+            padding: 0;
+        }
+
+        .financity-style-header.site-header .main-navigation ul.financity-menu-list>li>a,
+        .financity-style-header.site-header .main-navigation ul.financity-menu-list>li>.nav-submenu-toggle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+
+        /* Sublist headings (dropdown parents) — bold */
+        .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle,
+        .financity-style-header.site-header .main-navigation ul.financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle {
+            font-weight: 700 !important;
+        }
+
+        .financity-style-header.dp-site-header .main-navigation ul.financity-menu-list>li>a,
+        .financity-style-header.dp-site-header .main-navigation ul.financity-menu-list>li>.nav-submenu-toggle {
+            padding: 10px 16px;
+        }
+
+        .financity-menu-list>li>.nav-submenu-toggle:hover {
+            color: #89a6ef !important;
+        }
+
+        /* WCAG 2.4.7 — keyboard focus visible; matches hover styles when tabbing */
+        .accessibility-toolbar .acc-btn:focus-visible,
+        .financity-style-header a:focus-visible,
+        .financity-style-header button:focus-visible,
+        .mobile-drawer a:focus-visible,
+        .mobile-drawer button:focus-visible,
+        .financity-footer a:focus-visible,
+        .financity-footer button:focus-visible {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+
+        .accessibility-toolbar .acc-btn:focus-visible {
+            border-color: #4a90e2;
+            background: #333;
+            color: #fff;
+        }
+
+        .financity-menu-list>li>a:focus-visible {
+            color: #89a6ef !important;
+        }
+
+        .financity-menu-list>li>.nav-submenu-toggle:focus-visible {
+            color: #89a6ef !important;
+            outline: 2px solid #89a6ef;
+            outline-offset: 2px;
+        }
+
+        .financity-menu-list .sub-menu li a:focus-visible {
+            background: #f5f5f5 !important;
+            color: #172852 !important;
+            padding-left: 25px;
+        }
+
+        .financity-style-header .profile-dropdown-item:focus-visible {
+            background: #f8fafc;
+            color: #2d4a7c;
+        }
+
+        .financity-style-header .profile-dropdown-item:focus-visible i {
+            color: #2d4a7c;
+        }
+
+        .mobile-drawer-menu>li>a:focus-visible {
+            color: #ffffff;
+        }
+
+        .financity-footer-links li a:focus-visible,
+        .financity-footer-contact-item a:focus-visible {
+            color: #ffffff;
+        }
+
+        .financity-footer-social a:focus-visible {
+            color: #5b9bd5;
+        }
+
+        html.theme-light .financity-style-header a:focus-visible,
+        html.theme-light .financity-style-header button:focus-visible,
+        html.theme-light .mobile-drawer a:focus-visible,
+        html.theme-light .mobile-drawer button:focus-visible {
+            outline-color: #172852;
+        }
+
+        html.theme-light .financity-menu-list>li>a:focus-visible,
+        html.theme-light .financity-menu-list>li>.nav-submenu-toggle:focus-visible {
+            color: #333 !important;
+        }
+
+        .financity-menu-list>li.menu-item-has-children>.sub-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            /* Center under this heading so it does not drift into the next nav label */
+            left: 50%;
+            right: auto;
+            background: #ffffff !important;
+            min-width: 100%;
+            width: max-content;
+            max-width: 280px;
+            list-style: none;
+            margin: 0;
+            padding: 8px 0;
+            z-index: 99999 !important;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-6px);
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Kill theme style.css right-align on last items — always stay under own heading */
+        .financity-style-header.site-header .main-navigation ul.financity-menu-list>li.menu-item-has-children>.sub-menu,
+        .financity-style-header.site-header .main-navigation ul.financity-menu-list>li:last-child>.sub-menu,
+        .financity-style-header.site-header .main-navigation ul.financity-menu-list>li:nth-last-child(2)>.sub-menu {
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%) translateY(-6px);
+        }
+
+        /*
+         * WCAG 2.2 — desktop header submenus (1.4.13, 2.1.1):
+         * - :hover — pointer users
+         * - :focus-within — Tab/arrow focus into parent or submenu links
+         * - [aria-expanded="true"] (below) — keyboard disclosure + NVDA state
+         */
+        @media (min-width: 1200px) {
+            .financity-style-header,
+            .financity-style-header .container,
+            .financity-style-header .hgroup-wrap,
+            .financity-style-header .main-navigation,
+            .financity-style-header nav#navigation.navigation {
+                overflow: visible !important;
+            }
+
+            /* Invisible bridge so pointer can reach submenu without hover gap (1.4.13) */
+            .financity-menu-list>li.menu-item-has-children::after {
+                content: '';
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                height: 10px;
+                background: transparent;
+            }
+
+            .financity-menu-list>li.menu-item-has-children:hover>.sub-menu,
+            .financity-menu-list>li.menu-item-has-children:focus-within>.sub-menu {
+                display: block !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: translateX(-50%) translateY(0) !important;
+            }
+        }
+
+        /* Open submenu when disclosure button aria-expanded is true (keyboard / click / SR) */
+        .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle[aria-expanded="true"]+.sub-menu {
+            display: block !important;
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Override conflicting styles from original theme */
+        .financity-style-header .financity-menu-list>li.menu-item-has-children>.sub-menu,
+        .financity-style-header .main-navigation .financity-menu-list>li.menu-item-has-children>.sub-menu {
+            background: #ffffff !important;
+        }
+
+        .financity-style-header .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle[aria-expanded="true"]+.sub-menu,
+        .financity-style-header .main-navigation .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle[aria-expanded="true"]+.sub-menu {
+            display: block !important;
+            background: #ffffff !important;
+            transform: translateX(-50%) translateY(0) !important;
+        }
+
+        .financity-style-header .main-navigation .main-navigation-sub-menu {
+            display: block !important;
+            background: #ffffff !important;
+        }
+
+        .financity-menu-list .sub-menu li {
+            display: block !important;
+        }
+
+        .financity-menu-list .sub-menu li a {
+            color: #333333 !important;
+            padding: 12px 20px;
+            display: flex !important;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Open Sans', sans-serif;
+            border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap;
+        }
+
+        .financity-menu-list .sub-menu li:last-child a {
+            border-bottom: none;
+        }
+
+        .financity-menu-list .sub-menu li a:hover {
+            background: #f5f5f5 !important;
+            color: #172852 !important;
+            padding-left: 25px;
+        }
+
+        /* Right Side Icons — inside <nav>; no extra margin (match menu item spacing) */
+        .financity-main-menu-right-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-left: 0;
+        }
+
+        /* Adjust spacing for medium desktop screens to prevent text wrapping */
+        @media (max-width: 1399px) and (min-width: 1200px) {
+            .financity-menu-list>li>a,
+            .financity-menu-list>li>.nav-submenu-toggle,
+            .financity-style-header.site-header .main-navigation ul.financity-menu-list>li>a,
+            .financity-style-header.site-header .main-navigation ul.financity-menu-list>li>.nav-submenu-toggle {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+
+            .financity-style-header.dp-site-header .main-navigation ul.financity-menu-list>li>a,
+            .financity-style-header.dp-site-header .main-navigation ul.financity-menu-list>li>.nav-submenu-toggle {
+                padding: 10px 7px;
+                font-size: 12px;
+            }
+
+            .financity-menu-list>li>a i {
+                font-size: 15px;
+                margin-right: 6px;
+            }
+
+            .financity-menu-list>li.menu-item-has-children>a:after,
+            .financity-menu-list>li.menu-item-has-children>.nav-submenu-toggle:after {
+                font-size: 11px;
+            }
+
+            .financity-main-menu-right-wrap {
+                gap: 0;
+                margin-left: 0;
+            }
+
+            .financity-main-menu-cart {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+
+            .financity-main-menu-cart .user-name-text {
+                font-size: 12px;
+            }
+        }
+
+        .financity-main-menu-cart {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            background: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .financity-main-menu-cart:hover {
+            color: #89a6ef;
+            background: transparent;
+            text-decoration: none;
+        }
+
+        .financity-main-menu-cart .user-name-text {
+            font-size: 15px;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+            color: inherit;
+        }
+
+        .user-name-text {
+            color: #ffffff;
+        }
+
+        .financity-main-menu-cart > i {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .financity-main-menu-cart .dropdown-arrow {
+            font-size: 12px;
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .financity-user-profile-menu {
+            position: relative;
+        }
+
+        /* Keep dropdown visible when hovering over dropdown itself */
+        .profile-dropdown-menu:hover {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Profile Dropdown Menu */
+        .profile-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: #ffffff;
+            min-width: 280px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 99999;
+            overflow: hidden;
+        }
+
+        /* Add padding to profile menu to bridge gap for hover */
+        .financity-user-profile-menu::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: transparent;
+        }
+
+        .financity-user-profile-menu.active .profile-dropdown-menu,
+        .financity-user-profile-menu:hover .profile-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .financity-user-profile-menu.active .dropdown-arrow,
+        .financity-user-profile-menu:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .profile-dropdown-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #2d4a7c 0%, #4a6fa5 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-dropdown-header i {
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .profile-email {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            word-break: break-all;
+            overflow-wrap: break-word;
+        }
+
+        .profile-dropdown-divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 8px 0;
+        }
+
+        .profile-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .profile-dropdown-item:hover {
+            background: #f8fafc;
+            color: #2d4a7c;
+        }
+
+        .profile-dropdown-item i {
+            width: 20px;
+            font-size: 16px;
+            color: #6b7280;
+            transition: color 0.3s ease;
+        }
+
+        .profile-dropdown-item:hover i {
+            color: #2d4a7c;
+        }
+
+        .profile-dropdown-item.logout-item {
+            color: #dc2626;
+        }
+
+        .profile-dropdown-item.logout-item:hover {
+            background: #fef2f2;
+        }
+
+        .profile-dropdown-item.logout-item i {
+            color: #dc2626;
+        }
+
+        .financity-top-cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #3740b0;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .financity-main-menu-cart {
+            position: relative;
+        }
+
+        .financity-hero {
+            z-index: 1;
+        }
+
+        /* Modern Form Styling - Global Theme */
+        .financity-form-wrapper {
+            background-color: #f5f5f5;
+            padding: 60px 0;
+        }
+
+        .financity-form-title {
+            font-size: 36px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .financity-form-title-underline {
+            width: 80px;
+            height: 3px;
+            background-color: #333333;
+            margin-bottom: 25px;
+        }
+
+        .financity-form-description {
+            font-size: 16px;
+            color: #666666;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Form Group Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .row.g-3>*,
+        .row.g-4>* {
+            margin-bottom: 20px;
+        }
+
+        .row.g-3>*:last-child,
+        .row.g-4>*:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Label Styling */
+        .financity-form label,
+        label.control-label,
+        form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 8px;
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.4;
+        }
+
+        label.control-label:after,
+        label[for]:has(+ input[required]):after,
+        label[for]:has(+ select[required]):after,
+        label[for]:has(+ textarea[required]):after {
+            content: '*';
+            color: #e74c3c;
+            margin-left: 4px;
+            font-weight: 600;
+        }
+
+        /* Fix for labels that don't support :has() */
+        .form-group:has(input[required])>label:after,
+        .form-group:has(select[required])>label:after,
+        .form-group:has(textarea[required])>label:after {
+            content: '*';
+            color: #e74c3c;
+            margin-left: 4px;
+            font-weight: 600;
+        }
+
+        /* Input Field Styling */
+        .form-control,
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="password"],
+        input[type="date"],
+        input[type="file"] {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 16px;
+            color: #333333;
+            background-color: #ffffff;
+            border: 1px solid #172852;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.5;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus,
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        input[type="password"]:focus,
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #172852;
+            box-shadow: 0 0 0 3px rgba(23, 40, 82, 0.1);
+            background-color: #ffffff;
+        }
+
+        .form-control:hover {
+            border-color: #1a2f5f;
+        }
+
+        .form-control::placeholder,
+        input::placeholder {
+            color: #999999;
+            opacity: 1;
+        }
+
+        /* Textarea Styling */
+        textarea.form-control,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 16px;
+            color: #333333;
+            background-color: #ffffff;
+            border: 1px solid #172852;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            resize: vertical;
+            min-height: 120px;
+            box-sizing: border-box;
+        }
+
+        textarea.form-control:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #172852;
+            box-shadow: 0 0 0 3px rgba(23, 40, 82, 0.1);
+            background-color: #ffffff;
+        }
+
+        textarea.form-control:hover,
+        textarea:hover {
+            border-color: #1a2f5f;
+        }
+
+        /* Select Dropdown Styling - Override conflicting styles */
+        .form-select,
+        select.form-control,
+        select,
+        #contact-form select,
+        #contact-form .form-select,
+        form select,
+        form .form-select {
+            width: 100% !important;
+            padding: 14px 18px !important;
+            padding-right: 45px !important;
+            font-size: 16px !important;
+            color: #333333 !important;
+            background-color: #ffffff !important;
+            border: 1px solid #172852 !important;
+            border-radius: 4px !important;
+            transition: all 0.3s ease !important;
+            font-family: 'Open Sans', sans-serif !important;
+            line-height: 1.5 !important;
+            cursor: pointer !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            height: auto !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23172852' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 18px center !important;
+            box-sizing: border-box !important;
+        }
+
+        .form-select:focus,
+        select.form-control:focus,
+        select:focus,
+        #contact-form select:focus,
+        form select:focus {
+            outline: none !important;
+            border-color: #172852 !important;
+            box-shadow: 0 0 0 3px rgba(23, 40, 82, 0.1) !important;
+            background-color: #ffffff !important;
+        }
+
+        .form-select:hover,
+        select.form-control:hover,
+        select:hover,
+        #contact-form select:hover,
+        form select:hover {
+            border-color: #1a2f5f !important;
+        }
+
+        .form-select:disabled,
+        select:disabled {
+            background-color: #f5f5f5 !important;
+            color: #999999 !important;
+            cursor: not-allowed !important;
+        }
+
+        .form-select option:disabled,
+        select option:disabled {
+            color: #999999 !important;
+        }
+
+        .form-select option,
+        select option {
+            padding: 10px !important;
+            color: #333333 !important;
+            background-color: #ffffff !important;
+        }
+
+        /* Style for placeholder option in select */
+        .form-select option[value=""][disabled],
+        select option[value=""][disabled] {
+            color: #999999 !important;
+        }
+
+        /* File Input Styling */
+        input[type="file"] {
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        input[type="file"]::-webkit-file-upload-button {
+            padding: 8px 16px;
+            margin-right: 12px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            color: #333333;
+        }
+
+        /* Submit Button Styling */
+        .button-round-primary,
+        button[type="submit"],
+        input[type="submit"],
+        .btn-primary {
+            background-color: #172852;
+            color: #ffffff;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .button-round-primary:hover,
+        button[type="submit"]:hover,
+        input[type="submit"]:hover,
+        .btn-primary:hover {
+            background-color: #1a2f5f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(23, 40, 82, 0.3);
+        }
+
+        .button-round-primary:active,
+        button[type="submit"]:active,
+        input[type="submit"]:active,
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Required Field Indicator */
+        .form-control[required]::placeholder::after,
+        input[required]::placeholder::after {
+            content: ' *';
+            color: #e74c3c;
+        }
+
+        /* Form Validation Styling */
+        .form-control.is-invalid,
+        input.is-invalid {
+            border-color: #e74c3c;
+        }
+
+        .form-control.is-valid,
+        input.is-valid {
+            border-color: #27ae60;
+        }
+
+        .invalid-feedback {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .valid-feedback {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Form Row Spacing */
+        .row.g-3>*,
+        .row.g-4>* {
+            margin-bottom: 20px;
+        }
+
+        /* Captcha Styling */
+        .captcha-refresh {
+            cursor: pointer;
+            color: #172852;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .captcha-refresh:hover {
+            transform: rotate(180deg);
+            color: #1a2f5f;
+        }
+
+        /* Modern Notification Banner */
+        .notification-banner-container {
+            position: fixed;
+            top: var(--site-header-top);
+            left: 0;
+            right: 0;
+            z-index: 999999;
+            animation: slideDown 0.3s ease-out;
+            pointer-events: none;
+        }
+
+        .notification-banner-container * {
+            pointer-events: auto;
+        }
+
+        /* Adjust spacing when notification is present */
+        body.has-notification .site-main {
+            padding-top: 0;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-banner {
+            padding: 16px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .notification-success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(5, 150, 105, 0.95) 100%);
+            color: #ffffff;
+        }
+
+        .notification-warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.95) 0%, rgba(217, 119, 6, 0.95) 100%);
+            color: #ffffff;
+        }
+
+        .notification-error,
+        .notification-danger {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.95) 0%, rgba(220, 38, 38, 0.95) 100%);
+            color: #ffffff;
+        }
+
+        .notification-info {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.95) 0%, rgba(37, 99, 235, 0.95) 100%);
+            color: #ffffff;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .notification-icon {
+            font-size: 24px;
+            line-height: 1;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-icon i {
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .notification-message {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.5;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .notification-message strong {
+            font-weight: 600;
+        }
+
+        .notification-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notification-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .notification-close i {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        /* Auto-hide notification after 5 seconds */
+        .notification-banner {
+            animation: slideDown 0.3s ease-out, fadeOut 0.5s ease-out 4.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 767px) {
+            .notification-banner-container {
+                top: 36px;
+            }
+
+            .notification-banner {
+                padding: 12px 0;
+            }
+
+            .notification-content {
+                gap: 12px;
+            }
+
+            .notification-icon {
+                font-size: 20px;
+            }
+
+            .notification-message {
+                font-size: 14px;
+            }
+
+            .notification-close {
+                width: 28px;
+                height: 28px;
+            }
+
+            .notification-close i {
+                font-size: 14px;
+            }
+        }
+
+        /* Responsive Form Styling */
+        @media (max-width: 767px) {
+            .financity-form-wrapper {
+                padding: 40px 0;
+            }
+
+            .financity-form-title {
+                font-size: 28px;
+            }
+
+            .form-control,
+            input[type="text"],
+            input[type="email"],
+            textarea,
+            select {
+                padding: 12px 16px;
+                font-size: 15px;
+            }
+
+            .button-round-primary,
+            button[type="submit"] {
+                padding: 12px 24px;
+                font-size: 15px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .financity-form-wrapper {
+                padding: 50px 0;
+            }
+        }
+
+        @media (max-width: 1199px) {
+            .financity-style-header {
+                position: absolute;
+                top: var(--site-header-top);
+                background: transparent;
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+
+            .financity-style-header.financity-sticky-header {
+                position: fixed !important;
+                top: var(--site-header-top);
+                left: 0;
+                right: 0;
+                z-index: 9999;
+                width: 100%;
+                background: transparent;
+            }
+
+            .financity-header-background {
+                background: transparent !important;
+                backdrop-filter: blur(0px) !important;
+                -webkit-backdrop-filter: blur(0px) !important;
+            }
+
+            .financity-style-header.financity-sticky-header .financity-header-background {
+                background: transparent !important;
+                backdrop-filter: blur(0px) !important;
+                -webkit-backdrop-filter: blur(0px) !important;
+            }
+
+            .financity-main-menu-right-wrap {
+                margin-left: 0;
+                gap: 0;
+            }
+        }
+
+        /* ==================== MOBILE MENU STYLING ==================== */
+
+        /* Mobile Menu Toggle Button (Hamburger) - Hidden on desktop */
+        .mobile-menu-toggle {
+            display: none !important;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            padding: 10px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            position: relative;
+            z-index: 100;
+        }
+
+        @media (max-width: 1199px) {
+            .mobile-menu-toggle {
+                display: flex !important;
+            }
+        }
+
+        .mobile-menu-toggle span {
+            display: block !important;
+            width: 24px;
+            height: 2px;
+            background-color: #ffffff !important;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* Hamburger to X animation */
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Drawer Overlay */
+        .mobile-drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-drawer-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Mobile Drawer Panel */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 85vw;
+            height: 100%;
+            background: #2a2a2a;
+            z-index: 99999;
+            overflow-y: auto;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-drawer.active {
+            right: 0;
+        }
+
+        /* Drawer Header with Close Button */
+        .mobile-drawer-header {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .mobile-drawer-close {
+            background: transparent;
+            border: none;
+            color: #888888;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-drawer-close:hover {
+            color: #ffffff;
+        }
+
+        .mobile-drawer-close span {
+            display: block;
+        }
+
+        /* Drawer Navigation */
+        .mobile-drawer-nav {
+            padding: 0;
+        }
+
+        /* Mobile Profile Section */
+        .mobile-profile-section {
+            padding: 20px 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .mobile-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .mobile-profile-header i {
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .mobile-profile-info {
+            flex: 1;
+        }
+
+        .mobile-profile-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mobile-profile-email {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            word-break: break-all;
+            overflow-wrap: break-word;
+        }
+
+        .mobile-profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .mobile-profile-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .mobile-profile-btn i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .mobile-profile-btn.logout-btn {
+            background: rgba(220, 38, 38, 0.1);
+            color: #ff6b6b;
+        }
+
+        .mobile-profile-btn.logout-btn:hover {
+            background: rgba(220, 38, 38, 0.2);
+            color: #ff6b6b;
+        }
+
+        .mobile-drawer-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mobile-drawer-menu>li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-drawer-menu>li>a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            color: #888888;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            text-transform: none;
+            letter-spacing: 0;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+            line-height: 1.5;
+        }
+
+        .mobile-drawer-menu>li>a .arrow {
+            line-height: 1;
+        }
+
+        .mobile-drawer-menu>li>a:hover,
+        .mobile-drawer-menu>li.active>a {
+            color: #ffffff;
+        }
+
+        .mobile-drawer-menu>li>a .arrow {
+            font-size: 20px;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-drawer-menu>li.submenu-open>a .arrow {
+            transform: rotate(90deg);
+        }
+
+        /* Submenu */
+        .mobile-submenu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: none;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-submenu.active {
+            display: block;
+        }
+
+        .mobile-submenu li {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .mobile-submenu li a {
+            display: flex;
+            align-items: center;
+            padding: 14px 30px 14px 45px;
+            color: #777777;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Open Sans', sans-serif;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            line-height: 1.5;
+        }
+
+        .mobile-submenu li a:hover {
+            color: #ffffff;
+            padding-left: 50px;
+        }
+
+        /* Body scroll lock when drawer is open */
+        body.drawer-open {
+            overflow: hidden;
+        }
+
+        /* Hide desktop nav on tablet/mobile - only show logo and hamburger */
+        @media (max-width: 1199px) {
+            .financity-style-header .hgroup-wrap {
+                padding: 15px 0;
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                flex-wrap: nowrap !important;
+            }
+
+            /* Logo on the LEFT */
+            .financity-style-header .site-identity {
+                flex: 0 0 auto;
+                order: 1 !important;
+            }
+
+            .financity-style-header .site-identity img {
+                max-height: 40px;
+            }
+
+            /* Hide all right-side elements on mobile */
+            .financity-main-menu-right-wrap,
+            .financity-style-header .financity-main-menu-right-wrap {
+                display: none !important;
+            }
+
+            /* Hide desktop navigation completely on mobile */
+            .financity-style-header .main-navigation.financity-main-menu {
+                display: none !important;
+                order: 2 !important;
+            }
+
+            .financity-style-header .main-navigation.financity-main-menu nav#navigation {
+                display: none !important;
+            }
+
+            /* Mobile menu toggle on the RIGHT */
+            .hgroup-wrap>.mobile-menu-toggle,
+            .financity-style-header .hgroup-wrap>.mobile-menu-toggle {
+                flex: 0 0 auto !important;
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                order: 3 !important;
+                margin-left: auto !important;
+            }
+        }
+
+        /* Small screen adjustments */
+        @media (max-width: 575px) {
+            .mobile-menu-toggle {
+                width: 40px !important;
+                height: 40px !important;
+                padding: 8px !important;
+                gap: 4px !important;
+            }
+
+            .mobile-menu-toggle span {
+                width: 20px !important;
+                height: 2px !important;
+            }
+
+            .financity-style-header .site-identity img {
+                max-height: 32px;
+            }
+
+            .financity-style-header .hgroup-wrap {
+                padding: 12px 0;
+            }
+
+            .mobile-drawer {
+                width: 280px;
+            }
+
+            .mobile-drawer-menu>li>a {
+                padding: 15px 25px;
+                font-size: 13px;
+            }
+
+            .mobile-submenu li a {
+                padding: 12px 25px 12px 40px;
+                font-size: 12px;
+            }
+        }
+
+        /* Profile Dropdown Responsive Styles */
+        @media (max-width: 1199px) {
+            .profile-dropdown-menu {
+                min-width: 260px;
+                right: -10px;
+            }
+
+            .profile-dropdown-header {
+                padding: 16px;
+            }
+
+            .profile-dropdown-header i {
+                font-size: 40px;
+            }
+
+            .profile-name {
+                font-size: 15px;
+            }
+
+            .profile-email {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .financity-main-menu-cart .user-name-text {
+                display: none;
+            }
+
+            .profile-dropdown-menu {
+                min-width: 240px;
+                right: 0;
+            }
+
+            .profile-dropdown-header {
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .profile-dropdown-header i {
+                font-size: 36px;
+            }
+
+            .profile-name {
+                font-size: 14px;
+            }
+
+            .profile-email {
+                font-size: 11px;
+            }
+
+            .profile-dropdown-item {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+        }
+
+        /* Sticky header tablet/mobile adjustments */
+        @media (max-width: 1199px) {
+            .financity-style-header.financity-sticky-header {
+                padding: 8px 0;
+                top: var(--site-header-top);
+            }
+
+            .financity-style-header.financity-sticky-header .site-identity img {
+                max-height: 32px;
+            }
+
+            .financity-style-header.financity-sticky-header .hgroup-wrap {
+                padding: 8px 0;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .financity-style-header.financity-sticky-header .site-identity img {
+                max-height: 28px;
+            }
+        }
+
+        /* Ensure hero sections start below the header on tablet/mobile */
+        @media (max-width: 1199px) {
+
+            .inner-banner-wrap,
+            .financity-hero,
+            .hero-section {
+                margin-top: 0;
+            }
+        }
+
+        /* Tablet/mobile specific overflow fixes */
+        @media (max-width: 1199px) {
+            html, body {
+                overflow-x: hidden !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            /* Force all elements to respect viewport */
+            *,
+            *::before,
+            *::after {
+                max-width: 100vw !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Reset row margins that cause overflow */
+            .row {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                width: 100% !important;
+            }
+
+            .row>* {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+
+            /* Container fixes */
+            .container,
+            .container-fluid,
+            .container-lg,
+            .container-md,
+            .container-sm,
+            .container-xl,
+            .container-xxl {
+                max-width: 100% !important;
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                overflow-x: hidden !important;
+            }
+
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            .table-responsive {
+                overflow-x: auto !important;
+                max-width: 100% !important;
+            }
+
+            pre,
+            code {
+                white-space: pre-wrap !important;
+                word-wrap: break-word !important;
+                max-width: 100% !important;
+                overflow-x: auto !important;
+            }
+
+            iframe {
+                max-width: 100% !important;
+            }
+
+            /* Fix absolute/fixed positioned elements */
+            .slicknav_menu,
+            .slicknav_nav,
+            .mobile-menu-container {
+                max-width: 100vw !important;
+                overflow-x: hidden !important;
+            }
+
+            /* Section/wrapper fixes */
+            section,
+            article,
+            aside,
+            header,
+            footer,
+            main,
+            nav {
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+        }
+    </style>
+
+    <!-- <link rel="icon" type="image/png" href="/static/img/favicon.png" >
+    <link rel="stylesheet" type="text/css" href="/static/bootstrap/dist/css/bootstrap.min.css" >
+    <link rel="stylesheet" type="text/css" href="/static/bootstrap-datepicker/dist/css/bootstrap-datepicker.css" >
+    <link rel="stylesheet" type="text/css" href="/static/css/base.css" > -->
+
+    <!-- <link rel="stylesheet" type="text/css" href="/static/angular-block-ui/dist/angular-block-ui.min.css" > -->
+    <link rel="stylesheet" type="text/css" href="/static/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/angular-loading-bar/build/loading-bar.min.css">
+    <link rel="stylesheet" type="text/css" id='datatable-theme-stylesheet'
+        href="/static/datatables.net-dt/css/jquery.dataTables.css">
+    <!-- <link rel="stylesheet" type="text/css" href="/static/bootstrap-select/dist/css/bootstrap-select.min.css"> -->
+
+    <!--BASE JS -->
+    <!-- <script src="/static/jquery/dist/jquery.min.js"></script>
+    <script src="/static/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="/static/angular/angular.js"></script>
+    <script src="/static/angular-loading-bar/build/loading-bar.min.js"></script>
+    <script src="/static/angular-block-ui/dist/angular-block-ui.min.js"></script>
+
+    <script src="/static/js/site_master.js"></script> -->
+
+    
+    
+
+</head>
+
+<body data-ng-app="purva_sharegistry_app" data-ng-controller="purva_sharegistry_app_controller" data-ng-cloak
+    class="home" style="overflow-x: hidden; width: 100%; max-width: 100%;">
+
+    <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+    <!-- Early theme/zoom application to avoid flash of unstyled content -->
+    <script>
+        (function () {
+            var html = document.documentElement;
+            var theme = localStorage.getItem('acc_theme') || 'default';
+            var zoom = parseInt(localStorage.getItem('acc_zoom_pct'), 10) || 100;
+            html.classList.remove('theme-default', 'theme-dark', 'theme-light');
+            if (theme !== 'default') html.classList.add('theme-' + theme);
+            /* Store zoom as CSS custom property — applied to #page only, not the toolbar */
+            html.style.setProperty('--acc-zoom', zoom / 100);
+        })();
+    </script>
+
+    <!-- ========== ACCESSIBILITY TOOLBAR — outside #page so it never zooms ========== -->
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="toolbar" aria-label="Accessibility Controls">
+        
+<div class="acc-site-switch" role="region" aria-label="Switch to Depository Participant site">
+    <i class="fas fa-university" aria-hidden="true"></i>
+    <span>If you're looking for Depository Participant (DP) services, please</span>
+    <a href="/dp/">click here</a>
+</div>
+
+
+        <div class="container">
+            <div class="accessibility-bar-content">
+                <div class="acc-toolbar-actions">
+                <!-- Text Size Controls -->
+                <div class="acc-group" role="group" aria-label="Text Size">
+                    <button class="acc-btn zoom-out-btn" id="acc-zoom-out" title="Decrease Text Size"
+                        aria-label="Decrease Text Size">A-</button>
+                    <button class="acc-btn zoom-default-btn" id="acc-zoom-default" title="Default Text Size"
+                        aria-label="Default Text Size">A</button>
+                    <button class="acc-btn zoom-in-btn" id="acc-zoom-in" title="Increase Text Size"
+                        aria-label="Increase Text Size">A+</button>
+                </div>
+
+                <div class="acc-separator"></div>
+
+                <!-- Theme Controls -->
+                <div class="acc-group" role="group" aria-label="Color Theme">
+                    <span class="acc-group-label">Theme:</span>
+                    <button class="acc-btn theme-default-btn" id="acc-theme-default" title="Default Theme"
+                        aria-label="Default Theme">A</button>
+                    <button class="acc-btn theme-light-btn" id="acc-theme-light" title="Light Theme"
+                        aria-label="Light Theme">A</button>
+                    <button class="acc-btn theme-dark-btn" id="acc-theme-dark" title="Dark Theme"
+                        aria-label="Dark Theme">A</button>
+                </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ========== END ACCESSIBILITY TOOLBAR ========== -->
+
+    <div id="siteLoader" class="site-loader">
+        <div class="preloader-content">
+            <img src="/static/img/loader1.gif" alt="" />
+        </div>
+    </div>
+
+    <div id="page" class="full-page" style="overflow-x: hidden; max-width: 100%;">
+
+        <header id="masthead" class="site-header financity-style-header">
+            <div class="financity-header-background"></div>
+            <div class="container">
+                <div class="hgroup-wrap d-flex justify-content-between align-items-sm-center">
+                    
+                    <div class="site-identity d-xl-none">
+                        <p class="site-title">
+                            <a href="/">
+                                <img src="/static/img/purvashare-logo.png" alt="Purva Sharegistry India Pvt Ltd - logo" />
+                            </a>
+                        </p>
+                    </div>
+                    <div class="main-navigation financity-main-menu">
+                        <nav id="navigation" class="navigation d-none d-xl-inline-block">
+                            <div class="site-identity">
+                                <p class="site-title">
+                                    <a href="/">
+                                        <img src="/static/img/purvashare-logo.png" alt="Purva Sharegistry India Pvt Ltd - logo" />
+                                    </a>
+                                </p>
+                            </div>
+                            
+                            <ul class="financity-menu-list">
+                                <li class="">
+                                    <a href="/rta/"><i class="fa fa-home"></i>Home</a>
+                                </li>
+                                <li class="">
+                                    <a href="/service">Our Service</a>
+                                </li>
+                                
+                                <li class="menu-item-has-children">
+                                    <button type="button" class="nav-submenu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-client-service">Client Service</button>
+                                    <ul class="sub-menu" id="nav-submenu-client-service">
+                                        
+                                        <li><a href="/accounts/login/">Client login</a></li>
+                                        
+                                        <li><a href="/vc-facility">VC Facility</a></li>
+                                        <li><a href="/statutory">Statutory</a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item-has-children">
+                                    <button type="button" class="nav-submenu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-investor-service">Investor Service</button>
+                                    <ul class="sub-menu" id="nav-submenu-investor-service">
+                                        <!-- <li><a href="/media/term-sheets/Nashik Municipal Corp - Term Sheet.pdf" target="_blank">Nashik Municipal Bond IPO</a></li> -->
+                                        <li><a href="/investor/login/">Investor Portal Login</a></li>
+                                        <li><a href="/investor-service/buy-back">Buy Back</a></li>
+                                        <li><a href="/investor-service/exit-offer">Exit Offer</a></li>
+                                        <li><a href="/investor-service/open-offer">Open Offer</a></li>
+                                        <li><a href="/investor-service/form-15g-15h-10f">Form 121(Earlier Form 15G/15H)/10F</a></li>
+                                        <li><a href="/email-and-phone-updation/">Email And Phone Updation</a></li>
+                                        <li><a href="/investor-service/ipo-query">IPO Allotment Query</a></li>
+                                        <li><a href="/investor-service/rights-issue">Rights Issue Entitlement
+                                                Download</a></li>
+                                        <li><a href="/investor-service/call-money-notice">Call Money Notice</a></li>
+                                        <li><a href="/investor-service/rights-issue-query/">Rights Issue Allotment
+                                                Query</a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item-has-children">
+                                    <button type="button" class="nav-submenu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-investor-corner">Investor Corner</button>
+                                    <ul class="sub-menu" id="nav-submenu-investor-corner">
+                                        <li><a href="/investor-corner/investor-resources">Investor Resources</a></li>
+                                        <li><a href="/investor-corner/complaints-status">Complaints Status</a></li>
+                                        <li><a href="/investor-corner/share-transfer-details">Share Transfer
+                                                Details</a></li>
+                                        <li><a href="/investor-corner/investor-charter">Investor Charter</a></li>
+                                        <li><a href="/investor-corner/grievance-redressal">Grievance Redressal</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <a href="/about-us">About Us</a>
+                                </li>
+                                <li class="">
+                                    <a href="/contact-us">Contact Us</a>
+                                </li>
+                                <li class="">
+                                    <a href="/faq">FAQ</a>
+                                </li>
+                            </ul>
+                            
+                            
+                        </nav>
+                    </div>
+                    <!-- Mobile Menu Toggle Button - Outside main-navigation -->
+                    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Keep for SlickNav compatibility but hidden -->
+            <div class="mobile-menu-container" style="display: none !important;"></div>
+        </header>
+
+        <!-- Mobile Side Drawer Menu -->
+        <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+        <div class="mobile-drawer" id="mobileDrawer">
+            <div class="mobile-drawer-header">
+                <button class="mobile-drawer-close" id="mobileDrawerClose">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <nav class="mobile-drawer-nav">
+                
+
+                
+                <ul class="mobile-drawer-menu">
+                    <li class="">
+                        <a href="/rta/">Home</a>
+                    </li>
+                    <li class="">
+                        <a href="/service">Our Service</a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="submenu-toggle">Client Service <span class="arrow">&rsaquo;</span></a>
+                        <ul class="mobile-submenu">
+                            
+                            <li><a href="/accounts/login/">Client Login</a></li>
+                            
+                            <li><a href="/vc-facility">VC Facility</a></li>
+                            <li><a href="/statutory">Statutory</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="submenu-toggle">Investor Service <span class="arrow">&rsaquo;</span></a>
+                        <ul class="mobile-submenu">
+                            <!-- <li><a href="/media/term-sheets/Nashik Municipal Corp - Term Sheet.pdf" target="_blank">Nashik Municipal Bond IPO</a></li> -->
+                            <li><a href="/investor/login/">Investor Portal Login</a></li>
+                            <li><a href="/investor-service/buy-back">Buy Back</a></li>
+                            <li><a href="/investor-service/exit-offer">Exit Offer</a></li>
+                            <li><a href="/investor-service/open-offer">Open Offer</a></li>
+                            <li><a href="/investor-service/form-15g-15h-10f">Form 121(Earlier Form 15G/15H)/10F</a></li>
+                            <li><a href="/email-and-phone-updation/">Email And Phone Updation</a></li>
+                            <li><a href="/investor-service/ipo-query">IPO Allotment Query</a></li>
+                            <li><a href="/investor-service/rights-issue">Rights Issue Entitlement</a></li>
+                            <li><a href="/investor-service/call-money-notice">Call Money Notice</a></li>
+                            <li><a href="/investor-service/rights-issue-query/">Rights Issue Allotment Query</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="submenu-toggle">Investor Corner <span class="arrow">&rsaquo;</span></a>
+                        <ul class="mobile-submenu">
+                            <li><a href="/investor-corner/investor-resources">Investor Resources</a></li>
+                            <li><a href="/investor-corner/complaints-status">Complaints Status</a></li>
+                            <li><a href="/investor-corner/share-transfer-details">Share Transfer Details</a></li>
+                            <li><a href="/investor-corner/investor-charter">Investor Charter</a></li>
+                            <li><a href="/investor-corner/grievance-redressal">Grievance Redressal</a></li>
+                        </ul>
+                    </li>
+                    <li class="">
+                        <a href="/about-us">About Us</a>
+                    </li>
+                    <li class="">
+                        <a href="/contact-us">Contact Us</a>
+                    </li>
+                    <li class="">
+                        <a href="/faq">FAQ</a>
+                    </li>
+                </ul>
+                
+            </nav>
+        </div>
+
+        <!-- Modern Notification Banner -->
+        
+
+        <main id="main-content" class="site-main" tabindex="-1" aria-label="Main content">
+            
+
+<style>
+    /* IPO Query Page Styles */
+    .ipo-query-section {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        padding: 80px 0;
+        min-height: calc(100vh - 400px);
+    }
+    
+    .ipo-query-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        padding: 50px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .card-header-section {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .card-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #3c5a9a 0%, #172852 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+    
+    .card-icon i {
+        font-size: 36px;
+        color: #ffffff;
+    }
+    
+    .card-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #172852;
+        margin-bottom: 8px;
+    }
+    
+    .card-subtitle {
+        font-size: 16px;
+        color: #64748b;
+    }
+    
+    /* Form Styles */
+    .query-form .form-group {
+        margin-bottom: 24px;
+    }
+    
+    .query-form .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+    
+    .form-select-wrapper {
+        position: relative;
+    }
+    
+    .form-select-wrapper select {
+        width: 100%;
+        padding: 16px 50px 16px 20px;
+        font-size: 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        background-color: #ffffff;
+        color: #374151;
+        appearance: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .form-select-wrapper select:focus {
+        outline: none;
+        border-color: #3c5a9a;
+        box-shadow: 0 0 0 4px rgba(60, 90, 154, 0.1);
+    }
+    
+    .form-select-wrapper::after {
+        content: '\f078';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        pointer-events: none;
+    }
+    
+    .query-form .form-input {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        background-color: #ffffff;
+        color: #374151;
+        transition: all 0.3s ease;
+    }
+    
+    .query-form .form-input::placeholder {
+        color: #9ca3af;
+    }
+    
+    .query-form .form-input:focus {
+        outline: none;
+        border-color: #3c5a9a;
+        box-shadow: 0 0 0 4px rgba(60, 90, 154, 0.1);
+    }
+    
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 30px 0;
+        color: #94a3b8;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 2px dashed #e5e7eb;
+    }
+    
+    .divider span {
+        padding: 0 20px;
+        background: #fff;
+    }
+    
+    .submit-btn {
+        display: block;
+        width: 200px;
+        margin: 30px auto 0;
+        padding: 16px 32px;
+        font-size: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #3c5a9a 0%, #172852 100%);
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(60, 90, 154, 0.3);
+    }
+    
+    /* Results Section */
+    .results-section {
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: 2px solid #f1f5f9;
+    }
+    
+    .results-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #172852;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .results-title i {
+        color: #3c5a9a;
+    }
+    
+    /* Results Table */
+    .results-table-wrapper {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .results-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .results-table thead th {
+        background: linear-gradient(135deg, #3c5a9a 0%, #172852 100%);
+        padding: 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-align: left;
+    }
+    
+    .results-table tbody td {
+        padding: 14px 16px;
+        font-size: 14px;
+        color: #1f2937;
+        border-bottom: 1px solid #f1f5f9;
+        background: #ffffff;
+    }
+    
+    .results-table tbody tr:hover td {
+        background-color: #f8fafc;
+    }
+    
+    .results-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+    
+    /* Files Section */
+    .files-section {
+        margin-top: 30px;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 24px;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .files-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #172852;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .files-title i {
+        color: #3c5a9a;
+    }
+    
+    .files-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .files-list li {
+        margin-bottom: 10px;
+    }
+    
+    .files-list li:last-child {
+        margin-bottom: 0;
+    }
+    
+    .file-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #3c5a9a;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 14px;
+        background: rgba(60, 90, 154, 0.08);
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+    
+    .file-link:hover {
+        color: #172852;
+        background: rgba(60, 90, 154, 0.15);
+        transform: translateX(3px);
+    }
+    
+    .file-link i {
+        font-size: 14px;
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #94a3b8;
+    }
+    
+    .empty-state i {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .ipo-query-section {
+            padding: 50px 0;
+        }
+        
+        .ipo-query-card {
+            padding: 30px 20px;
+            margin: 0 15px;
+        }
+        
+        .card-title {
+            font-size: 24px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+        }
+        
+        .results-table-wrapper {
+            overflow-x: auto;
+        }
+        
+        .results-table {
+            min-width: 700px;
+        }
+    }
+</style>
+
+
+
+<style>
+    /* Reusable Hero Section Styles */
+    .financity-page-hero-section {
+        position: relative;
+        padding: 200px 0 120px 0;
+        overflow: hidden;
+        margin-top: 0;
+    }
+
+    .financity-page-hero-background-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+    }
+
+    .financity-page-hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("/static/img/public/homepage.webp");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        height: 100%;
+        will-change: transform;
+    }
+
+    .financity-page-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(23, 40, 82, 0.75);
+        z-index: 1;
+    }
+
+    .financity-page-hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .financity-page-hero-title {
+        font-size: 72px;
+        font-weight: 600;
+        letter-spacing: 0px;
+        text-transform: none;
+        color: #ffffff;
+        margin-bottom: 0;
+        font-family: 'Montserrat', sans-serif;
+        line-height: 1.2;
+    }
+
+    .financity-page-hero-title .hero-title-small {
+        display: block;
+        font-size: 0.42em;
+        font-weight: 500;
+        margin-top: 0.35em;
+        letter-spacing: 0.02em;
+    }
+
+    /* Inline exception (e.g. Form 121): keep small text on the same line */
+    .financity-page-hero-title .hero-title-inline-small {
+        display: inline;
+        font-size: 0.42em;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1200px) {
+        .financity-page-hero-title {
+            font-size: 60px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .financity-page-hero-section {
+            /* Clear fixed toolbar + absolute header (logo / menu / DP ID) */
+            padding: calc(var(--site-header-top, 40px) + 100px) 0 60px 0;
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .financity-page-hero-background-wrap {
+            z-index: 1;
+        }
+        .financity-page-hero-overlay {
+            z-index: 1;
+        }
+        .financity-page-hero-content {
+            z-index: 2;
+        }
+        .financity-page-hero-title {
+            font-size: 48px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .financity-page-hero-section {
+            padding: calc(var(--site-header-top, 40px) + 100px) 0 60px 0;
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .financity-page-hero-background-wrap {
+            z-index: 1;
+        }
+        .financity-page-hero-overlay {
+            z-index: 1;
+        }
+        .financity-page-hero-content {
+            z-index: 2;
+        }
+        .financity-page-hero-title {
+            font-size: 36px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .financity-page-hero-section {
+            padding: calc(var(--site-header-top, 40px) + 95px) 0 60px 0;
+            margin-top: 0;
+            max-width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        .financity-page-hero-background-wrap {
+            z-index: 1;
+        }
+        .financity-page-hero-overlay {
+            z-index: 1;
+        }
+        .financity-page-hero-content {
+            z-index: 2;
+        }
+        .financity-page-hero-title {
+            font-size: 28px;
+            word-wrap: break-word;
+        }
+    }
+</style>
+
+<!-- Page Hero Section -->
+<section class="financity-page-hero-section">
+    <div class="financity-page-hero-background-wrap">
+        <div class="financity-page-hero-background" data-parallax-speed="0.2"></div>
+        <div class="financity-page-hero-overlay"></div>
+    </div>
+    <div class="financity-page-hero-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h1 class="financity-page-hero-title">
+                        
+                            IPO Allotment Query
+                            
+                        
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Page Hero Section End -->
+
+<script>
+    // Simple parallax effect for page hero background
+    (function() {
+        var heroBg = document.querySelector('.financity-page-hero-background[data-parallax-speed]');
+        if (heroBg && window.innerWidth >= 768) {
+            var speed = parseFloat(heroBg.getAttribute('data-parallax-speed')) || 0.2;
+            window.addEventListener('scroll', function() {
+                var scrolled = window.pageYOffset;
+                var heroSection = document.querySelector('.financity-page-hero-section');
+                if (heroSection) {
+                    var heroTop = heroSection.offsetTop;
+                    var heroHeight = heroSection.offsetHeight;
+                    if (scrolled >= heroTop && scrolled <= heroTop + heroHeight) {
+                        var translateY = (scrolled - heroTop) * speed;
+                        heroBg.style.transform = 'translateY(' + translateY + 'px)';
+                    }
+                }
+            });
+        }
+    })();
+</script>
+
+
+
+<section class="ipo-query-section">
+    <div class="container">
+        <div class="ipo-query-card">
+            <div class="card-header-section">
+                <div class="card-icon">
+                    <i class="fas fa-search-dollar"></i>
+                </div>
+                <h2 class="card-title">IPO Allotment Query</h2>
+                <p class="card-subtitle">Check your IPO allotment status by application or PAN number</p>
+            </div>
+            
+            <form method='POST' id='ipo-query' action="/investor-service/ipo-query" class="query-form">
+                <input type="hidden" name="csrfmiddlewaretoken" value="aXq1RSzmcwrcQd1TRqokhxGuLVKGtUovvbjnWNOOwyuIO15xw9Nc60D4FoIIvUhA">
+                
+                <div class="form-group">
+                    <label class="form-label">Select Company</label>
+                    <div class="form-select-wrapper">
+                        <select name="company_id" id="company_id" required>
+                            <option value="" selected disabled>Choose a company...</option>
+                                            
+                                        </select>
+                                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Application Number</label>
+                    <input class="form-input" type="text" name="applicationNumber" value="" maxlength='30' placeholder="Enter your application number" />
+                </div>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">PAN Number</label>
+                    <input class="form-input" type="text" name="panNumber" value="" maxlength='10' placeholder="Enter your PAN number" />
+                </div>
+                
+                <p class="privacy-form-note" style="font-family: 'Open Sans', sans-serif; font-size: 14px; line-height: 1.6; color: #5a5a5a; margin: 0 0 16px;">
+    This search uses the company and the application number or PAN you enter. The request is logged, including the IP address. <a href="/privacy-notice">Privacy notice</a>.
+</p>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-search" style="margin-right: 8px;"></i> Search
+                </button>
+                            </form>
+
+                            
+        </div>
+    </div>
+</section>
+
+
+        </main>
+
+        <!-- Financity Dark Footer Styles -->
+        <style>
+            .financity-footer {
+                background-color: #2a2a2a;
+                padding: 70px 0 0 0;
+            }
+
+            .financity-footer-top {
+                padding-bottom: 50px;
+            }
+
+            .financity-footer-logo {
+                margin-bottom: 20px;
+            }
+
+            .financity-footer-logo img {
+                max-height: 50px;
+                width: auto;
+                filter: brightness(0) invert(1);
+            }
+
+            .financity-footer-description {
+                color: #9a9a9a;
+                font-size: 14px;
+                line-height: 1.8;
+                margin-bottom: 0;
+            }
+
+            .financity-footer-contact {
+                margin-top: 20px;
+            }
+
+            .financity-footer-contact-item {
+                display: flex;
+                align-items: flex-start;
+                margin-bottom: 10px;
+                color: #9a9a9a;
+                font-size: 14px;
+            }
+
+            .financity-footer-contact-item i {
+                color: #9a9a9a;
+                margin-right: 10px;
+                font-size: 13px;
+                margin-top: 4px;
+                min-width: 14px;
+            }
+
+            .financity-footer-contact-item a {
+                color: #9a9a9a;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .financity-footer-contact-item a:hover {
+                color: #ffffff;
+            }
+
+            .financity-footer-title {
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: 600;
+                margin-top: 0;
+                margin-bottom: 25px;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            .financity-footer-links {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .financity-footer-links li {
+                margin-bottom: 12px;
+            }
+
+            .financity-footer-links li a {
+                color: #5b9bd5;
+                font-size: 15px;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .financity-footer-links li a:hover {
+                color: #ffffff;
+            }
+
+            .financity-footer-bottom {
+                background-color: #1f1f1f;
+                padding: 20px 0;
+            }
+
+            .financity-footer-bottom .copyright {
+                color: #e8e8e8;
+                font-size: 14px;
+                margin: 0;
+            }
+
+            .financity-footer-social {
+                display: flex;
+                justify-content: flex-end;
+                gap: 15px;
+            }
+
+            .financity-footer-social a {
+                color: #666666;
+                font-size: 16px;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .financity-footer-social a:hover {
+                color: #5b9bd5;
+            }
+
+            @media screen and (max-width: 991px) {
+                .financity-footer-col {
+                    margin-bottom: 40px;
+                }
+
+                .financity-footer-social {
+                    justify-content: flex-start;
+                    margin-top: 15px;
+                }
+            }
+
+            @media screen and (max-width: 767px) {
+                .financity-footer {
+                    padding: 50px 0 0 0;
+                }
+
+                .financity-footer-top {
+                    padding-bottom: 30px;
+                }
+            }
+        </style>
+
+        <footer id="colophon" class="financity-footer">
+            <div class="financity-footer-top">
+                <div class="container">
+                    <div class="row">
+                        <!-- Column 1: Logo and Description -->
+                        <div class="col-lg-4 col-md-6 financity-footer-col">
+                            <div class="financity-footer-logo">
+                                <a href="/">
+                                    <img src="/static/img/purvashare-logo.png" alt="Purva Sharegistry Logo" />
+                                </a>
+                            </div>
+                            <p class="financity-footer-description">
+                                Commenced in 1986 by Mr. Rajesh Shah, Purva Sharegistry Pvt Ltd. is a leading Registrar
+                                to Issue and Share Transfer Agent delivering a vast array of solutions for a large and
+                                diverse customer base.
+                            </p>
+                            <!-- <div class="financity-footer-contact">
+                                <div class="financity-footer-contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Unit no. 9, Shiv Shakti Ind. Estt, J.R. Boricha Marg, Lower Parel (E), Mumbai 400 011</span>
+                                </div>
+                                <div class="financity-footer-contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <a href="tel:+912241343200">+91 22 4134 3200</a>
+                            </div>
+                                <div class="financity-footer-contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <a href="mailto:support@purvashare.com">support@purvashare.com</a>
+                        </div>
+                            </div> -->
+                        </div>
+
+                        <!-- Column 2: Useful Links -->
+                        <div class="col-lg-2 col-md-3 financity-footer-col offset-lg-2">
+                            <h3 class="financity-footer-title">Useful Links</h3>
+                            <ul class="financity-footer-links">
+                                
+                                <li><a href="/about-us">About Us</a></li>
+                                
+                            </ul>
+                            
+                            <ul class="financity-footer-links">
+                                <li><a href="/announcements">Announcements</a></li>
+                            </ul>
+                            
+                        </div>
+
+                        <!-- Column 3: Support -->
+                        <div class="col-lg-2 col-md-3 financity-footer-col">
+                            <h3 class="financity-footer-title">Support</h3>
+                            <ul class="financity-footer-links">
+                                
+                                <li><a href="/faq">FAQs</a></li>
+                                <li><a href="/contact-us">Contact Us</a></li>
+                                <li><a href="/privacy-notice">Privacy notice</a></li>
+                                <li><a href="/sitemap/">Sitemap</a></li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer Bar -->
+            <div class="financity-footer-bottom">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <p class="copyright">Copyright 2026, All Right Reserved, Purva Sharegistry India Pvt Ltd.
+                            </p>
+                        </div>
+                        <!-- <div class="col-md-6">
+                            <div class="financity-footer-social">
+                                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.twitter.com/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="https://plus.google.com/" target="_blank" aria-label="Google Plus"><i class="fab fa-google-plus-g"></i></a>
+                                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- back to top -->
+        <a id="backTotop" href="#main-content" class="to-top-icon back-to-top" aria-label="Back to top">
+            <span class="visually-hidden">Back to top</span>
+            <i class="fas fa-chevron-up" aria-hidden="true"></i>
+        </a>
+
+    </div>
+
+    <!-- body-row END '-->
+
+    <!-- <script src="/static/js/base.js"></script> -->
+
+    <!-- JavaScript -->
+    <script src="/static/vendors/jquery/jquery.js"></script>
+    <script src="/static/vendors/waypoint/jquery.waypoints.min.js"></script>
+    <script src="/static/vendors/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/static/vendors/circle-progress/circle-progress.min.js"></script>
+    <!-- <script src="/static/vendors/jquery-ui/jquery-ui.js"></script> -->
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
+    <script src="/static/vendors/progressbar-fill-visible/js/progressBar.min.js"></script>
+    <script src="/static/vendors/countdown-date-loop-counter/loopcounter.js"></script>
+    <script src="/static/vendors/counterup/jquery.counterup.js"></script>
+    <script src="/static/vendors/modal-video/jquery-modal-video.min.js"></script>
+    <script src="/static/vendors/masonry/masonry.pkgd.min.js"></script>
+    <script src="/static/vendors/fancybox/dist/jquery.fancybox.min.js"></script>
+    <script src="/static/vendors/slick/slick.min.js"></script>
+    <script src="/static/vendors/slick-nav/jquery.slicknav.js"></script>
+    <script src="/static/vendors/owl/owl.carousel.min.js"></script>
+    <script src="/static/js/custom.js"></script>
+    <script src="/static/angular/angular.js"></script>
+    <script src="/static/angular-loading-bar/build/loading-bar.min.js"></script>
+    <script src="/static/angular-block-ui/dist/angular-block-ui.min.js"></script>
+
+    <script src="/static/datatables.net/js/jquery.dataTables.min.js"></script>
+    <!-- <script src="/static/bootstrap-select/dist/js/bootstrap-select.min.js"></script> -->
+
+    <script src="/static/js/site_master.js"></script>
+
+    <!-- Skip to main content: land below toolbar, header, and hero banners -->
+    <script>
+        (function () {
+            'use strict';
+
+            function getFixedHeaderOffset() {
+                var offset = 8;
+                var toolbar = document.querySelector('.accessibility-toolbar');
+                var header = document.querySelector('.financity-style-header, #masthead.site-header');
+                if (toolbar) {
+                    offset += toolbar.offsetHeight;
+                }
+                if (header) {
+                    offset += header.offsetHeight;
+                }
+                return offset;
+            }
+
+            function updateScrollPadding() {
+                var offset = getFixedHeaderOffset();
+                document.documentElement.style.setProperty('--site-fixed-offset', offset + 'px');
+            }
+
+            function getSkipTarget() {
+                var byId = document.getElementById('page-primary-content');
+                if (byId) {
+                    return byId;
+                }
+                var main = document.getElementById('main-content');
+                if (!main) {
+                    return null;
+                }
+                var preferred = main.querySelector(
+                    '.financity-service-section, .rta-faq-page, .service-content-section, ' +
+                    '.about-section.financity-about-section, .about-page-section, .financity-form-wrapper'
+                );
+                if (preferred) {
+                    return preferred;
+                }
+                var hero = main.querySelector(
+                    '.financity-hero-section, .financity-about-hero-section, [class*="hero-section"]'
+                );
+                if (hero && hero.nextElementSibling) {
+                    return hero.nextElementSibling;
+                }
+                return main;
+            }
+
+            function skipToMainContent(e) {
+                var target = getSkipTarget();
+                if (!target) {
+                    return;
+                }
+                e.preventDefault();
+                updateScrollPadding();
+                var offset = getFixedHeaderOffset();
+                var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+                if (!target.hasAttribute('tabindex')) {
+                    target.setAttribute('tabindex', '-1');
+                }
+                target.focus({ preventScroll: true });
+                if (history.replaceState) {
+                    history.replaceState(null, '', '#page-primary-content');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                updateScrollPadding();
+                window.addEventListener('resize', updateScrollPadding);
+                document.querySelectorAll('a.skip-link').forEach(function (link) {
+                    link.addEventListener('click', skipToMainContent);
+                });
+            });
+        })();
+    </script>
+
+    <!-- Notification Banner Auto-Remove Script -->
+    <script>
+        // Auto-remove notification banners after animation completes
+        document.addEventListener('DOMContentLoaded', function () {
+            var notificationContainer = document.querySelector('.notification-banner-container');
+            if (notificationContainer) {
+                document.body.classList.add('has-notification');
+            }
+
+            var notifications = document.querySelectorAll('.notification-banner');
+            notifications.forEach(function (notification) {
+                setTimeout(function () {
+                    if (notification.parentElement) {
+                        notification.parentElement.remove();
+                        document.body.classList.remove('has-notification');
+                    }
+                }, 5000);
+            });
+        });
+    </script>
+
+    <!-- Prevent Horizontal Scroll Script -->
+    <script>
+        // Force prevent horizontal scroll on mobile
+        (function () {
+            if (window.innerWidth <= 1199) {
+                document.documentElement.style.overflowX = 'hidden';
+                document.body.style.overflowX = 'hidden';
+                document.body.style.width = '100%';
+                document.body.style.maxWidth = '100vw';
+
+                // Find and fix any elements wider than viewport
+                var allElements = document.querySelectorAll('*');
+                allElements.forEach(function (el) {
+                    if (el.offsetWidth > window.innerWidth) {
+                        el.style.maxWidth = '100vw';
+                        el.style.overflowX = 'hidden';
+                    }
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            'use strict';
+            var nav = document.getElementById('navigation');
+            if (!nav) return;
+
+            var items = nav.querySelectorAll('li.menu-item-has-children');
+
+            function closeAllExcept(keepOpenBtn) {
+                items.forEach(function (li) {
+                    var b = li.querySelector('.nav-submenu-toggle');
+                    if (b && b !== keepOpenBtn) {
+                        b.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            function topLevelFocusables() {
+                var root = nav.querySelector('.financity-menu-list');
+                if (!root) return [];
+                return Array.prototype.map.call(root.children, function (childLi) {
+                    return childLi.querySelector(':scope > a, :scope > button.nav-submenu-toggle');
+                }).filter(Boolean);
+            }
+
+            /* Left/Right arrow navigation with wrap at ends */
+            function focusTopLevelWrap(current, delta) {
+                var tops = topLevelFocusables();
+                var idx = tops.indexOf(current);
+                if (idx === -1) return;
+                closeAllExcept(null);
+                tops[(idx + delta + tops.length) % tops.length].focus();
+            }
+
+            function isDesktopNav() {
+                return window.matchMedia('(min-width: 1200px)').matches;
+            }
+
+            items.forEach(function (li) {
+                var btn = li.querySelector('.nav-submenu-toggle');
+                var menu = li.querySelector('.sub-menu');
+                if (!btn || !menu) return;
+
+                /* Desktop: restore hover-open (click/keyboard still use aria-expanded) */
+                li.addEventListener('mouseenter', function () {
+                    if (!isDesktopNav()) return;
+                    closeAllExcept(btn);
+                    btn.setAttribute('aria-expanded', 'true');
+                });
+                li.addEventListener('mouseleave', function () {
+                    if (!isDesktopNav()) return;
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var open = btn.getAttribute('aria-expanded') === 'true';
+                    if (open) {
+                        btn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        closeAllExcept(btn);
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                /* Keys on disclosure button only (capture handler covers Left/Right on all top items) */
+                btn.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        if (btn.getAttribute('aria-expanded') === 'true') {
+                            e.preventDefault();
+                            btn.setAttribute('aria-expanded', 'false');
+                            btn.focus();
+                        }
+                        return;
+                    }
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+                        if (isOpen) {
+                            btn.setAttribute('aria-expanded', 'false');
+                        } else {
+                            closeAllExcept(btn);
+                            btn.setAttribute('aria-expanded', 'true');
+                        }
+                        return;
+                    }
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        closeAllExcept(btn);
+                        btn.setAttribute('aria-expanded', 'true');
+                        var first = menu.querySelector('a');
+                        if (first) first.focus();
+                        return;
+                    }
+                });
+
+                li.addEventListener('focusout', function (e) {
+                    var t = e.relatedTarget;
+                    if (!t || !li.contains(t)) {
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+
+            /* Capture phase: Left/Right on top level; Up/Down/Space/Esc inside .sub-menu */
+            nav.addEventListener('keydown', function (e) {
+                var tops = topLevelFocusables();
+                var topEl = e.target && e.target.closest && e.target.closest('.financity-menu-list > li > a, .financity-menu-list > li > button.nav-submenu-toggle');
+                if (topEl && tops.indexOf(topEl) !== -1) {
+                    /* Space activates plain links (Enter works natively) */
+                    if (e.key === ' ' && !topEl.classList.contains('nav-submenu-toggle')) {
+                        e.preventDefault();
+                        topEl.click();
+                        return;
+                    }
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        if (topEl.classList.contains('nav-submenu-toggle')) {
+                            topEl.setAttribute('aria-expanded', 'false');
+                        }
+                        focusTopLevelWrap(topEl, e.key === 'ArrowRight' ? 1 : -1);
+                        return;
+                    }
+                }
+
+                var link = e.target && e.target.closest && e.target.closest('li.menu-item-has-children > .sub-menu a');
+                if (!link || !nav.contains(link)) return;
+                var li = link.closest('li.menu-item-has-children');
+                var menu = li && li.querySelector('.sub-menu');
+                var btn = li && li.querySelector('.nav-submenu-toggle');
+                if (!li || !menu || !btn) return;
+
+                /* Space activates submenu link (same as Enter) */
+                if (e.key === ' ') {
+                    e.preventDefault();
+                    link.click();
+                    return;
+                }
+                /* Up/Down between submenu links with wrap */
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+                    var i = links.indexOf(link);
+                    if (i === -1) return;
+                    e.preventDefault();
+                    if (e.key === 'ArrowDown') {
+                        links[(i + 1) % links.length].focus();
+                    } else {
+                        links[(i - 1 + links.length) % links.length].focus();
+                    }
+                    return;
+                }
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.focus();
+                }
+            }, true);
+
+            /* Click outside — collapse all dropdowns */
+            document.addEventListener('click', function (e) {
+                if (nav.contains(e.target)) return;
+                items.forEach(function (li) {
+                    var b = li.querySelector('.nav-submenu-toggle');
+                    if (b) b.setAttribute('aria-expanded', 'false');
+                });
+            }, true);
+        })();
+    </script>
+
+    <!-- Mobile Drawer Menu Script -->
+    <script>
+        (function () {
+            'use strict';
+
+            var menuToggle = document.getElementById('mobileMenuToggle');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('mobileDrawerOverlay');
+            var closeBtn = document.getElementById('mobileDrawerClose');
+            var submenuToggles = document.querySelectorAll('.submenu-toggle');
+
+            // Open drawer
+            function openDrawer() {
+                drawer.classList.add('active');
+                overlay.classList.add('active');
+                menuToggle.classList.add('active');
+                document.body.classList.add('drawer-open');
+            }
+
+            // Close drawer
+            function closeDrawer() {
+                drawer.classList.remove('active');
+                overlay.classList.remove('active');
+                menuToggle.classList.remove('active');
+                document.body.classList.remove('drawer-open');
+            }
+
+            // Toggle drawer
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (drawer.classList.contains('active')) {
+                        closeDrawer();
+                    } else {
+                        openDrawer();
+                    }
+                });
+            }
+
+            // Close button
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    closeDrawer();
+                });
+            }
+
+            // Overlay click
+            if (overlay) {
+                overlay.addEventListener('click', function () {
+                    closeDrawer();
+                });
+            }
+
+            // Submenu toggles
+            submenuToggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var parent = this.parentElement;
+                    var submenu = parent.querySelector('.mobile-submenu');
+
+                    // Close other submenus
+                    document.querySelectorAll('.has-submenu').forEach(function (item) {
+                        if (item !== parent) {
+                            item.classList.remove('submenu-open');
+                            var otherSubmenu = item.querySelector('.mobile-submenu');
+                            if (otherSubmenu) {
+                                otherSubmenu.classList.remove('active');
+                            }
+                        }
+                    });
+
+                    // Toggle current submenu
+                    parent.classList.toggle('submenu-open');
+                    if (submenu) {
+                        submenu.classList.toggle('active');
+                    }
+                });
+            });
+
+            // Close drawer on escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && drawer.classList.contains('active')) {
+                    closeDrawer();
+                }
+            });
+
+            // Close drawer when clicking a non-submenu link
+            document.querySelectorAll('.mobile-drawer-menu a:not(.submenu-toggle)').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    closeDrawer();
+                });
+            });
+        })();
+    </script>
+
+    <!-- Profile Dropdown Menu Script -->
+    <script>
+        (function () {
+            'use strict';
+
+            var profileMenu = document.querySelector('.financity-user-profile-menu');
+            var profileToggle = document.getElementById('financity-menu-cart');
+
+            if (profileMenu && profileToggle) {
+                // Toggle dropdown on click (for mobile/touch devices)
+                profileToggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    profileMenu.classList.toggle('active');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function (e) {
+                    if (!profileMenu.contains(e.target)) {
+                        profileMenu.classList.remove('active');
+                    }
+                });
+
+                // Prevent dropdown from closing when clicking inside it
+                var dropdown = profileMenu.querySelector('.profile-dropdown-menu');
+                if (dropdown) {
+                    dropdown.addEventListener('click', function (e) {
+                        // Don't stop propagation for links (allow navigation)
+                        if (e.target.tagName !== 'A' && !e.target.closest('a')) {
+                            e.stopPropagation();
+                        }
+                    });
+                }
+
+                // Close dropdown on escape key
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        profileMenu.classList.remove('active');
+                    }
+                });
+
+                // Remove active class when mouse leaves the entire profile menu area
+                profileMenu.addEventListener('mouseleave', function () {
+                    // Small delay to prevent flickering
+                    setTimeout(function () {
+                        profileMenu.classList.remove('active');
+                    }, 100);
+                });
+            }
+        })();
+    </script>
+
+    <!-- Sticky Header Script -->
+    <script>
+        (function ($) {
+            'use strict';
+
+            var $header = $('.financity-style-header');
+            var $window = $(window);
+            var scrollThreshold = 100; // Pixels to scroll before header becomes sticky
+
+            function handleStickyHeader() {
+                var scrollTop = $window.scrollTop();
+
+                if (scrollTop > scrollThreshold) {
+                    if (!$header.hasClass('financity-sticky-header')) {
+                        $header.addClass('financity-sticky-header');
+                    }
+                } else {
+                    if ($header.hasClass('financity-sticky-header')) {
+                        $header.removeClass('financity-sticky-header');
+                    }
+                }
+            }
+
+            // Throttle scroll events for better performance
+            var scrollTimeout;
+            function throttledScrollHandler() {
+                if (scrollTimeout) {
+                    clearTimeout(scrollTimeout);
+                }
+                scrollTimeout = setTimeout(handleStickyHeader, 10);
+            }
+
+            // Initialize
+            $(document).ready(function () {
+                // Check on page load
+                handleStickyHeader();
+
+                // Handle scroll events
+                $window.on('scroll', throttledScrollHandler);
+
+                // Handle window resize (in case viewport changes)
+                $window.on('resize', function () {
+                    handleStickyHeader();
+                });
+            });
+
+        })(jQuery);
+    </script>
+
+    
+
+    
+
+</body>
+
+</html>
