@@ -1,0 +1,18 @@
+GET https://in.mpms.mufg.com/Investor/PublicIssues
+req-body: -
+status: 504
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"534","content-type":"text/html","date":"Fri, 11 Dec 2026 10:01:10 GMT","expires":"Fri, 11 Dec 2026 10:01:10 GMT","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=208, origin; dur=60154, ak_p; desc=\"1796983210337_389185958_1562344927_6024808_11646_20_18_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 534
+-----
+<html>
+<head><title>504 Gateway Time-out</title></head>
+<body>
+<center><h1>504 Gateway Time-out</h1></center>
+</body>
+</html>
+<!-- a padding to disable MSIE and Chrome friendly error page -->
+<!-- a padding to disable MSIE and Chrome friendly error page -->
+<!-- a padding to disable MSIE and Chrome friendly error page -->
+<!-- a padding to disable MSIE and Chrome friendly error page -->
+<!-- a padding to disable MSIE and Chrome friendly error page -->
+<!-- a padding to disable MSIE and Chrome friendly error page -->

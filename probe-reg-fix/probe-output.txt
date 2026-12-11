@@ -1,5 +1,5 @@
   [ALANKIT] list keys: CompanyCode,CompanyName,Category
-IPOEdge registrar probe  2026-12-11T09:58:55.561Z  PAN=(none)
+IPOEdge registrar probe  2026-12-11T10:03:56.222Z  PAN=(none)
 registrar  | list | issues | check | note                                                     
 -----------+------+--------+-------+----------------------------------------------------------
 KFINTECH   | FAIL | 0      | -     | list: issue list literal not found in bundle             
