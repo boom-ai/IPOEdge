@@ -50,13 +50,13 @@ function dumpReq(url, method, reqBody, status, headers, text) {
 const mask = (p) => (p && p.length === 10 ? `${p.slice(0, 5)}****${p.slice(9)}` : '**********');
 const redact = (s) => (PAN_OK ? String(s).split(PAN).join(mask(PAN)) : String(s));
 
-async function http(url, { method = 'GET', headers = {}, body, redirect = 'follow' } = {}) {
+async function http(url, { method = 'GET', headers = {}, body, redirect = 'follow', timeout = TIMEOUT } = {}) {
   const res = await fetch(url, {
     method,
     redirect,
     body,
     headers: { 'user-agent': UA, 'accept-language': 'en-IN,en;q=0.9', accept: '*/*', ...headers },
-    signal: AbortSignal.timeout(TIMEOUT),
+    signal: AbortSignal.timeout(timeout),
   });
   const text = await res.text();
   dumpReq(url, method, body, res.status, res.headers, text);
@@ -146,11 +146,14 @@ R.MUFG = {
     throw new Error('GetDetails returned no issues (either body variant)');
   },
   async explore() {
-    for (const u of ['https://in.mpms.mufg.com/Investor/PublicIssues', 'https://webnew.in.mpms.mufg.com/Investor/PublicIssues', 'https://in.mpms.mufg.com/Resources/MUFGIPO']) {
-      const r = await tryGet(u, { headers: BROWSER_HDRS });
-      if (!r) continue;
-      const srcs = [...r.text.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).filter((x) => !/jquery|bootstrap|google|cdn|wow|easing|waypoints|counterup|lightbox|gsap|Accessibility|owl|swiper|select2|sweetalert/i.test(x));
-      for (const s of srcs.slice(0, 10)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
+    const SCRIPT_HDRS = { ...BROWSER_HDRS, accept: '*/*', 'sec-fetch-dest': 'script', 'sec-fetch-mode': 'no-cors', 'sec-fetch-site': 'same-origin' };
+    for (const host of ['https://in.mpms.mufg.com', 'https://webnew.in.mpms.mufg.com']) {
+      const page = `${host}/Investor/PublicIssues`;
+      const r = await tryGet(page, { headers: BROWSER_HDRS, timeout: 45000 });
+      const cookie = cookieHeader(r?.cookies);
+      for (const sp of ['/Scripts/PublicIssues.js', '/Scripts/PublicIssues.js?v=1', '/Content/js/init.js']) {
+        await tryGet(`${host}${sp}`, { headers: { ...SCRIPT_HDRS, referer: page, ...(cookie ? { cookie } : {}) }, timeout: 45000 });
+      }
     }
   },
   enc(token) { const k = Buffer.from('8080808080808080'); const c = createCipheriv('aes-128-cbc', k, k); return Buffer.concat([c.update(token, 'utf8'), c.final()]).toString('base64'); },
