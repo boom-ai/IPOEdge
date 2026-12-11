@@ -138,56 +138,68 @@ R.KFINTECH = {
 };
 
 R.MUFG = {
-  site: 'https://in.mpms.mufg.com/Initial_Offer/public-issues.html',
-  base: 'https://in.mpms.mufg.com/Initial_Offer/IPO.aspx',
-  hdr(extra = {}) {
-    return { 'content-type': 'application/json; charset=UTF-8', 'x-requested-with': 'XMLHttpRequest', origin: 'https://in.mpms.mufg.com', referer: this.site, accept: 'application/json, text/javascript, */*; q=0.01', ...extra };
-  },
+  // Since Dec 2026 the old Initial_Offer/IPO.aspx page-methods are gone (GetDetails answers 401). The current flow is an
+  // ASP.NET MVC form: GET /Investor/PublicIssues (server-rendered <select id=ddlCompany name=ClientId>) and
+  // POST /Investor/PublicIssues {ClientId, DemartType=PanCard, DemartNumber="", enCValue=base64(AES-128-CBC(PAN)), IFSCCode="", enCIValue=""}
+  // answering a JSON array [{PEMNDG,NAME1,SHARES,offer_price,ALLOT,AMTADJ}] (key = iv = "mufg!ntime!456#$", Scripts/PublicIssues.js).
+  hosts: ['https://in.mpms.mufg.com', 'https://webnew.in.mpms.mufg.com'],
+  page: 'https://in.mpms.mufg.com/Investor/PublicIssues',
+  enc(v) { const k = Buffer.from('mufg!ntime!456#$'); const c = createCipheriv('aes-128-cbc', k, k); return Buffer.concat([c.update(v, 'utf8'), c.final()]).toString('base64'); },
   async list() {
-    for (const body of ['{"MODE":"1"}', '{}']) {
-      const r = await http(`${this.base}/GetDetails`, { method: 'POST', headers: this.hdr(), body });
-      let xml = ''; try { xml = JSON.parse(r.text).d || ''; } catch { /* next */ }
-      const rows = [...xml.matchAll(/<Table>([\s\S]*?)<\/Table>/gi)].map((m) => ({ id: tag(m[1], 'company_id'), name: tag(m[1], 'companyname') })).filter((x) => x.id && x.name);
-      if (rows.length) return rows;
+    const errs = [];
+    for (const host of this.hosts) {
+      try {
+        const r = await http(`${host}/Investor/PublicIssues`, { headers: BROWSER_HDRS, timeout: 25000 });
+        if (r.status !== 200) { errs.push(`${new URL(host).hostname}:HTTP ${r.status}`); continue; }
+        const sel = /<select[^>]*id=["']ddlCompany["'][^>]*>([\s\S]*?)<\/select>/i.exec(stripComments(r.text));
+        if (!sel) { errs.push(`${new URL(host).hostname}:no ddlCompany`); continue; }
+        const rows = [...sel[1].matchAll(/<option[^>]*value=["'](\d+)["'][^>]*>([^<]+)<\/option>/gi)].map((x) => ({ id: x[1], name: decodeHtml(x[2]) }));
+        if (rows.length) { this.host = host; return rows; }
+        errs.push(`${new URL(host).hostname}:empty select`);
+      } catch (e) { errs.push(`${new URL(host).hostname}:${e.cause?.code || e.message}`); }
     }
-    throw new Error('GetDetails returned no issues (either body variant)');
+    throw new Error(errs.join('; '));
   },
   async explore() {
-    const page = 'https://in.mpms.mufg.com/Investor/PublicIssues';
-    // 1) undici with a long timeout.
-    const t0 = Date.now();
-    const r = await tryGet(page, { headers: BROWSER_HDRS, timeout: 100000 });
-    if (DUMP) writeFileSync(`${DUMP_DIR}/MUFG-timing.txt`, `undici ${page} -> ${r ? r.status : 'fail'} after ${Date.now() - t0}ms\n`);
-    // 2) curl (HTTP/2, different TLS fingerprint).
+    // Repeat the webnew page (is the empty select stable?), look for other list sources, and learn how the POST answers
+    // to a syntactically valid dummy PAN that belongs to nobody we know (status + shape only, never dumped).
+    for (let i = 0; i < 2; i++) { await tryGet('https://webnew.in.mpms.mufg.com/Investor/PublicIssues', { headers: BROWSER_HDRS }); await new Promise((r) => setTimeout(r, 4000)); }
+    await tryGet('https://webnew.in.mpms.mufg.com/Resources/MUFGIPO', { headers: BROWSER_HDRS });
+    await tryGet('https://in.mpms.mufg.com/Investor/PublicIssues', { headers: BROWSER_HDRS, timeout: 25000 });
+    const ajax = { ...BROWSER_HDRS, 'x-requested-with': 'XMLHttpRequest', accept: '*/*', 'sec-fetch-dest': 'empty', 'sec-fetch-mode': 'cors', 'sec-fetch-site': 'same-origin', origin: 'https://webnew.in.mpms.mufg.com', referer: 'https://webnew.in.mpms.mufg.com/Investor/PublicIssues' };
+    for (const path of ['/Mufg/GetPublicIssuesClientDetailByIdAsync']) {
+      await tryGet(`https://webnew.in.mpms.mufg.com${path}`, { method: 'POST', headers: { ...ajax, 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: 'ClientId=1' });
+    }
+    for (const path of ['/Mufg/GetPublicIssuesClientList', '/Mufg/GetPublicIssuesAsync', '/Mufg/GetPublicIssues', '/Mufg/GetPublicIssuesClientListAsync', '/Investor/GetCompanyList', '/Investor/GetPublicIssues']) {
+      await tryGet(`https://webnew.in.mpms.mufg.com${path}`, { method: 'POST', headers: { ...ajax, 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: '' });
+    }
     if (DUMP) {
-      for (const [i, args] of [['h2', ['--http2']], ['h11', ['--http1.1']]]) {
-        const c = spawnSync('curl', ['-sS', '-L', '--max-time', '90', ...args, '-A', UA, '-H', 'Accept: text/html,application/xhtml+xml,*/*;q=0.8', '-H', 'Accept-Language: en-IN,en;q=0.9', '-D', '-', page], { encoding: 'utf8', maxBuffer: 20e6 });
-        writeFileSync(`${DUMP_DIR}/MUFG-curl-${i}.txt`, `exit=${c.status} ${c.stderr || ''}\n${(c.stdout || '').slice(0, 400000)}`);
+      const out = [];
+      for (const host of ['https://webnew.in.mpms.mufg.com']) {
+        const dummy = 'AAAAA0000A';
+        phase = 'check'; // never dump this
+        try {
+          const r = await http(`${host}/Investor/PublicIssues`, { method: 'POST', headers: { ...ajax, 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: new URLSearchParams({ ClientId: '1', DemartType: 'PanCard', DemartNumber: '', enCValue: this.enc(dummy), IFSCCode: '', enCIValue: '' }).toString() });
+          out.push(`${host} POST dummy-PAN -> HTTP ${r.status} ctype=${r.headers.get('content-type')} len=${r.text.length} body-starts=${JSON.stringify(r.text.slice(0, 60))}`);
+        } catch (e) { out.push(`${host} POST failed ${e.cause?.code || e.message}`); }
+        phase = 'list';
       }
+      writeFileSync(`${DUMP_DIR}/MUFG-post-shape.txt`, out.join('\n'));
     }
   },
-  enc(token) { const k = Buffer.from('8080808080808080'); const c = createCipheriv('aes-128-cbc', k, k); return Buffer.concat([c.update(token, 'utf8'), c.final()]).toString('base64'); },
   async check(issue) {
-    const notes = [];
-    for (const variant of ['aes', 'raw']) {
-      const page = await http(this.site);
-      const t = await http(`${this.base}/generateToken`, { method: 'POST', headers: this.hdr({ cookie: cookieHeader(page.cookies) }), body: '{}' });
-      const raw = JSON.parse(t.text).d;
-      const token = variant === 'aes' ? this.enc(raw) : raw;
-      const r = await http(`${this.base}/SearchOnPan`, {
-        method: 'POST', headers: this.hdr({ cookie: cookieHeader(page.cookies, t.cookies) }),
-        body: JSON.stringify({ clientid: issue.id, PAN: PAN, IFSC: '', CHKVAL: '1', token }),
-      });
-      let xml = ''; try { xml = JSON.parse(r.text).d || ''; } catch { notes.push(`${variant}:non-json HTTP ${r.status}`); continue; }
-      if (/<Table1>/i.test(xml)) { notes.push(`${variant}:token rejected`); continue; }
-      const rows = [...xml.matchAll(/<Table>([\s\S]*?)<\/Table>/gi)].map((m) => m[1]);
-      notes.push(`token=${variant}`);
-      if (!rows.length) return { result: 'NOT_APPLIED', note: notes.join('; ') };
-      const allot = rows.map((x) => qty(tag(x, 'ALLOT')));
-      if (allot.some((v) => v == null)) return { result: 'ERROR(unreadable quantity)', note: notes.join('; ') };
-      return { result: classifyQty(null, allot.reduce((a, b) => a + b, 0)), note: notes.join('; ') };
-    }
-    return { result: 'ERROR(token rejected both variants)', note: notes.join('; ') };
+    const host = this.host || this.hosts[0];
+    const r = await http(`${host}/Investor/PublicIssues`, {
+      method: 'POST',
+      headers: { ...BROWSER_HDRS, 'x-requested-with': 'XMLHttpRequest', accept: '*/*', 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8', origin: host, referer: `${host}/Investor/PublicIssues` },
+      body: new URLSearchParams({ ClientId: issue.id, DemartType: 'PanCard', DemartNumber: '', enCValue: this.enc(PAN), IFSCCode: '', enCIValue: '' }).toString(),
+    });
+    let j; try { j = JSON.parse(r.text); } catch { return { result: 'ERROR(non-json)', note: `HTTP ${r.status}` }; }
+    if (!Array.isArray(j)) return { result: 'ERROR(not array)', note: `HTTP ${r.status}` };
+    if (!j.length) return { result: 'NOT_APPLIED', note: '[]' };
+    const all = j.map((x) => qty(x.ALLOT));
+    if (all.some((v) => v == null)) return { result: 'ERROR(unreadable quantity)', note: `keys=${keysOf(r.text)}` };
+    return { result: classifyQty(null, all.reduce((a, b) => a + b, 0)), note: `rows=${j.length} keys=${keysOf(r.text)}` };
   },
 };
 
