@@ -108,12 +108,18 @@ R.KFINTECH = {
     return arr.map((o) => ({ id: String(o.clientId), name: String(o.name) }));
   },
   async explore() {
-    for (const u of [this.site, 'https://ipostatus.kfintech.com/index.html', 'https://kosmic.kfintech.com/ipostatus/', 'https://kosmic.kfintech.com/ipostatus', 'https://ipostatus.kfintech.com/manifest.json', 'https://ipostatus.kfintech.com/asset-manifest.json']) {
-      const r = await tryGet(u, { headers: BROWSER_HDRS });
-      if (!r) continue;
-      const srcs = [...r.text.matchAll(/(?:src|href)=["']([^"']+\.(?:js|json)[^"']*)["']/gi)].map((m) => m[1]);
-      for (const s of srcs.slice(0, 12)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
-      if (srcs.length) break;
+    const cb = `cb=${Date.now()}`;
+    for (const u of [`${this.site}?${cb}`, `${this.site}index.html?${cb}`]) {
+      const r = await tryGet(u, { headers: { ...BROWSER_HDRS, 'cache-control': 'no-cache', pragma: 'no-cache' } });
+      const m = r && /src=["']([^"']*main[^"']*\.js)["']/i.exec(r.text);
+      if (m) {
+        await tryGet(`${new URL(m[1], this.site).toString()}?${cb}`, { headers: { referer: this.site, 'cache-control': 'no-cache', pragma: 'no-cache' } });
+        await tryGet(new URL(m[1], this.site).toString(), { headers: { referer: this.site, 'cache-control': 'no-cache', pragma: 'no-cache', 'accept-encoding': 'identity' } });
+      }
+    }
+    if (DUMP) {
+      const c = spawnSync('curl', ['-sS', '-D', '-', '--max-time', '40', '-A', UA, `${this.site}static/js/main.0a2196b1.js?${cb}`, '-o', '/dev/null'], { encoding: 'utf8' });
+      writeFileSync(`${DUMP_DIR}/KFINTECH-curl-headers.txt`, `${c.stdout}\n${c.stderr}`);
     }
   },
   async check(issue) {
@@ -291,6 +297,12 @@ R.PURVA = {
     const alt = ['https://www.purvashare.com/', 'https://purvashare.com/investor-service/ipo-query', 'https://www.purvashare.com/investor-service/ipo-query/', 'http://www.purvashare.com/investor-service/ipo-query', 'https://www.purvashare.com/investor-service/ipo-query-status', 'https://www.purvashare.com/investor-services/ipo-query'];
     for (const u of alt) await tryGet(u, { headers: BROWSER_HDRS });
     await tryGet(this.page, { headers: { ...BROWSER_HDRS, referer: 'https://www.purvashare.com/', 'accept-language': 'en-US,en;q=0.9' } });
+    if (DUMP) {
+      const c = spawnSync('curl', ['-sS', '-D', '-', '--max-time', '40', '-A', UA, this.page, '-o', '/dev/null'], { encoding: 'utf8' });
+      writeFileSync(`${DUMP_DIR}/PURVA-curl-headers.txt`, `${c.stdout}\n${c.stderr}`);
+      const ip = spawnSync('curl', ['-sS', '--max-time', '15', 'https://api.ipify.org'], { encoding: 'utf8' });
+      writeFileSync(`${DUMP_DIR}/runner-egress.txt`, `${(ip.stdout || '').split('.').slice(0, 2).join('.')}.x.x (first two octets only)\n`);
+    }
     await tryGet(this.page, { headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36', ...BROWSER_HDRS } });
   },
   async check(issue) {
