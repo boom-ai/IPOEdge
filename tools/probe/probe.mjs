@@ -14,7 +14,7 @@
 // are never printed (they contain names), and only HTTP status + JSON key names + our classification are reported.
 // No captcha is ever solved or bypassed: a registrar that demands one is reported as NEEDS_CAPTCHA.
 
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { createCipheriv } from 'node:crypto';
 
 const PAN = (process.env.PROBE_PAN || '').trim().toUpperCase();
@@ -26,6 +26,25 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 if (process.env.PROBE_PAN && !PAN_OK) {
   console.error('PROBE_PAN is set but is not a valid PAN (^[A-Z]{5}[0-9]{4}[A-Z]$); ignoring PAN checks.');
+}
+
+// PROBE_DUMP=1: save raw bodies + status of issue-list/page/bundle requests (public data only) into probe-dump/.
+// Only requests made while `phase === 'list'` are dumped; PAN checks are never dumped.
+const DUMP = process.env.PROBE_DUMP === '1';
+const DUMP_DIR = process.env.PROBE_DUMP_DIR || 'probe-dump';
+let phase = 'list';
+let dumpSeq = 0;
+let dumpCode = 'X';
+if (DUMP) mkdirSync(DUMP_DIR, { recursive: true });
+function dumpReq(url, method, reqBody, status, headers, text) {
+  if (!DUMP || phase !== 'list') return;
+  try {
+    const n = String(++dumpSeq).padStart(2, '0');
+    const slug = url.replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 70);
+    const hdrs = {}; headers.forEach((v, k) => { if (k !== 'set-cookie') hdrs[k] = v; });
+    const meta = `${method} ${url}\nreq-body: ${reqBody ? String(reqBody).slice(0, 300) : '-'}\nstatus: ${status}\nresp-headers: ${JSON.stringify(hdrs)}\nlength: ${text.length}\n-----\n`;
+    writeFileSync(`${DUMP_DIR}/${dumpCode}-${n}-${slug}.txt`, meta + text.slice(0, 1500000));
+  } catch { /* ignore */ }
 }
 
 const mask = (p) => (p && p.length === 10 ? `${p.slice(0, 5)}****${p.slice(9)}` : '**********');
@@ -40,6 +59,7 @@ async function http(url, { method = 'GET', headers = {}, body, redirect = 'follo
     signal: AbortSignal.timeout(TIMEOUT),
   });
   const text = await res.text();
+  dumpReq(url, method, body, res.status, res.headers, text);
   const cookies = (res.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]);
   return { status: res.status, text, cookies, headers: res.headers };
 }
@@ -63,6 +83,15 @@ function classifyQty(applied, allotted) {
   return allotted > 0 ? 'ALLOTTED' : 'NOT_ALLOTTED';
 }
 
+const BROWSER_HDRS = { accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8', 'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'none', 'sec-fetch-user': '?1', 'upgrade-insecure-requests': '1', 'sec-ch-ua': '"Chromium";v="138", "Not)A;Brand";v="8"', 'sec-ch-ua-mobile': '?0', 'sec-ch-ua-platform': '"Windows"' };
+// Debug-only (PROBE_DUMP): fetch extra public URLs so their bodies land in probe-dump/. Never throws.
+async function tryGet(url, opts) {
+  try { const r = await http(url, opts); return r; } catch (e) {
+    if (DUMP) { try { writeFileSync(`${DUMP_DIR}/${dumpCode}-ERR-${String(++dumpSeq).padStart(2, '0')}.txt`, `${url}\n${e.cause?.code || ''} ${e.message}`); } catch { /* */ } }
+    return null;
+  }
+}
+
 const R = {};
 
 R.KFINTECH = {
@@ -76,6 +105,15 @@ R.KFINTECH = {
     if (!lit) throw new Error('issue list literal not found in bundle');
     const arr = JSON.parse(lit[0].replace(/\\"/g, '"'));
     return arr.map((o) => ({ id: String(o.clientId), name: String(o.name) }));
+  },
+  async explore() {
+    for (const u of [this.site, 'https://ipostatus.kfintech.com/index.html', 'https://kosmic.kfintech.com/ipostatus/', 'https://kosmic.kfintech.com/ipostatus', 'https://ipostatus.kfintech.com/manifest.json', 'https://ipostatus.kfintech.com/asset-manifest.json']) {
+      const r = await tryGet(u, { headers: BROWSER_HDRS });
+      if (!r) continue;
+      const srcs = [...r.text.matchAll(/(?:src|href)=["']([^"']+\.(?:js|json)[^"']*)["']/gi)].map((m) => m[1]);
+      for (const s of srcs.slice(0, 12)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
+      if (srcs.length) break;
+    }
   },
   async check(issue) {
     const r = await http('https://0uz601ms56.execute-api.ap-south-1.amazonaws.com/prod/api/query?type=pan', {
@@ -106,6 +144,20 @@ R.MUFG = {
       if (rows.length) return rows;
     }
     throw new Error('GetDetails returned no issues (either body variant)');
+  },
+  async explore() {
+    for (const u of ['https://in.mpms.mufg.com/Initial_Offer/public-issues.html', 'https://in.mpms.mufg.com/', 'https://in.mpms.mufg.com/Initial_Offer/IPO.aspx', 'https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails', 'https://linkintime.co.in/initial_offer/public-issues.html', 'https://web.in.mpms.mufg.com/Initial_Offer/public-issues.html', 'https://ipo.in.mpms.mufg.com/']) {
+      const r = await tryGet(u, { headers: BROWSER_HDRS });
+      if (!r) continue;
+      const srcs = [...r.text.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).filter((x) => !/jquery|bootstrap|google|cdn/i.test(x));
+      for (const s of srcs.slice(0, 8)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
+    }
+    for (const body of ['{"MODE":"1"}', '{"mode":"1"}', '{}', '']) {
+      await tryGet(`${this.base}/GetDetails`, { method: 'POST', headers: this.hdr(), body });
+    }
+    for (const m of ['GetCompanyList', 'GetIssueList', 'GetPublicIssues', 'BindCompany', 'GetCompanyDetails']) {
+      await tryGet(`${this.base}/${m}`, { method: 'POST', headers: this.hdr(), body: '{}' });
+    }
   },
   enc(token) { const k = Buffer.from('8080808080808080'); const c = createCipheriv('aes-128-cbc', k, k); return Buffer.concat([c.update(token, 'utf8'), c.final()]).toString('base64'); },
   async check(issue) {
@@ -146,6 +198,14 @@ R.BIGSHARE = {
       } catch { /* next mirror */ }
     }
     throw new Error('ddlCompany not found on any mirror');
+  },
+  async explore() {
+    for (const u of ['https://ipo.bigshareonline.com/', 'https://ipo.bigshareonline.com/IPO_Status.html', 'https://www.bigshareonline.com/ipo_status.html', 'https://www.bigshareonline.com/', 'https://bigshareonline.com/ipo_status.html', 'https://ipo.bigshareonline.com/ipo_status.aspx', 'https://ipo1.bigshareonline.com/', 'https://ipo2.bigshareonline.com/']) {
+      const r = await tryGet(u, { headers: BROWSER_HDRS });
+      if (!r) continue;
+      const srcs = [...r.text.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]).filter((x) => !/jquery|bootstrap|google|cdn/i.test(x));
+      for (const s of srcs.slice(0, 6)) await tryGet(new URL(s, u).toString(), { headers: { referer: u } });
+    }
   },
   async check(issue) {
     const m = this.mirrors[0];
@@ -223,6 +283,12 @@ R.PURVA = {
     const rows = [...stripComments(r.text).matchAll(/<option value="(\d+)"\s*>\s*([^<]+?)\s*<\/option>/g)].map((x) => ({ id: x[1], name: decodeHtml(x[2]) }));
     if (!rows.length) throw new Error(`no options (HTTP ${r.status})`);
     return rows;
+  },
+  async explore() {
+    const alt = ['https://www.purvashare.com/', 'https://purvashare.com/investor-service/ipo-query', 'https://www.purvashare.com/investor-service/ipo-query/', 'http://www.purvashare.com/investor-service/ipo-query', 'https://www.purvashare.com/investor-service/ipo-query-status', 'https://www.purvashare.com/investor-services/ipo-query'];
+    for (const u of alt) await tryGet(u, { headers: BROWSER_HDRS });
+    await tryGet(this.page, { headers: { ...BROWSER_HDRS, referer: 'https://www.purvashare.com/', 'accept-language': 'en-US,en;q=0.9' } });
+    await tryGet(this.page, { headers: { 'user-agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36', ...BROWSER_HDRS } });
   },
   async check(issue) {
     const p = await http(this.page);
@@ -304,14 +370,18 @@ for (const [code, url] of [['BEETAL', 'https://beetal.in/investor-services/'], [
 async function runOne(code, reg) {
   const row = { registrar: code, list: 'FAIL', issues: 0, check: PAN_OK ? 'n/a' : '-', note: '' };
   let issues = [];
+  phase = 'list'; dumpCode = code;
   try {
     issues = await reg.list();
     row.list = issues.length ? 'PASS' : 'FAIL';
     row.issues = issues.length;
   } catch (e) {
     row.note = redact(`list: ${e.cause?.code || e.message}`).slice(0, 90);
+    if (DUMP && reg.explore) { try { await reg.explore(); } catch (x) { console.error(`  [${code}] explore failed: ${x.message}`); } }
+    phase = 'check';
     return row;
   }
+  phase = 'check';
   if (PAN_OK && issues.length) {
     try {
       const out = await reg.check(pick(issues));

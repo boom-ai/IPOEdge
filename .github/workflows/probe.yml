@@ -26,6 +26,7 @@ jobs:
         env:
           # Optional. When unset, the probe runs without a PAN.
           PROBE_PAN: ${{ secrets.PROBE_PAN }}
+          PROBE_DUMP: '1'
         run: |
           set +e
           node tools/probe/probe.mjs > probe-output.txt 2>&1
@@ -49,4 +50,5 @@ jobs:
           cp probe-output.txt probe-pub/ 2>/dev/null || true
           cp probe-exit.txt probe-pub/ 2>/dev/null || true
           cp probe-results.json probe-pub/ 2>/dev/null || true
+          cp -r probe-dump probe-pub/ 2>/dev/null || true
           .github/scripts/publish-results.sh probe-pub "probe-${GITHUB_REF_NAME//\//-}"
