@@ -77,6 +77,7 @@ import com.boomai.ipoedge.ui.components.TypeChip
 import com.boomai.ipoedge.ui.components.gmpText
 import com.boomai.ipoedge.ui.components.rememberNow
 import com.boomai.ipoedge.ui.components.signColor
+import com.boomai.ipoedge.ui.share.ShareCardDialog
 import com.boomai.ipoedge.ui.theme.extra
 import com.boomai.ipoedge.ui.vmFactory
 import com.boomai.ipoedge.util.Fmt
@@ -90,17 +91,26 @@ fun DetailScreen(
     ipoId: String,
     onBack: () -> Unit,
     onCheckAllotment: (String) -> Unit,
+    onOpenSubscription: (String) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: DetailViewModel = viewModel(
         key = "detail/$ipoId",
-        factory = vmFactory { DetailViewModel(container.repository, ipoId) },
+        factory = vmFactory { DetailViewModel(container.repository, ipoId, container.upiReminders) },
     )
     val state by vm.state.collectAsStateWithLifecycle()
     val now by rememberNow()
     val context = LocalContext.current
     val summary = state.summary
     val today = Fmt.todayIst()
+    var showShare by remember { mutableStateOf(false) }
+    if (showShare && summary != null) {
+        ShareCardDialog(
+            ipo = summary,
+            onShareText = { showShare = false; shareIpo(context, summary, state.extras) },
+            onDismiss = { showShare = false },
+        )
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -119,7 +129,7 @@ fun DetailScreen(
                                 tint = if (state.flags.watched) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        IconButton(onClick = { shareIpo(context, summary, state.extras) }) {
+                        IconButton(onClick = { showShare = true }) {
                             Icon(Icons.Filled.Share, contentDescription = "Share")
                         }
                     }
@@ -183,7 +193,7 @@ fun DetailScreen(
                             item("overview") { OverviewCard(summary, extras) }
                             item("timeline") { TimelineCard(summary, today) }
                             item("lots") { LotsCard(summary, extras) }
-                            item("subscription") { SubscriptionCard(summary, extras) }
+                            item("subscription") { SubscriptionCard(summary, extras, onOpenFull = { onOpenSubscription(summary.id) }) }
                             item("gmp") { GmpCard(summary, extras) }
                             item("financials") { FinancialsCard(extras) }
                             item("kpis") { KpiCard(extras) }
@@ -406,11 +416,12 @@ private fun LotsCard(summary: IpoSummary, extras: IpoExtras) {
 // ---------------------------------------------------------------- subscription
 
 @Composable
-private fun SubscriptionCard(summary: IpoSummary, extras: IpoExtras) {
+private fun SubscriptionCard(summary: IpoSummary, extras: IpoExtras, onOpenFull: () -> Unit) {
     val sub = extras.subscription
     val updated = Fmt.parseInstant(sub?.updatedAt ?: summary.subscriptionUpdatedAt)
     SectionCard("Subscription", trailing = updated?.let { "as of ${Fmt.dateTimeIst(it)}" }) {
         val total = sub?.total ?: summary.subscriptionTotal
+        TextButton(onClick = onOpenFull) { Text("Full subscription breakdown") }
         val categories = listOf(
             "QIB" to sub?.qib,
             "NII (HNI)" to sub?.nii,
@@ -419,6 +430,7 @@ private fun SubscriptionCard(summary: IpoSummary, extras: IpoExtras) {
             "Retail" to sub?.retail,
             "Employee" to sub?.employee,
             "Shareholder" to sub?.shareholder,
+            "Policyholder" to sub?.policyholder,
         ).filter { it.second != null }
         if (total == null && categories.isEmpty()) {
             Text("Subscription data is not available yet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -4,7 +4,7 @@ import com.boomai.ipoedge.data.remote.IpoStatus
 import com.boomai.ipoedge.data.remote.IpoSummary
 import java.time.LocalDate
 
-enum class AlertKind { OPENS_TODAY, ALLOTMENT_OUT, LISTING_DAY }
+enum class AlertKind { OPENS_TODAY, ALLOTMENT_OUT, LISTING_DAY, UPI_MANDATE }
 
 data class IpoAlert(val ipoId: String, val kind: AlertKind, val title: String, val body: String) {
     /** De-dup key: one alert per (kind, IPO), ever. */

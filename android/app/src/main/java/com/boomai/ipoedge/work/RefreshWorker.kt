@@ -32,6 +32,11 @@ class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             today = Fmt.todayIst(),
             alreadySent = container.alertStore.sentKeys(),
         )
+        // Keep UPI mandate reminders in step with refreshed close dates for applied IPOs.
+        val applied = repo.appliedIds()
+        repo.currentSummaries().filter { it.id in applied }.forEach {
+            container.upiReminders.schedule(it.id, it.name, it.closeDate)
+        }
         val posted = alerts.filter { Notifier.show(applicationContext, it) }
         container.alertStore.markSent(posted.map { it.key })
         return Result.success()

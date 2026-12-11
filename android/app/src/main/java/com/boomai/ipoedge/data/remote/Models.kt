@@ -74,7 +74,22 @@ data class SubscriptionDay(
     val total: Double? = null,
     val qib: Double? = null,
     val nii: Double? = null,
+    val bnii: Double? = null,
+    val snii: Double? = null,
     val retail: Double? = null,
+    val employee: Double? = null,
+    val shareholder: Double? = null,
+)
+
+/** One row of the full subscription breakdown (Contract v2). [category] is the raw contract string, e.g. "QIB_EX_ANCHOR". */
+@Serializable
+data class SubscriptionCategory(
+    val category: String? = null,
+    val times: Double? = null,
+    val sharesOffered: Double? = null,
+    val sharesBid: Double? = null,
+    val applications: Double? = null,
+    val amountCr: Double? = null,
 )
 
 @Serializable
@@ -88,8 +103,12 @@ data class Subscription(
     val retail: Double? = null,
     val employee: Double? = null,
     val shareholder: Double? = null,
+    val policyholder: Double? = null,
+    val categories: List<SubscriptionCategory> = emptyList(),
     val byDay: List<SubscriptionDay> = emptyList(),
     val applications: Double? = null,
+    /** "NSE" | "BSE" | "COMBINED" | "AGGREGATOR" | null */
+    val source: String? = null,
 )
 
 @Serializable
@@ -152,6 +171,41 @@ data class IpoExtras(
     val rhpUrl: String? = null,
     val drhpUrl: String? = null,
     val sources: List<SourceRef> = emptyList(),
+)
+
+/** GET /v1/history item (Contract v2). Everything but id/name is optional. */
+@Serializable
+data class HistoryIpo(
+    val id: String,
+    val name: String,
+    val type: IpoType = IpoType.UNKNOWN,
+    val exchanges: List<String> = emptyList(),
+    val symbol: String? = null,
+    val logoUrl: String? = null,
+    val openDate: String? = null,
+    val closeDate: String? = null,
+    val listingDate: String? = null,
+    val issuePrice: Double? = null,
+    val issueSizeCr: Double? = null,
+    val lotSize: Int? = null,
+    val subscriptionTotal: Double? = null,
+    val qib: Double? = null,
+    val nii: Double? = null,
+    val retail: Double? = null,
+    val gmpAtListing: Double? = null,
+    val listingOpen: Double? = null,
+    val listingClose: Double? = null,
+    val listingGainPercent: Double? = null,
+    val currentPrice: Double? = null,
+    val currentGainPercent: Double? = null,
+    val registrar: RegistrarRef? = null,
+)
+
+@Serializable
+data class HistoryResponse(
+    val updatedAt: String? = null,
+    val years: List<Int> = emptyList(),
+    val ipos: List<HistoryIpo> = emptyList(),
 )
 
 data class IpoDetail(

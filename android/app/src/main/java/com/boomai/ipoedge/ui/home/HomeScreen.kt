@@ -1,6 +1,8 @@
 package com.boomai.ipoedge.ui.home
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,9 +14,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -29,6 +39,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
@@ -45,12 +58,18 @@ import com.boomai.ipoedge.ui.components.rememberNow
 import com.boomai.ipoedge.ui.vmFactory
 import com.boomai.ipoedge.data.repo.IpoFlags
 import com.boomai.ipoedge.util.Fmt
+import com.boomai.ipoedge.util.HomeSort
 import com.boomai.ipoedge.util.HomeTab
+import com.boomai.ipoedge.util.SummaryFilter
 import com.boomai.ipoedge.util.TypeFilter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(onOpenIpo: (String) -> Unit) {
+fun HomeScreen(
+    onOpenIpo: (String) -> Unit,
+    onOpenWatchlist: () -> Unit,
+    onCompare: (List<String>) -> Unit,
+) {
     val container = LocalAppContainer.current
     val vm: HomeViewModel = viewModel(factory = vmFactory { HomeViewModel(container.repository) })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -59,14 +78,60 @@ fun HomeScreen(onOpenIpo: (String) -> Unit) {
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
-                Text("IPOs", style = MaterialTheme.typography.headlineSmall)
-                val updated = state.lastUpdated
-                Text(
-                    text = if (updated != null) "Updated ${Fmt.relativeAgo(updated, now)}" else if (state.refreshing) "Updating…" else "Not updated yet",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("IPOs", style = MaterialTheme.typography.headlineSmall)
+                    val updated = state.lastUpdated
+                    Text(
+                        text = if (updated != null) "Updated ${Fmt.relativeAgo(updated, now)}" else if (state.refreshing) "Updating…" else "Not updated yet",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                var sortMenu by remember { mutableStateOf(false) }
+                Box {
+                    IconButton(onClick = { sortMenu = true }) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.Sort,
+                            contentDescription = "Sort",
+                            tint = if (state.sort != HomeSort.DEFAULT) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                        HomeSort.entries.forEach { opt ->
+                            DropdownMenuItem(
+                                text = { Text(opt.label) },
+                                leadingIcon = { if (opt == state.sort) Icon(Icons.Filled.Check, contentDescription = "Selected") },
+                                onClick = { vm.setSort(opt); sortMenu = false },
+                            )
+                        }
+                    }
+                }
+                IconButton(onClick = onOpenWatchlist) {
+                    Icon(Icons.Filled.StarBorder, contentDescription = "Watchlist", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+
+            if (state.hasAnyData) {
+                Row(
+                    Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    SummaryFilter.entries.forEach { f ->
+                        val n = state.summaryCounts[f] ?: 0
+                        FilterChip(
+                            selected = state.summaryFilter == f,
+                            onClick = { vm.toggleSummary(f) },
+                            label = { Text("${f.label} $n", maxLines = 1) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
+                        )
+                    }
+                }
             }
 
             OutlinedTextField(
@@ -99,7 +164,7 @@ fun HomeScreen(onOpenIpo: (String) -> Unit) {
                 HomeTab.entries.forEach { tab ->
                     val count = state.tabCounts[tab] ?: 0
                     Tab(
-                        selected = tab == state.tab,
+                        selected = tab == state.tab && state.summaryFilter == null,
                         onClick = { vm.selectTab(tab) },
                         text = { Text(if (state.hasAnyData) "${tab.label} $count" else tab.label, maxLines = 1) },
                     )
@@ -139,7 +204,7 @@ fun HomeScreen(onOpenIpo: (String) -> Unit) {
                     !state.hasAnyData && state.refreshing -> LoadingView("Loading IPOs…")
                     !state.hasAnyData && state.error != null -> ErrorView(state.error!!, onRetry = vm::refresh)
                     state.items.isEmpty() -> EmptyView(
-                        title = "No ${state.tab.label.lowercase()} IPOs",
+                        title = state.summaryFilter?.let { "Nothing in \"${it.label}\"" } ?: "No ${state.tab.label.lowercase()} IPOs",
                         message = if (state.query.isNotBlank() || state.type != TypeFilter.ALL) "Try clearing the search or filter." else "Pull down to refresh.",
                     )
                     else -> LazyColumn(
@@ -152,9 +217,32 @@ fun HomeScreen(onOpenIpo: (String) -> Unit) {
                                 ipo = ipo,
                                 flags = state.flags[ipo.id] ?: IpoFlags(),
                                 today = today,
-                                onClick = { onOpenIpo(ipo.id) },
+                                onClick = { if (state.compareIds.isNotEmpty()) vm.toggleCompare(ipo.id) else onOpenIpo(ipo.id) },
+                                onLongClick = { vm.toggleCompare(ipo.id) },
+                                selected = ipo.id in state.compareIds,
                             )
                         }
+                    }
+                }
+            }
+
+            if (state.compareIds.isNotEmpty()) {
+                Surface(color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            "${state.compareIds.size} selected (long-press to add, up to 3)",
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = vm::clearCompare) { Text("Clear") }
+                        Button(
+                            onClick = { onCompare(state.compareIds); vm.clearCompare() },
+                            enabled = state.compareIds.size >= 2,
+                        ) { Text("Compare") }
                     }
                 }
             }
