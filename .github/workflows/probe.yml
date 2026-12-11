@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
@@ -30,6 +30,7 @@ jobs:
           set +e
           node tools/probe/probe.mjs > probe-output.txt 2>&1
           code=$?
+          echo "$code" > probe-exit.txt
           {
             echo "## Registrar probe (exit code $code)"
             echo ""
@@ -38,3 +39,14 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $code
+
+      - name: Publish results to ci-results branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p probe-pub
+          cp probe-output.txt probe-pub/ 2>/dev/null || true
+          cp probe-exit.txt probe-pub/ 2>/dev/null || true
+          cp probe-results.json probe-pub/ 2>/dev/null || true
+          .github/scripts/publish-results.sh probe-pub probe

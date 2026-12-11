@@ -4,6 +4,9 @@ name: capture-sources
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -29,3 +32,8 @@ jobs:
           name: capture-out
           path: capture-out/
           retention-days: 14
+      - name: Publish results to ci-results branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .github/scripts/publish-results.sh capture-out capture
