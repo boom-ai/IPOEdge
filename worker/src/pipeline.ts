@@ -11,16 +11,19 @@ import { runInvestorgain } from "./sources/investorgain";
 import { runIpowatch } from "./sources/ipowatch";
 import { runNseDetails, runNseLists } from "./sources/nse";
 import { runNseQuote } from "./sources/nsequote";
+import { runChsub } from "./sources/chsub";
+import { readDocs, runHistoryStage, upsertListed } from "./history";
 
 /**
  * Work is split over three stages rotated across cron ticks so that one invocation stays far below the
  * free-plan limit of 50 subrequests:
  *   A: NSE lists + BSE + GMP sources              (<= ~7 calls)
  *   B: chittorgarh discovery + <= 15 detail pages (<= ~17 calls)
- *   C: NSE detail/bid for OPEN issues + quotes    (<= ~30 calls)
+ *   C: NSE detail/bid for OPEN issues + bhavcopy prices + chittorgarh subscription pages (<= ~30 calls)
+ *   D: past-IPO history backfill (NSE past-issues list, chittorgarh perf. tracker, bhavcopy) (<= ~13 calls, no merge needed)
  * Every stage ends with a merge of everything stored in KV, so the served data is always complete.
  */
-export type Stage = "A" | "B" | "C";
+export type Stage = "A" | "B" | "C" | "D";
 export interface SourceAdapter { name: SourceName; stage: Stage; run: (ctx: SourceCtx) => Promise<SourceResult> }
 
 export const ADAPTERS: SourceAdapter[] = [
@@ -31,18 +34,20 @@ export const ADAPTERS: SourceAdapter[] = [
   { name: "chittorgarh", stage: "B", run: runChittorgarh },
   { name: "nsedetail", stage: "C", run: runNseDetails },
   { name: "nsequote", stage: "C", run: runNseQuote },
+  { name: "chsub", stage: "C", run: runChsub },
 ];
 
-const STAGES: Stage[] = ["A", "B", "C"];
+/** Weighted rotation: live data (A, C) is refreshed twice as often as discovery (B) and the history backfill (D). */
+const STAGES: Stage[] = ["A", "C", "B", "A", "C", "D"];
 
 /** Stage for a cron tick: 10-minute crons rotate per 10-minute slot, hourly crons rotate per hour. */
 export function stageFor(now: Date, cron?: string): Stage {
   const slot = cron && !cron.startsWith("*/10") ? Math.floor(now.getTime() / 3_600_000) : Math.floor(now.getTime() / 600_000);
-  return STAGES[slot % 3];
+  return STAGES[slot % STAGES.length];
 }
 
 /** Sources whose lists drop old issues: keep the last good record of issues that vanished (within retention). */
-const CARRY: SourceName[] = ["nse", "nsedetail", "bse", "investorgain", "ipowatch", "chittorgarh"];
+const CARRY: SourceName[] = ["nse", "nsedetail", "bse", "investorgain", "ipowatch", "chittorgarh", "chsub"];
 
 export function carryForward(prev: SourceRecord[], next: SourceRecord[], now: Date): SourceRecord[] {
   const cutoff = addDays(istDate(now), -RETENTION_DAYS);
@@ -76,6 +81,18 @@ export async function runRefresh(env: Env, deps?: Partial<RefreshDeps>): Promise
   const f = budgeted(deps?.fetch ?? ((u, i) => fetch(u, i)), budget);
   const kv = env.IPO_KV;
   const nowIso = now.toISOString();
+
+  if (stage === "D") {
+    const h = new Map<string, HealthSource>((await store.readHealth(kv)).map((x) => [x.name, x]));
+    const prevH = h.get("history") ?? { name: "history", lastSuccessAt: null, lastError: null };
+    let warn: string[] = [];
+    try {
+      warn = (await runHistoryStage(kv, f, now)).warnings;
+      h.set("history", { name: "history", lastSuccessAt: nowIso, lastError: warn.length ? `partial: ${warn.slice(0, 3).join(" | ").slice(0, 400)}` : null });
+    } catch (e) { h.set("history", { ...prevH, lastError: String((e as Error)?.message ?? e).slice(0, 500) }); }
+    await store.writeHealth(kv, [...h.values()], now);
+    return { stage, ipos: 0, subrequests: budget.used, sources: [...h.values()] };
+  }
 
   const health = new Map<string, HealthSource>((await store.readHealth(kv)).map((h) => [h.name, h]));
   const stored = new Map<SourceName, SourceRecord[]>();
@@ -124,5 +141,10 @@ export async function runRefresh(env: Env, deps?: Partial<RefreshDeps>): Promise
   await store.writeIdMap(kv, idMap);
   await store.writeIndex(kv, { updatedAt: nowIso, ipos: details.map(toSummary) }, now);
   await store.writeHealth(kv, [...health.values()], now);
+  // LISTED issues feed the history docs (subscription totals, GMP at listing, ...) at no fetch cost; one write per changed year.
+  try {
+    const docs = await readDocs(kv, now);
+    for (const y of upsertListed(docs, details, now)) await store.writeHistory(kv, docs.get(y)!);
+  } catch { /* history is best-effort */ }
   return { stage, ipos: details.length, subrequests: budget.used, sources };
 }

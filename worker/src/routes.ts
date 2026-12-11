@@ -1,5 +1,7 @@
 import * as store from "./store";
 import type { Env, IpoStatus, IpoType } from "./types";
+import { historyToDetail, historyView, readDocs } from "./history";
+import { emptyDetail } from "./merge";
 import { runRefresh, type RefreshDeps } from "./pipeline";
 
 const CORS = {
@@ -39,8 +41,8 @@ export async function handleRequest(req: Request, env: Env, deps?: Partial<Refre
       const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
       if (!timingSafeEqual(token, env.ADMIN_TOKEN)) return err("unauthorized", 401, "no-store");
       const st = (url.searchParams.get("stage") ?? "A").toUpperCase();
-      if (!["A", "B", "C", "ALL"].includes(st)) return err("stage must be A, B, C or all", 400, "no-store");
-      const res = await runRefresh(env, { stage: st === "ALL" ? "all" : (st as "A" | "B" | "C"), ...deps });
+      if (!["A", "B", "C", "D", "ALL"].includes(st)) return err("stage must be A, B, C, D or all", 400, "no-store");
+      const res = await runRefresh(env, { stage: st === "ALL" ? "all" : (st as "A" | "B" | "C" | "D"), ...deps });
       return json({ ok: true, ...res }, 200, "no-store");
     }
     if (req.method !== "GET" && req.method !== "HEAD") return err("method not allowed", 405);
@@ -62,8 +64,26 @@ export async function handleRequest(req: Request, env: Env, deps?: Partial<Refre
     }
     const m = path.match(/^\/v1\/ipos\/([^/]+)$/);
     if (m) {
-      const d = await store.readIpo(env.IPO_KV, decodeURIComponent(m[1]));
-      return d ? json(d) : err("ipo not found", 404);
+      const id = decodeURIComponent(m[1]);
+      const d = await store.readIpo(env.IPO_KV, id);
+      if (d) return json(d);
+      // not tracked live any more: fall back to the history doc of the year in the id suffix (partial detail)
+      const yr = Number(id.match(/-(\d{4})$/)?.[1]);
+      if (yr >= 2000) {
+        const doc = await store.readHistory(env.IPO_KV, yr);
+        const h = doc?.ipos.find((x) => x.id === id);
+        if (h) return json(historyToDetail(h, emptyDetail));
+      }
+      return err("ipo not found", 404);
+    }
+    if (path === "/v1/history") {
+      const now = deps?.now ?? new Date();
+      const yp = url.searchParams.get("year"), tp = url.searchParams.get("type");
+      const year = yp ? Number(yp) : undefined;
+      if (yp && (!Number.isInteger(year) || year! < 2000 || year! > 2100)) return err("invalid year", 400);
+      if (tp && !TYPES.includes(tp.toUpperCase() as IpoType)) return err(`invalid type; one of ${TYPES.join(",")}`, 400);
+      const docs = await readDocs(env.IPO_KV, now);
+      return json(historyView(docs, now, { year, type: tp ? (tp.toUpperCase() as IpoType) : undefined, q: url.searchParams.get("q") ?? undefined }), 200, "public, max-age=300");
     }
     return err("not found", 404);
   } catch (e) {

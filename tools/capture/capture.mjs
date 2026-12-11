@@ -73,8 +73,36 @@ for (const [i, r] of picks.entries()) {
   await get(`nse-detail${suffix}`, "json", `${NSE}/api/ipo-detail?${q}`, nseH);
   await get(`nse-bid-details${suffix}`, "json", `${NSE}/api/ipo-bid-details?${q}`, nseH);
 }
-// NSE "past issues" (history candidate): equities + SME for a past year
-for (const idx of ["equities", "sme"]) await get(`nse-past-issues-${idx}`, "json", `${NSE}/api/public-past-issues?index=${idx}&start_date=01-01-2025&end_date=31-12-2025`, nseH, { maxStore: 600_000 });
+// NSE "past issues": one call lists every NSE IPO since 2012 (the start/end params are ignored). Probe ipo-detail on past symbols.
+const past = await get("nse-past-issues", "json", `${NSE}/api/public-past-issues?index=equities&start_date=01-01-2020&end_date=31-12-2026`, nseH, { maxStore: 700_000 });
+const pastSym = [];
+let pastRows = [];
+try { pastRows = JSON.parse(past.body); } catch { /* ignore */ }
+const yearOf = (r) => Number((r.ipoStartDate ?? "").slice(-4));
+const pickPast = (pred) => pastRows.find((r) => r.symbol && r.listingDate && r.listingDate !== "-" && pred(r));
+for (const r of [
+  pickPast((r) => r.securityType === "Equity" && yearOf(r) === 2026),
+  pickPast((r) => r.securityType === "Equity" && yearOf(r) === 2024),
+  pickPast((r) => r.securityType === "Equity" && yearOf(r) === 2021),
+  pickPast((r) => r.securityType === "SME" && yearOf(r) === 2024),
+  pickPast((r) => r.securityType === "SME" && yearOf(r) === 2022),
+]) if (r && !pastSym.includes(r)) pastSym.push(r);
+manifest.pastPicks = pastSym.map((r) => `${r.symbol}/${r.securityType}/${r.ipoStartDate}/${r.listingDate}`);
+for (const [i, r] of pastSym.entries()) {
+  await get(`nse-detail-past${i + 1}`, "json", `${NSE}/api/ipo-detail?symbol=${encodeURIComponent(r.symbol)}&series=${r.securityType === "SME" ? "SME" : "EQ"}`, nseH);
+}
+// bhavcopy of the most recent listing day among the picks (validates listing open/close from the archive)
+const lastListed = pastSym[0];
+if (lastListed) {
+  const mon = { JAN: "01", FEB: "02", MAR: "03", APR: "04", MAY: "05", JUN: "06", JUL: "07", AUG: "08", SEP: "09", OCT: "10", NOV: "11", DEC: "12" };
+  const [dd, mmm, yyyy] = lastListed.listingDate.split("-");
+  const tag = `${dd}${mon[mmm.toUpperCase()]}${yyyy}`;
+  const r = await get("nse-bhavcopy-listing", "csv", `https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_${tag}.csv`, { Accept: "text/csv,*/*" }, { maxStore: 1_500_000 });
+  if (r && r.r.status === 200) {
+    const lines = r.body.split(/\r?\n/);
+    await writeFile(join(OUT, "nse-bhavcopy-listing.csv"), [lines[0], ...lines.filter((l) => l.startsWith(lastListed.symbol + ","))].join("\n"));
+  }
+}
 
 // ---- listed-price candidates (NSE quote/historical are blocked from datacenters; probe the alternatives)
 const ddmmyyyy = (t) => `${String(t.getUTCDate()).padStart(2, "0")}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${t.getUTCFullYear()}`;
@@ -186,6 +214,17 @@ const smeLink = sme ? linkFor(sme.companyName ?? "") : null;
 const subTargets = [...liveLinks.slice(0, 2), ...(smeLink && !liveLinks.slice(0, 2).includes(smeLink) ? [smeLink] : []), ...(listedU ? [listedU] : [])];
 for (const [i, u] of subTargets.entries()) await get(`chittorgarh-sub${i + 1}`, "html", u.replace("/ipo/", "/ipo_subscription/"), { Accept: "text/html,*/*" });
 manifest.chittorgarhSubUrls = subTargets.map((u) => u.replace("/ipo/", "/ipo_subscription/"));
+// an older (2025) listed issue: slug + id come from the performance-tracker API (a few public rows)
+try {
+  const t = await fetch(`https://webnodejs.chittorgarh.com/cloud/report/data-read/236/1/12/2025/2025-26/0/mainboard?search=&v=1`, { headers: { "User-Agent": UA, Origin: CH, Referer: CH + "/" }, signal: AbortSignal.timeout(TIMEOUT) });
+  const row = (await t.json()).reportTableData?.[0];
+  if (row) {
+    const u = `${CH}/ipo/${row["~URLRewrite_Folder_Name"]}/${row["~id"]}/`;
+    await get("chittorgarh-detail-old", "html", u, { Accept: "text/html,*/*" });
+    await get("chittorgarh-sub-old", "html", u.replace("/ipo/", "/ipo_subscription/"), { Accept: "text/html,*/*" });
+    manifest.chittorgarhOld = u;
+  }
+} catch (e) { manifest.chittorgarhOldError = String(e?.message ?? e); }
 
 // chittorgarh report JSON API (what the report pages call). The scripts are mined so the real URL shape is on record.
 if (list82) await mineScripts("chittorgarh", CH + "/", list82.body, [/data-read[^"'`]{0,120}/g, /webnodejs[^"'`]{0,120}/g, /cloud\/(?:v2\/)?report[^"'`]{0,100}/g, /page_size[^;]{0,200}/g, /fldpage_size[^;]{0,200}/g], 30, 700);

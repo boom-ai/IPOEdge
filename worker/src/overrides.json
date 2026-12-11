@@ -1,5 +1,5 @@
 {
   "_comment": "aliases: normalized alias name -> canonical name (both get normalized). Add entries when two sources fail to match automatically. symbols: reserved for symbol -> canonical name.",
-  "aliases": {},
+  "aliases": { "oyo": "Oravel Stays" },
   "symbols": {}
 }

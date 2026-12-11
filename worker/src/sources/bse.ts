@@ -1,6 +1,6 @@
 import { BROWSER_UA } from "../config";
 import type { Exchange, SourceRecord, SourceResult } from "../types";
-import { getText, type SourceCtx } from "../util/http";
+import { getJson, getText, type SourceCtx } from "../util/http";
 import { parseTables, tableToRecords } from "../util/html";
 import { parseDate, parseDateRange } from "../util/dates";
 import { parsePriceBand } from "../util/num";
@@ -47,17 +47,54 @@ export function parseBseIssues(html: string, now: Date, fetchedAt: string): Sour
   return out;
 }
 
+/**
+ * BSE's own Angular app reads https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1 (path mined from the
+ * site bundle). Akamai answers 403 to datacenter IPs, so the response shape could NOT be observed; this parser therefore sniffs
+ * keys by name and only emits what it can read. Treat BSE as unverified until a capture shows rows (see docs/DATA_SOURCES.md).
+ */
+export const BSE_API = "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1";
+
+const keyed = (o: Record<string, unknown>, re: RegExp): unknown => {
+  for (const [k, v] of Object.entries(o)) if (re.test(k) && v !== null && v !== "" && v !== undefined) return v;
+  return null;
+};
+export function parseBseJson(json: unknown, now: Date, fetchedAt: string): SourceRecord[] {
+  const root = json as Record<string, unknown> | unknown[] | null;
+  const rows: Record<string, unknown>[] = Array.isArray(root) ? (root as Record<string, unknown>[])
+    : (Object.values(root ?? {}).find((v) => Array.isArray(v) && v.length && typeof v[0] === "object") as Record<string, unknown>[] | undefined) ?? [];
+  const out: SourceRecord[] = [];
+  for (const r of rows) {
+    const raw = keyed(r, /^(security_?name|issue_?name|company|name)/i);
+    if (typeof raw !== "string") continue;
+    const { name } = cleanDisplayName(raw);
+    const plat = String(keyed(r, /platform|exchange/i) ?? "") + " " + String(keyed(r, /type|category/i) ?? "") + " " + raw;
+    const isSme = /sme/i.test(plat);
+    const band = parsePriceBand(String(keyed(r, /price|band/i) ?? ""));
+    out.push({
+      source: "bse", name, fetchedAt,
+      fields: {
+        type: isSme ? "SME" : "MAINBOARD", exchanges: [isSme ? "BSE_SME" : "BSE"],
+        openDate: parseDate(keyed(r, /start|open/i), now), closeDate: parseDate(keyed(r, /end|close/i), now),
+        priceBandLow: band.low, priceBandHigh: band.high,
+      },
+    });
+  }
+  return out;
+}
+
 export async function runBse(ctx: SourceCtx): Promise<SourceResult> {
   const fetchedAt = ctx.now.toISOString();
   const warnings: string[] = [];
   const records: SourceRecord[] = [];
-  for (const url of BSE_URLS) {
-    try {
-      const html = await getText(ctx.fetch, url, {
-        headers: { "User-Agent": BROWSER_UA, Accept: "text/html,*/*", Referer: "https://www.bseindia.com/" },
-      });
-      records.push(...parseBseIssues(html, ctx.now, fetchedAt));
-    } catch (e) { warnings.push((e as Error).message); }
+  const headers = { "User-Agent": BROWSER_UA, Accept: "application/json, text/plain, */*", Origin: "https://www.bseindia.com", Referer: "https://www.bseindia.com/" };
+  try { records.push(...parseBseJson(await getJson(ctx.fetch, BSE_API, { headers }), ctx.now, fetchedAt)); }
+  catch (e) { warnings.push((e as Error).message); }
+  if (!records.length) {
+    // legacy server-rendered table (kept in case BSE serves it again)
+    for (const url of BSE_URLS) {
+      try { records.push(...parseBseIssues(await getText(ctx.fetch, url, { headers: { ...headers, Accept: "text/html,*/*" } }), ctx.now, fetchedAt)); }
+      catch (e) { warnings.push((e as Error).message); }
+    }
   }
   if (!records.length && warnings.length) throw new Error(warnings.join("; "));
   return { records, warnings };

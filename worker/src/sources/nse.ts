@@ -229,11 +229,13 @@ function rowsToSubscription(rows: Obj[], fetchedAt: string, updatedAt: string | 
     if (!label || label === "Category") continue;
     const code = nseCategory(label, str(first(r, "srNo")));
     if (!code || cats.some((c) => c.category === code)) continue;
-    const offered = parseNumber(first(r, "noOfSharesOffered", "noOfShareOffered", "noOfShareOfferedcons", "sharesOffered"));
-    const bid = parseNumber(first(r, "noOfsharesBid", "noOfSharesBid", "sharesBid"));
+    let offered = parseNumber(first(r, "noOfSharesOffered", "noOfShareOffered", "noOfShareOfferedcons", "sharesOffered"));
+    if (offered !== null && offered <= 0) offered = null;    // SME issues publish "0" here: the quota is unknown, not zero
+    const bid = parseNumber(first(r, "noOfsharesBid", "noOfSharesBid", "noOfshareBid", "sharesBid"));
     let times = parseNumber(first(r, "noOfTime", "noOfTimes", "noOfTotalMeant", "subscriptionTimes", "times"));
+    if (times === 0 && offered === null) times = null;       // "0.00" placeholder without a quota
     if (times === null && offered && offered > 0 && bid !== null) times = bid / offered;
-    const apps = parseNumber(first(r, "noOfApplications", "applications", "noOfApplication"));
+    const apps = parseNumber(first(r, "noOfApplications", "applications", "noOfApplication", "noofapplication", "noOfapplication"));
     if (times === null && offered === null && bid === null) continue;
     const cat: SubscriptionCategory = {
       category: code, times: times === null ? null : round2(times), sharesOffered: offered, sharesBid: bid, applications: apps, amountCr: null,

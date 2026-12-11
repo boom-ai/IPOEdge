@@ -5,6 +5,8 @@ import type { Env } from "../src/types";
 
 const dir = dirname(fileURLToPath(import.meta.url));
 export const fixture = (name: string): string => readFileSync(join(dir, "fixtures", name), "utf8");
+export const real = (name: string): string => readFileSync(join(dir, "fixtures", "real", name), "utf8");
+export const realJson = (name: string): unknown => JSON.parse(real(name));
 export const fixtureJson = (name: string): unknown => JSON.parse(fixture(name));
 
 /** 2026-12-11 12:00 IST */

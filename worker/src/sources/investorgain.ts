@@ -42,7 +42,7 @@ export function mapInvestorgainRow(o: Obj, now: Date, fetchedAt: string): Source
   const nameHtml = cell(o, "Name");
   const rawName = cell(o, "~ipo_name") || (nameHtml.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i)?.[1] ?? "");
   const { name, sme: smeFromName, exchange } = cleanDisplayName(text(rawName));
-  if (!name) return null;
+  if (!name || /\b(invit|reit)\b/i.test(name)) return null;   // trusts are not IPOs in the contract sense
   const badge = text(nameHtml.match(/<span class="badge[^>]*bg-secondary[^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? "").toUpperCase();
   const category = cell(o, "~ipo_category1").toUpperCase() || cell(o, "~IPO_Category").toUpperCase();
   const sme = category === "SME" || /SME/.test(badge) || smeFromName;

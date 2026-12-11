@@ -66,9 +66,10 @@ function parseLots(tables: Row[][]): LotRow[] {
   const lots: LotRow[] = [];
   for (const rows of tables) for (const r of rows) {
     if (r.length < 4) continue;
+    if (!rows[0]?.some((c) => /^lots?$/i.test(c.text)) || !/^application/i.test(rows[0][0]?.text ?? "")) continue;   // the lot table only
     const label = r[0].text;
     let category: LotRow["category"] | null = null;
-    if (/^retail/i.test(label)) category = "RETAIL";
+    if (/^(retail|individual)/i.test(label)) category = "RETAIL";
     else if (/^s-?hni|small\s*hni/i.test(label)) category = "S_HNI";
     else if (/^b-?hni|big\s*hni/i.test(label)) category = "B_HNI";
     if (!category) continue;
@@ -82,18 +83,29 @@ function parseLots(tables: Row[][]): LotRow[] {
   return lots;
 }
 
+/**
+ * Two layouts exist.
+ *  Before the price band: "Investor Category | Shares" with prose ("Not less than 35% of the Offer").
+ *  After: "Investor Category | Shares | % of Net Issue | % of Total Issue | Max Allottees" with sub-rows ("− Anchor Investor").
+ * Percent = % of net issue when given, else % of total issue.
+ */
 function parseReservation(tables: Row[][]): ReservationRow[] {
   const out: ReservationRow[] = [];
+  const pct = (t: string | undefined): number | null => { const m = t?.match(/(\d+(?:\.\d+)?)\s*%/); return m ? Number(m[1]) : null; };
   for (const rows of tables) {
-    const head = rows[0]?.map((c) => c.text.toLowerCase()).join("|") ?? "";
-    if (!/investor category/.test(head)) continue;
+    const head = rows[0]?.map((c) => c.text.toLowerCase()) ?? [];
+    if (!/investor category/.test(head[0] ?? "")) continue;
+    const net = head.findIndex((h) => /% of net/.test(h)), tot = head.findIndex((h) => /% of total/.test(h));
     for (const r of rows.slice(1)) {
-      if (r.length < 2) continue;
-      const pct = r[1].text.match(/(\d+(?:\.\d+)?)\s*%/);
-      if (!pct) continue;
-      const category = r[0].text.replace(/\s*shares\s*offered/i, "").trim();
-      if (/^total$/i.test(category)) continue;
-      out.push({ category, percent: Number(pct[1]) });
+      let cells = r.map((c) => c.text);
+      if (cells.length < 2) continue;
+      // a malformed row: "sNII 57,07,882 | | 4.98% | 3,545" (label and shares fused, one cell short)
+      if (tot >= 0 && cells.length === head.length - 1) { const mm = cells[0].match(/^(.*?)\s+([\d,]{4,})$/); if (mm) cells = [mm[1], mm[2], ...cells.slice(1)]; }
+      const category = cells[0].replace(/^[−–—\-\s]+/, "").replace(/\s*shares\s*offered/i, "").trim();
+      if (!category || /^total$/i.test(category) || /^preferential/i.test(category)) continue;
+      const value = net >= 0 || tot >= 0 ? (pct(cells[net]) ?? pct(cells[tot])) : pct(cells[1]);
+      if (value === null) continue;
+      out.push({ category, percent: value });
     }
   }
   return out;
@@ -264,9 +276,13 @@ export function parseChittorgarhDetail(html: string, pageUrl: string, now: Date)
     else if (/^drhp\b/i.test(text) && !f.drhpUrl) f.drhpUrl = absUrl(a[1], pageUrl);
   }
 
-  const anchorDate = tt["anchor investors bidding"] ?? parseDate(lv(m, /^anchor.*(date|bidding)/), now);
-  const anchorAmt = parseAggCrore(lv(m, /anchor.*(size|amount|portion)/));
+  // "IPO Anchor Investors" block (shown from the anchor day): Bid Date | Shares Offered | Anchor Portion (₹ Cr.)
+  const anchorDate = parseDate(lv(m, /^bid date$/), now) ?? tt["anchor investors bidding"] ?? parseDate(lv(m, /^anchor.*(date|bidding)/), now);
+  const anchorAmt = parseNumber(lv(m, /^anchor portion/)) ?? parseAggCrore(lv(m, /anchor.*(size|amount|portion)/));
   if (anchorDate || anchorAmt !== null) f.anchor = { date: anchorDate, amountCr: anchorAmt };
+
+  const refs = parseChittorgarhRefs(html);
+  if (refs.nseSymbol) f.symbol = refs.nseSymbol;
 
   const out: Fields = {};
   for (const [k, v] of Object.entries(f)) {
@@ -276,6 +292,15 @@ export function parseChittorgarhDetail(html: string, pageUrl: string, now: Date)
     (out as Record<string, unknown>)[k] = v;
   }
   return out;
+}
+
+/** "BSE Script Code / NSE Symbol | 545049 / TMCINDIA" and "ISIN | INE1EKW01013" (present once the issue has listed). */
+export function parseChittorgarhRefs(html: string): { bseCode: string | null; nseSymbol: string | null; isin: string | null } {
+  const m = labelMap(parseTables(html));
+  const codes = lv(m, /^bse script code/)?.match(/^\s*(\d{5,6})?\s*\/?\s*([A-Z0-9&\-]{2,20})?\s*$/);
+  const sym = codes?.[2] ?? null;
+  const isin = lv(m, /^isin$/)?.match(/\bIN[A-Z0-9]{10}\b/)?.[0] ?? null;
+  return { bseCode: codes?.[1] ?? null, nseSymbol: sym && !/^\d+$/.test(sym) ? sym : null, isin };
 }
 
 export async function runChittorgarh(ctx: SourceCtx): Promise<SourceResult> {

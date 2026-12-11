@@ -149,8 +149,11 @@ export function mergeCluster(cluster: SourceRecord[], opts: MergeOptions): IpoDe
   }
   // categories: the best source's rows; lower-priority sources add missing categories / missing cells (e.g. applications)
   const cats: SubscriptionCategory[] = [];
+  // Exchange "QIB" rows never include the anchor portion, so once anchor data exists anywhere they are the QIB_EX_ANCHOR row.
+  const anchorKnown = cluster.some((r) => r.fields.anchor || r.fields.subscription?.categories?.some((c) => c.category === "ANCHOR" || c.category === "QIB_EX_ANCHOR"));
   for (const r of subOrder) {
-    for (const c of r.fields.subscription?.categories ?? []) {
+    for (const c0 of r.fields.subscription?.categories ?? []) {
+      const c = anchorKnown && grp(r) < 2 && c0.category === "QIB" ? { ...c0, category: "QIB_EX_ANCHOR" as const } : c0;
       const have = cats.find((x) => x.category === c.category);
       if (!have) { cats.push({ ...c }); continue; }
       for (const k of CAT_FILL) if (have[k] === null && c[k] !== null) have[k] = c[k];
