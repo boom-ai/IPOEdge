@@ -1,0 +1,32 @@
+# IPOEdge data Worker.
+#
+# SETUP (once):
+#   1. npm install
+#   2. npx wrangler login
+#   3. npx wrangler kv namespace create IPO_KV          -> copy the printed id below
+#      (optional preview ns: npx wrangler kv namespace create IPO_KV --preview -> preview_id)
+#   4. npx wrangler secret put ADMIN_TOKEN               -> long random string
+#   5. npx wrangler deploy
+#   6. Seed data immediately (otherwise wait for the first cron):
+#      curl -X POST https://<worker>.workers.dev/v1/admin/refresh -H "Authorization: Bearer <ADMIN_TOKEN>"
+#
+# FREE PLAN SAFE: each cron tick runs ONE stage (A: NSE lists+BSE+GMP, B: chittorgarh, C: NSE detail/bid + quotes), rotating
+# per tick; a hard per-invocation subrequest cap (40 < 50) is enforced in src/util/http.ts, and KV writes are skipped when only
+# timestamps changed (free KV = 1000 writes/day). Seed with POST /v1/admin/refresh?stage=A, then B, then C.
+
+name = "ipoedge-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "IPO_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+# preview_id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+
+[triggers]
+# Weekdays 03:00-13:00 UTC: every 10 min. Every other hour (weekday nights, weekends): hourly.
+crons = [
+  "*/10 3-12 * * 1-5",
+  "0 0-2,13-23 * * 1-5",
+  "0 * * * 0,6",
+]

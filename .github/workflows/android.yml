@@ -1,0 +1,114 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Test and build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Write access is only used by the main-branch release steps below.
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect Gradle wrapper jar
+        id: wrapper
+        run: |
+          if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::gradle/wrapper/gradle-wrapper.jar is missing; generating the wrapper with Gradle 8.9"
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          # Empty value means "use the wrapper". 8.9 is only used when the wrapper is absent.
+          gradle-version: ${{ steps.wrapper.outputs.missing == 'true' && '8.9' || '' }}
+
+      - name: Generate Gradle wrapper (only when missing)
+        if: steps.wrapper.outputs.missing == 'true'
+        run: gradle wrapper --gradle-version 8.9
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Test and build release APK
+        env:
+          API_BASE: ${{ vars.API_BASE }}
+        run: |
+          ARGS=(testDebugUnitTest assembleRelease --stacktrace)
+          if [ -n "$API_BASE" ]; then
+            ARGS+=("-Pipoedge.apiBase=$API_BASE")
+          fi
+          ./gradlew "${ARGS[@]}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IPOEdge-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload test reports (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            android/app/build/reports/tests/
+            android/app/build/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Stage APK under a stable file name
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/release-out"
+          APK="$(ls app/build/outputs/apk/release/*.apk | head -n 1)"
+          cp "$APK" "$GITHUB_WORKSPACE/release-out/IPOEdge.apk"
+
+      - name: Move 'latest' tag to this commit
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: ${{ github.workspace }}
+        run: |
+          git tag -f latest "$GITHUB_SHA"
+          git push -f origin refs/tags/latest
+
+      - name: Publish GitHub Release 'latest'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: IPOEdge latest build
+          body: |
+            APK built from main at commit ${{ github.sha }}.
+            Download IPOEdge.apk below and install it on Android 8.0 or newer.
+          files: release-out/IPOEdge.apk
+          fail_on_unmatched_files: true
+          make_latest: 'true'

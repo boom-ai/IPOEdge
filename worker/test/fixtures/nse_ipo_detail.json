@@ -1,0 +1,23 @@
+{
+  "issueInfo": {
+    "dataList": [
+      {"title":"Issue Period","value":"11-Dec-2026 to 15-Dec-2026"},
+      {"title":"Price Band","value":"Rs.120 to Rs.127"},
+      {"title":"Face Value","value":"Rs.10"},
+      {"title":"Market Lot","value":"118"},
+      {"title":"Issue Size","value":"Rs.1,200.00 Cr"}
+    ]
+  },
+  "activitySchedule": [
+    {"title":"Basis of Allotment","value":"16-Dec-2026"},
+    {"title":"Initiation of Refunds","value":"17-Dec-2026"},
+    {"title":"Credit of Equity Shares to Demat","value":"17-Dec-2026"},
+    {"title":"Listing Date","value":"18-Dec-2026"}
+  ],
+  "bidDetails": [
+    {"srNo":1,"category":"Qualified Institutional Buyers","noOfShareOffered":"4724409","noOfSharesBid":"1417323","noOfTimes":"0.30"},
+    {"srNo":2,"category":"Non Institutional Investors","noOfShareOffered":"1417323","noOfSharesBid":"2834646","noOfTimes":"2.00"},
+    {"srNo":3,"category":"Retail Individual Investors","noOfShareOffered":"3307087","noOfSharesBid":"9921261","noOfTimes":"3.00"},
+    {"srNo":4,"category":"Total","noOfShareOffered":"9448819","noOfSharesBid":"14173228","noOfTimes":"1.50"}
+  ]
+}

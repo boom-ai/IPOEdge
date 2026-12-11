@@ -1,0 +1,40 @@
+name: Registrar probe
+
+on:
+  schedule:
+    - cron: '30 4 * * *'   # daily 04:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Probe registrar endpoints
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run registrar probe
+        env:
+          # Optional. When unset, the probe runs without a PAN.
+          PROBE_PAN: ${{ secrets.PROBE_PAN }}
+        run: |
+          set +e
+          node tools/probe/probe.mjs > probe-output.txt 2>&1
+          code=$?
+          {
+            echo "## Registrar probe (exit code $code)"
+            echo ""
+            echo '```text'
+            cat probe-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code

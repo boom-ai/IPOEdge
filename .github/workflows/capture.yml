@@ -1,0 +1,31 @@
+name: capture-sources
+# Manual run: grabs real responses from NSE/BSE/investorgain/ipowatch/chittorgarh from a GitHub runner,
+# runs every Worker parser against them, and uploads capture-out/ so parsers/fixtures can be fixed from real data.
+on:
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Capture raw source responses
+        run: node tools/capture/capture.mjs capture-out
+      - name: Install worker deps
+        working-directory: worker
+        run: npm ci
+      - name: Verify parsers against captures
+        working-directory: worker
+        env:
+          CAPTURE_DIR: ${{ github.workspace }}/capture-out
+        run: npm run verify-captures | tee ../capture-out/verify-report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture-out
+          path: capture-out/
+          retention-days: 14

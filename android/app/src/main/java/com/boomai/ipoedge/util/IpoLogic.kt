@@ -1,0 +1,117 @@
+package com.boomai.ipoedge.util
+
+import com.boomai.ipoedge.data.remote.IpoStatus
+import com.boomai.ipoedge.data.remote.IpoSummary
+import com.boomai.ipoedge.data.remote.IpoType
+import java.time.LocalDate
+
+enum class HomeTab(val label: String) {
+    OPEN("Open"),
+    UPCOMING("Upcoming"),
+    ALLOTMENT("Allotment"),
+    LISTED("Listed");
+
+    fun matches(status: IpoStatus): Boolean = when (this) {
+        OPEN -> status == IpoStatus.OPEN
+        UPCOMING -> status == IpoStatus.UPCOMING
+        ALLOTMENT -> status == IpoStatus.CLOSED || status == IpoStatus.ALLOTTED
+        LISTED -> status == IpoStatus.LISTED
+    }
+}
+
+enum class TypeFilter(val label: String) {
+    ALL("All"), MAINBOARD("Mainboard"), SME("SME");
+
+    fun matches(type: IpoType): Boolean = when (this) {
+        ALL -> true
+        MAINBOARD -> type == IpoType.MAINBOARD
+        SME -> type == IpoType.SME
+    }
+}
+
+object IpoLogic {
+
+    fun statusLabel(status: IpoStatus): String = when (status) {
+        IpoStatus.UPCOMING -> "Upcoming"
+        IpoStatus.OPEN -> "Open"
+        IpoStatus.CLOSED -> "Closed"
+        IpoStatus.ALLOTTED -> "Allotment out"
+        IpoStatus.LISTED -> "Listed"
+        IpoStatus.UNKNOWN -> "—"
+    }
+
+    fun typeLabel(type: IpoType): String = when (type) {
+        IpoType.MAINBOARD -> "Mainboard"
+        IpoType.SME -> "SME"
+        IpoType.UNKNOWN -> "—"
+    }
+
+    /**
+     * The single most relevant upcoming date for a tile, e.g. "Closes 12 Dec", "Allotment 15 Dec", "Lists 17 Dec".
+     * Returns null when the needed date is unknown (never invents one).
+     */
+    fun keyDateLine(ipo: IpoSummary, today: LocalDate): String? {
+        data class Cand(val label: String, val todayLabel: String, val iso: String?)
+
+        val candidates: List<Cand> = when (ipo.status) {
+            IpoStatus.UPCOMING -> listOf(Cand("Opens", "Opens today", ipo.openDate))
+            IpoStatus.OPEN -> listOf(
+                Cand("Closes", "Closes today", ipo.closeDate),
+                Cand("Allotment", "Allotment today", ipo.allotmentDate),
+            )
+            IpoStatus.CLOSED -> listOf(
+                Cand("Allotment", "Allotment today", ipo.allotmentDate),
+                Cand("Lists", "Lists today", ipo.listingDate),
+            )
+            IpoStatus.ALLOTTED -> listOf(Cand("Lists", "Lists today", ipo.listingDate))
+            IpoStatus.LISTED -> listOf(Cand("Listed", "Listed today", ipo.listingDate))
+            IpoStatus.UNKNOWN -> emptyList()
+        }
+        for (c in candidates) {
+            val d = Fmt.parseDate(c.iso) ?: continue
+            return if (d == today) c.todayLabel else "${c.label} ${Fmt.dateShort(d)}"
+        }
+        return null
+    }
+
+    fun matchesQuery(ipo: IpoSummary, query: String): Boolean {
+        val q = query.trim()
+        if (q.isEmpty()) return true
+        return ipo.name.contains(q, ignoreCase = true) || (ipo.symbol?.contains(q, ignoreCase = true) == true)
+    }
+
+    private fun dateKey(iso: String?): LocalDate? = Fmt.parseDate(iso)
+
+    /** Tab specific ordering: soonest-closing first for Open, soonest-opening for Upcoming, most recent first otherwise. */
+    fun sortFor(tab: HomeTab, list: List<IpoSummary>): List<IpoSummary> {
+        val far = LocalDate.of(9999, 12, 31)
+        val past = LocalDate.of(1970, 1, 1)
+        return when (tab) {
+            HomeTab.OPEN -> list.sortedBy { dateKey(it.closeDate) ?: far }
+            HomeTab.UPCOMING -> list.sortedBy { dateKey(it.openDate) ?: far }
+            HomeTab.ALLOTMENT -> list.sortedByDescending { dateKey(it.allotmentDate) ?: dateKey(it.closeDate) ?: past }
+            HomeTab.LISTED -> list.sortedByDescending { dateKey(it.listingDate) ?: past }
+        }
+    }
+
+    /** IPOs the allotment picker offers by default. */
+    fun isAllotmentCandidate(status: IpoStatus): Boolean = status == IpoStatus.ALLOTTED || status == IpoStatus.CLOSED
+
+    fun allotmentSummaryLine(allotted: Int, total: Int): String = "$allotted of $total allotted"
+}
+
+/** Listing-gain calculator: lots x lotSize x (estimated listing price - issue price). */
+object ListingGain {
+    data class Result(val invested: Double, val gain: Double, val gainPercent: Double?)
+
+    fun compute(lots: Int?, lotSize: Int?, estPrice: Double?, issuePrice: Double?): Result? {
+        if (lots == null || lots <= 0 || lotSize == null || lotSize <= 0) return null
+        if (estPrice == null || issuePrice == null) return null
+        if (estPrice.isNaN() || issuePrice.isNaN()) return null
+        val qty = lots.toDouble() * lotSize.toDouble()
+        val invested = qty * issuePrice
+        val gain = qty * (estPrice - issuePrice)
+        val pct = if (issuePrice > 0) (estPrice - issuePrice) / issuePrice * 100.0 else null
+        return Result(invested, gain, pct)
+    }
+}
