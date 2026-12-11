@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-11T10:07:14.663Z",
+  "at": "2026-12-11T10:12:02.217Z",
   "pan": null,
   "rows": [
     {
       "registrar": "KFINTECH",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 4,
       "check": "-",
-      "note": "list: issue list literal not found in bundle"
+      "note": ""
     },
     {
       "registrar": "MUFG",
@@ -18,10 +18,10 @@
     },
     {
       "registrar": "BIGSHARE",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 3,
       "check": "-",
-      "note": "list: ddlCompany not found on any mirror"
+      "note": ""
     },
     {
       "registrar": "MAASHITLA",
@@ -39,10 +39,10 @@
     },
     {
       "registrar": "PURVA",
-      "list": "FAIL",
+      "list": "PASS(empty list)",
       "issues": 0,
       "check": "-",
-      "note": "list: HTTP 403"
+      "note": ""
     },
     {
       "registrar": "INTEGRATED",

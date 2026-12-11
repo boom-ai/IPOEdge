@@ -1,0 +1,11 @@
+POST https://webnew.in.mpms.mufg.com/Mufg/GetPublicIssuesClientList
+req-body: -
+status: 503
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"282","content-type":"text/html","date":"Fri, 11 Dec 2026 10:11:15 GMT","expires":"Fri, 11 Dec 2026 10:11:15 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=2618, origin; dur=0, ak_p; desc=\"1796983872568_389380887_513009540_261756_9260_10_8_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 282
+-----
+<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>
+An error occurred while processing your request.<p>
+Reference&#32;&#35;102&#46;46c033b8&#46;1796983874&#46;1406d746
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;46c033b8&#46;1796983874&#46;1406d746</P>
+</BODY></HTML>
