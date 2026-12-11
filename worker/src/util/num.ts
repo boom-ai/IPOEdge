@@ -3,7 +3,7 @@ export function parseNumber(s: unknown): number | null {
   if (typeof s === "number") return Number.isFinite(s) ? s : null;
   if (typeof s !== "string") return null;
   const t = s.replace(/,/g, "").replace(/−/g, "-");
-  const m = t.match(/[-+]?\d+(?:\.\d+)?/);
+  const m = t.match(/[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/);
   if (!m) return null;
   const n = Number(m[0]);
   return Number.isFinite(n) ? n : null;

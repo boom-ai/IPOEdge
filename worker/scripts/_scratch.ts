@@ -1,0 +1,13 @@
+import { readFileSync } from "node:fs";
+import { parseNseBidDetails, parseNseDetail, parseNseIssueList } from "../src/sources/nse";
+import { parseIpowatch } from "../src/sources/ipowatch";
+const R = (f: string) => readFileSync(`test/fixtures/real/${f}`, "utf8");
+const now = new Date("2026-12-11T09:00:00Z"); const T = now.toISOString();
+console.log(JSON.stringify(parseNseIssueList(JSON.parse(R("nse-upcoming.json")), now, T).map(r=>[r.name,r.fields,r.ref])));
+const cur = parseNseIssueList(JSON.parse(R("nse-current.json")), now, T);
+console.log(cur.length, JSON.stringify(cur[0]), JSON.stringify(cur[2]));
+console.log(JSON.stringify(parseNseDetail(JSON.parse(R("nse-detail.json")), now, T), null, 1));
+console.log(JSON.stringify(parseNseBidDetails(JSON.parse(R("nse-detail.json")), T), null, 1));
+console.log(JSON.stringify(parseNseBidDetails(JSON.parse(R("nse-bid-details.json")), T)));
+const iw = parseIpowatch(R("ipowatch-gmp.html"), now, T);
+console.log(iw.length, JSON.stringify(iw[0]), JSON.stringify(iw[6]), JSON.stringify(iw[17]), JSON.stringify(iw[20]));

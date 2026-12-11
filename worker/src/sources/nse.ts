@@ -131,11 +131,12 @@ export function parseNseIssueSize(text: string | null, priceHigh: number | null)
     const n = sharesOf(text, /fresh\s+issue\s+of\s+(?:up\s*to\s+)?([\d,]+)\s+equity\s+shares/i);
     if (n !== null && priceHigh) fresh = round2((n * priceHigh) / 1e7);
   }
-  let ofs = amountCr(text, new RegExp(`offer\\s+for\\s+sale[^.]*?${AMT}`, "i"));
-  if (ofs === null) {
-    const n = sharesOf(text, /offer\s+for\s+sale\s+of\s+(?:up\s*to\s+)?([\d,]+)\s+equity\s+shares/i);
-    if (n !== null && priceHigh) ofs = round2((n * priceHigh) / 1e7);
-  }
+  // OFS: prefer the share count adjacent to the phrase; a Rs. amount only when it directly follows it
+  // (a later "Eligible Employee Reservation ... Rs. 100 million" must not be mistaken for the OFS size).
+  let ofs: number | null = null;
+  const ofsShares = sharesOf(text, /offer\s+for\s+sale\s+of\s+(?:up\s*to\s+)?([\d,]+)\s+equity\s+shares/i);
+  if (ofsShares !== null && priceHigh) ofs = round2((ofsShares * priceHigh) / 1e7);
+  if (ofs === null) ofs = amountCr(text, new RegExp(`offer\\s+for\\s+sale\\s+(?:of\\s+)?(?:aggregating\\s+)?(?:up\\s*to\\s+)?${AMT}`, "i"));
   const anchorShares = sharesOf(text, /anchor\s+investor\s+portion\s+of\s+([\d,]+)\s+equity\s+shares/i);
   const total = fresh !== null || ofs !== null ? round2((fresh ?? 0) + (ofs ?? 0)) : null;
   return { freshIssueCr: fresh, ofsCr: ofs, issueSizeCr: total, anchorShares };

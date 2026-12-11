@@ -73,6 +73,9 @@ for (const [i, r] of picks.entries()) {
   await get(`nse-detail${suffix}`, "json", `${NSE}/api/ipo-detail?${q}`, nseH);
   await get(`nse-bid-details${suffix}`, "json", `${NSE}/api/ipo-bid-details?${q}`, nseH);
 }
+// NSE "past issues" (history candidate): equities + SME for a past year
+for (const idx of ["equities", "sme"]) await get(`nse-past-issues-${idx}`, "json", `${NSE}/api/public-past-issues?index=${idx}&start_date=01-01-2025&end_date=31-12-2025`, nseH, { maxStore: 600_000 });
+
 // ---- listed-price candidates (NSE quote/historical are blocked from datacenters; probe the alternatives)
 const ddmmyyyy = (t) => `${String(t.getUTCDate()).padStart(2, "0")}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${t.getUTCFullYear()}`;
 const daysAgo = (n) => new Date(Date.now() - n * 86_400_000);
@@ -80,7 +83,9 @@ await get("nse-quote", "json", `${NSE}/api/quote-equity?symbol=${symbol && serie
 await get("nse-historical", "json", `${NSE}/api/historical/cm/equity?symbol=RELIANCE&series=%5B%22EQ%22%5D&from=${ddmmyyyy(daysAgo(10))}&to=${ddmmyyyy(daysAgo(0))}`, nseH);
 // Yahoo Finance daily candles (public chart endpoint)
 await get("yahoo-chart", "json", "https://query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=1mo&interval=1d", { Accept: "application/json,*/*" });
-await get("yahoo-chart-sme", "json", `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent((sme?.symbol ?? "RELIANCE") + ".NS")}?range=1mo&interval=1d`, { Accept: "application/json,*/*" });
+await get("yahoo-chart-sm", "json", "https://query1.finance.yahoo.com/v8/finance/chart/AATMAJ.NS?range=max&interval=1d", { Accept: "application/json,*/*" }, { maxStore: 200_000 });
+await get("yahoo-chart-bo", "json", "https://query1.finance.yahoo.com/v8/finance/chart/544666.BO?range=max&interval=1d", { Accept: "application/json,*/*" }, { maxStore: 200_000 });
+await get("yahoo-chart-ipo", "json", "https://query1.finance.yahoo.com/v8/finance/chart/GKSL.NS?range=max&interval=1d", { Accept: "application/json,*/*" }, { maxStore: 200_000 });
 // NSE end-of-day archive: one CSV holds every symbol's open/close/last for a day (all series, incl. SM = Emerge SME)
 const keep = new Set(["RELIANCE", ...nseRows.map((r) => r.symbol)]);
 for (let n = 0; n < 6; n++) {
@@ -97,6 +102,10 @@ for (let n = 0; n < 6; n++) {
     break;
   }
 }
+for (const tag of ["10062022", "15092020"]) {
+  const r = await get(`nse-bhavcopy-${tag}`, "csv", `https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_${tag}.csv`, { Accept: "text/csv,*/*" }, { maxStore: 1_500_000 });
+  if (r && r.r.status === 200) { const lines = r.body.split(/\r?\n/); await writeFile(join(OUT, `nse-bhavcopy-${tag}.csv`), lines.slice(0, 12).join("\n")); manifest[`bhavcopy${tag}Lines`] = lines.length; }
+}
 for (let n = 0; n < 6; n++) {
   const t = daysAgo(n);
   if ([0, 6].includes(t.getUTCDay())) continue;
@@ -107,7 +116,7 @@ for (let n = 0; n < 6; n++) {
 
 // ---- BSE: the page is an Angular SPA shell. Record the HTML, then mine its JS bundles for API paths and probe them.
 const bse = await get("bse-issues", "html", "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p", { Referer: "https://www.bseindia.com/", Accept: "text/html,*/*" });
-async function mineScripts(label, pageUrl, html, patterns, maxScripts = 40) {
+async function mineScripts(label, pageUrl, html, patterns, maxScripts = 40, ctxAfter = 160) {
   const out = [];
   const srcs = [...new Set([...html.matchAll(/<script[^>]+src\s*=\s*["']([^"']+\.js[^"']*)["']/gi)].map((m) => new URL(m[1], pageUrl).toString()))];
   // Next.js chunks referenced from flight data
@@ -118,7 +127,7 @@ async function mineScripts(label, pageUrl, html, patterns, maxScripts = 40) {
       const r = await fetch(u, { headers: { "User-Agent": UA, Referer: pageUrl }, signal: AbortSignal.timeout(TIMEOUT) });
       const body = await r.text();
       for (const re of patterns) for (const mm of body.matchAll(re)) {
-        const a = Math.max(0, mm.index - 90), b = Math.min(body.length, mm.index + mm[0].length + 160);
+        const a = Math.max(0, mm.index - 60), b = Math.min(body.length, mm.index + mm[0].length + ctxAfter);
         out.push(`${u.split("/").pop()} :: ${body.slice(a, b).replace(/\s+/g, " ")}`);
         if (out.length > 400) break;
       }
@@ -127,11 +136,18 @@ async function mineScripts(label, pageUrl, html, patterns, maxScripts = 40) {
   await writeFile(join(OUT, `${label}-js-hints.txt`), [...new Set(out)].join("\n"));
   return out;
 }
-let bseHints = [];
-if (bse) bseHints = await mineScripts("bse", "https://www.bseindia.com/", bse.body, [/BseIndiaAPI\/api\/[A-Za-z0-9_\/\-?=&.{}$]*/g, /["'`][A-Za-z]*(?:IPO|Ipo|PublicIssue|publicIssue|PublicIssues)[A-Za-z]*(?:\/w)?[?"'`][^"'`]{0,60}/g]);
-const bseApis = [...new Set(bseHints.map((h) => h.match(/BseIndiaAPI\/api\/([A-Za-z0-9_\-]+(?:\/w)?)/)?.[1]).filter((x) => x && /ipo|issue|public|bid|subscr/i.test(x)))].slice(0, 8);
-manifest.bseApiCandidates = bseApis;
-for (const [i, a] of bseApis.entries()) await get(`bse-api-${i + 1}`, "json", `https://api.bseindia.com/BseIndiaAPI/api/${a}`, { Referer: "https://www.bseindia.com/", Origin: "https://www.bseindia.com", Accept: "application/json,*/*" }, { maxStore: 400_000 });
+if (bse) await mineScripts("bse", "https://www.bseindia.com/", bse.body, [/\/[A-Za-z_]*(?:Bid|IPO|Ipo|PublicIssue|Issue|Subscr)[A-Za-z_]*\/w\??[^"'`)]{0,140}/g, /get[A-Za-z]*(?:Bid|IPO|Ipo)[A-Za-z]*\s*:\s*[^,;]{0,200}/g], 40, 30);
+const BSEAPI = "https://api.bseindia.com/BseIndiaAPI/api";
+const bseH = { Referer: "https://www.bseindia.com/", Origin: "https://www.bseindia.com", Accept: "application/json,*/*" };
+const bseProbe = [
+  ["bse-api-public-issue", `${BSEAPI}/GetPublicIssue_par_updated/w?flag=1`],
+  ["bse-api-public-issue-filter", `${BSEAPI}/GetPublicIssue_par_updated/w?flag=1&status=&exchange=&ir_flag=IPO`],
+  ["bse-api-tracker-2025", `${BSEAPI}/IPOTrackerN/w?Fromdt=2025`],
+  ["bse-api-more-company", `${BSEAPI}/MoreCompanyN/w?Fromdt=2025&company=&flag=1&type=2`],
+  ["bse-api-ipoyear", `${BSEAPI}/IPOYear/w`],
+];
+for (const [n, u] of bseProbe) await get(n, "json", u, bseH, { maxStore: 400_000 });
+manifest.bseApiCandidates = bseProbe.map((x) => x[1]);
 
 // ---- GMP sources
 const { y, m, fy } = istParts();
@@ -166,26 +182,36 @@ if (listedU && !wantDetail.includes(listedU)) wantDetail.push(listedU);
 for (const [i, u] of wantDetail.entries()) await get(`chittorgarh-detail${i + 1}`, "html", u, { Accept: "text/html,*/*" });
 manifest.chittorgarhDetailUrls = wantDetail;
 // subscription pages (same slug/id under /ipo_subscription/): live issues + a listed one
-const subTargets = [...liveLinks.slice(0, 2), ...(listedU ? [listedU] : [])];
+const smeLink = sme ? linkFor(sme.companyName ?? "") : null;
+const subTargets = [...liveLinks.slice(0, 2), ...(smeLink && !liveLinks.slice(0, 2).includes(smeLink) ? [smeLink] : []), ...(listedU ? [listedU] : [])];
 for (const [i, u] of subTargets.entries()) await get(`chittorgarh-sub${i + 1}`, "html", u.replace("/ipo/", "/ipo_subscription/"), { Accept: "text/html,*/*" });
 manifest.chittorgarhSubUrls = subTargets.map((u) => u.replace("/ipo/", "/ipo_subscription/"));
 
 // chittorgarh report JSON API (what the report pages call). The scripts are mined so the real URL shape is on record.
-if (list82) await mineScripts("chittorgarh", CH + "/", list82.body, [/data-read[^"'`]{0,120}/g, /webnodejs[^"'`]{0,120}/g, /cloud\/(?:v2\/)?report[^"'`]{0,100}/g, /ipo_subscription[^"'`]{0,80}/g], 30);
+if (list82) await mineScripts("chittorgarh", CH + "/", list82.body, [/data-read[^"'`]{0,120}/g, /webnodejs[^"'`]{0,120}/g, /cloud\/(?:v2\/)?report[^"'`]{0,100}/g, /page_size[^;]{0,200}/g, /fldpage_size[^;]{0,200}/g], 30, 700);
 const CHAPI = "https://webnodejs.chittorgarh.com/cloud/report/data-read";
 const chH = { Accept: "application/json,*/*", Referer: CH + "/", Origin: CH };
 const chProbe = [
   ["ch-list-cur", `${CHAPI}/82/1/${m}/${y}/${fy}/0/all?search=&v=1`],
-  ["ch-list-2025-all", `${CHAPI}/82/1/12/2025/2025-26/0/all?search=&v=1`],
-  ["ch-list-2025-m1", `${CHAPI}/82/1/1/2025/2024-25/0/all?search=&v=1`],
-  ["ch-list-2025-main", `${CHAPI}/82/1/12/2025/2025-26/0/mainboard?search=&v=1`],
-  ["ch-list-2025-sme", `${CHAPI}/82/1/12/2025/2025-26/0/sme?search=&v=1`],
-  ["ch-list-2023-sme-p2", `${CHAPI}/82/2/12/2023/2023-24/0/sme?search=&v=1`],
-  ["ch-rep25-2025-main", `${CHAPI}/25/1/12/2025/2025-26/0/mainboard?search=&v=1`],
-  ["ch-rep236-2025-main", `${CHAPI}/236/1/12/2025/2025-26/0/mainboard?search=&v=1`],
-  ["ch-rep21-cur", `${CHAPI}/21/1/${m}/${y}/${fy}/0/all?search=&v=1`],
+  ["ch-list-cur-main", `${CHAPI}/82/1/${m}/${y}/${fy}/0/mainboard?search=&v=1`],
+  ["ch-list-prevmonth", `${CHAPI}/82/1/${m === 1 ? 12 : m - 1}/${y}/${fy}/0/all?search=&v=1`],
+  ["ch-list-2025-main-p1", `${CHAPI}/82/1/12/2025/2025-26/0/mainboard?search=&v=1`],
+  ["ch-list-2025-main-p2", `${CHAPI}/82/2/12/2025/2025-26/0/mainboard?search=&v=1`],
+  ["ch-list-2025-main-m0", `${CHAPI}/82/1/0/2025/2025-26/0/mainboard?search=&v=1`],
+  ["ch-list-2025-main-noq", `${CHAPI}/82/1/12/2025/2025-26/0/mainboard`],
+  ["ch-list-2025-main-ref", `${CHAPI}/82/1/12/2025/2025-26/0/mainboard?search=&v=1`, { Referer: `${CH}/report/ipo-in-india-list-main-board-sme/82/mainboard/?year=2025` }],
+  ["ch-list-2024-sme-p1", `${CHAPI}/82/1/12/2024/2024-25/0/sme?search=&v=1`],
+  ["ch-list-2021-main-p1", `${CHAPI}/82/1/12/2021/2021-22/0/mainboard?search=&v=1`],
+  ["ch-rep236-cur-main", `${CHAPI}/236/1/${m}/${y}/${fy}/0/mainboard?search=&v=1`],
+  ["ch-rep236-2025-main-p2", `${CHAPI}/236/2/12/2025/2025-26/0/mainboard?search=&v=1`],
+  ["ch-rep236-cur-sme", `${CHAPI}/236/1/${m}/${y}/${fy}/0/sme?search=&v=1`],
+  ["ch-rep25-all", `${CHAPI}/25/1/${m}/${y}/${fy}/0/all?search=&v=1`],
+  ["ch-rep25-0", `${CHAPI}/25/1/${m}/${y}/${fy}/0/0?search=&v=1`],
 ];
-for (const [n, u] of chProbe) await get(n, "json", u, chH, { maxStore: 600_000 });
+for (const [n, u, hx] of chProbe) await get(n, "json", u, { ...chH, ...(hx ?? {}) }, { maxStore: 600_000 });
+// history list pages as a browser requests them
+await get("chittorgarh-hist-main-2025", "html", `${CH}/report/ipo-in-india-list-main-board-sme/82/mainboard/?year=2025`, { Accept: "text/html,*/*" });
+await get("chittorgarh-hist-sme-2025", "html", `${CH}/report/ipo-in-india-list-main-board-sme/82/sme/?year=2025`, { Accept: "text/html,*/*" });
 
 await writeFile(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));
 const bad = manifest.entries.filter((e) => e.error || (e.status ?? 0) >= 400);
