@@ -67,7 +67,7 @@ jobs:
 
       - name: Deploy to Cloudflare Workers
         id: deploy
-        if: steps.secrets.outputs.deploy == 'true'
+        if: steps.secrets.outputs.deploy == 'true' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -76,7 +76,7 @@ jobs:
           command: deploy
 
       - name: Push ADMIN_TOKEN secret to the Worker
-        if: steps.secrets.outputs.deploy == 'true' && steps.secrets.outputs.admin == 'true'
+        if: steps.secrets.outputs.deploy == 'true' && github.ref == 'refs/heads/main' && steps.secrets.outputs.admin == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -84,7 +84,7 @@ jobs:
         run: printf '%s' "$ADMIN_TOKEN" | npx wrangler secret put ADMIN_TOKEN
 
       - name: Write deployment URL to summary
-        if: steps.secrets.outputs.deploy == 'true' && steps.deploy.outputs.deployment-url != ''
+        if: steps.secrets.outputs.deploy == 'true' && github.ref == 'refs/heads/main' && steps.deploy.outputs.deployment-url != ''
         env:
           URL: ${{ steps.deploy.outputs.deployment-url }}
         run: |

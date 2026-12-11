@@ -49,4 +49,4 @@ jobs:
           cp probe-output.txt probe-pub/ 2>/dev/null || true
           cp probe-exit.txt probe-pub/ 2>/dev/null || true
           cp probe-results.json probe-pub/ 2>/dev/null || true
-          .github/scripts/publish-results.sh probe-pub probe
+          .github/scripts/publish-results.sh probe-pub "probe-${GITHUB_REF_NAME//\//-}"

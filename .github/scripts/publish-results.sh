@@ -19,4 +19,8 @@ cp -r "$src"/. "$tmp/$dest/"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$tmp/$dest/RUN_AT.txt"
 git -C "$tmp" add -A
 git -C "$tmp" commit -q -m "ci results: $dest ($GITHUB_RUN_ID)" || { echo "nothing to publish"; exit 0; }
-git -C "$tmp" push -q origin ci-results
+for i in 1 2 3 4 5; do
+  if git -C "$tmp" push -q origin ci-results; then exit 0; fi
+  sleep $((i*3)); git -C "$tmp" pull -q --rebase origin ci-results || true
+done
+echo "publish failed"; exit 1
