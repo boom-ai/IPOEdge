@@ -135,4 +135,25 @@ class AllotmentEngineTest {
         assertEquals(null, RegistrarRegistry.canonicalCode("OTHER"))
         assertEquals(12, RegistrarRegistry.all().size)
     }
+
+    private class FallbackFake(override val code: String) : RegistrarClient, WebFallbackOnListFailure {
+        override suspend fun listIssues(): List<RegistrarIssue> = throw RegistrarException("list down")
+        override suspend fun check(issue: RegistrarIssue, pan: String) =
+            if (issue.issueId.isBlank()) AllotmentResult(pan, AllotmentState.NEEDS_CAPTCHA, registrar = code)
+            else AllotmentResult(pan, AllotmentState.ALLOTTED, registrar = code)
+        override fun webFallback(issue: RegistrarIssue, pan: String) = WebFallback("https://page", "name=${issue.issueName}")
+    }
+
+    @Test fun listFailureOnFallbackClientOpensRegistrarPageForExplicitRegistrar() = runBlocking {
+        val runner = AllotmentRunner(listOf(FallbackFake("MUFG")))
+        val out = runner.checkAll("Acme Limited", "MUFG", listOf(p1))
+        assertEquals(AllotmentState.NEEDS_CAPTCHA, out.single().state)
+        val issue = runner.resolveIssue("Acme Limited", "MUFG")!!.second
+        assertEquals("", issue.issueId); assertEquals("Acme Limited", issue.issueName)
+    }
+
+    @Test fun listFailureOnFallbackClientStaysFailedWhenSearchingAllRegistrars() = runBlocking {
+        val out = AllotmentRunner(listOf(FallbackFake("MUFG"))).checkAll("Acme Limited", null, listOf(p1))
+        assertEquals(AllotmentState.ERROR, out.single().state)
+    }
 }

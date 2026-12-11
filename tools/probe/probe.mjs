@@ -102,6 +102,7 @@ R.KFINTECH = {
     const m = /src=["']([^"']*main[^"']*\.js)["']/i.exec(idx.text);
     if (!m) throw new Error(`no main bundle in index (HTTP ${idx.status})`);
     const js = await http(new URL(m[1], this.site).toString(), { headers: { referer: this.site } });
+    if (/^\s*<!doctype html/i.test(js.text)) throw new Error(`bundle URL served index.html instead of JS (CloudFront error fallback, HTTP ${js.status})`);
     const lit = /\[\s*\{\s*\\?"clientId\\?"\s*:[\s\S]*?\}\s*\]/.exec(js.text);
     if (!lit) throw new Error('issue list literal not found in bundle');
     const arr = JSON.parse(lit[0].replace(/\\"/g, '"'));

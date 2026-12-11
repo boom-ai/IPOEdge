@@ -1,6 +1,7 @@
 package com.boomai.ipoedge.data.allotment
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -128,5 +129,22 @@ class HtmlParsersTest {
         assertNull(HtmlUtil.quantity("abc"))
         assertNull(HtmlUtil.quantity(null))
         assertNull(HtmlUtil.quantity(""))
+    }
+
+    @Test fun purvaRealEmptyFormIsStillAForm() {
+        // REAL-FIXTURE: https://www.purvashare.com/investor-service/ipo-query as served to the CI runner on 2026-12-11 (no active issues).
+        val html = """
+            <form method='POST' id='ipo-query' action="/investor-service/ipo-query" class="query-form">
+              <input type="hidden" name="csrfmiddlewaretoken" value="aXq1RSzmcwrcQd1TRqokhxGuLVKGtUovvbjnWNOOwyuIO15xw9Nc60D4FoIIvUhA">
+              <select name="company_id" id="company_id" required>
+                <option value="" selected disabled>Choose a company...</option>
+              </select>
+              <input class="form-input" type="text" name="applicationNumber" value="" maxlength='30' />
+              <input class="form-input" type="text" name="panNumber" value="" maxlength='10' />
+            </form>
+        """.trimIndent()
+        assertTrue(PurvaParser.isQueryForm(html))
+        assertTrue(PurvaParser.parseIssues(html).isEmpty())
+        assertFalse(PurvaParser.isQueryForm("<html><title>403 Forbidden</title></html>"))
     }
 }

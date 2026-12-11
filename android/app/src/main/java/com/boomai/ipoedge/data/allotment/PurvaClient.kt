@@ -8,7 +8,7 @@ import java.util.Base64
 import java.util.zip.Inflater
 
 /** Purva Sharegistry: Django form with CSRF. "No record" comes back as a 302 carrying a flash-message cookie. */
-internal class PurvaClient : BaseClient() {
+internal class PurvaClient : BaseClient(), WebFallbackOnListFailure {
     override val code = PurvaParser.CODE
     override val verified = false
 
@@ -20,10 +20,13 @@ internal class PurvaClient : BaseClient() {
     override suspend fun listIssues(): List<RegistrarIssue> {
         val http = RegistrarHttp.execute(RegistrarHttp.base, Request.Builder().url(PAGE).browser(accept = "text/html,*/*").build())
         if (http.code !in 200..299) throw RegistrarException("Purva list HTTP ${http.code}")
-        return PurvaParser.parseIssues(http.body).ifEmpty { throw RegistrarException("Purva issue list empty") }
+        // An empty <select> is legitimate (Purva lists only active issues); an unrecognisable page is not.
+        if (!PurvaParser.isQueryForm(http.body)) throw RegistrarException("Purva query form not found")
+        return PurvaParser.parseIssues(http.body)
     }
 
     override suspend fun doCheck(issue: RegistrarIssue, pan: String): AllotmentResult {
+        if (issue.issueId.isBlank()) return needsCaptcha(pan, "Purva's IPO list couldn't be loaded; complete the check on the registrar page")
         val client = RegistrarHttp.session(followRedirects = false)
         val page = RegistrarHttp.execute(client, Request.Builder().url(PAGE).browser(accept = "text/html,*/*").build())
         statusGate(pan, page)?.let { return it }

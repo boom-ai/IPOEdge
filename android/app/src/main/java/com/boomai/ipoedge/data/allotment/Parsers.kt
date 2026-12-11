@@ -179,56 +179,35 @@ object KfintechParser {
 
 object MufgParser {
     const val CODE = "MUFG"
-    private val TABLE = Regex("<Table>(.*?)</Table>", setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE))
-    private val FIELD = Regex("<([A-Za-z0-9_]+)>(.*?)</\\1>", RegexOption.DOT_MATCHES_ALL)
 
-    internal fun rows(xml: String): List<Map<String, String>> =
-        TABLE.findAll(xml).map { m ->
-            FIELD.findAll(m.groupValues[1]).associate { f -> f.groupValues[1].uppercase() to HtmlUtil.decode(f.groupValues[2]) }
-        }.toList()
+    /**
+     * Current site (Dec 2026): GET https://in.mpms.mufg.com/Investor/PublicIssues renders the issue list server-side as
+     * `<select id="ddlCompany" name="ClientId"><option value="N">NAME</option>...`. An empty select (only the
+     * "--- Select Company ---" placeholder, value "") means the site currently lists nothing / failed to load it.
+     */
+    fun parseIssues(html: String): List<RegistrarIssue> =
+        HtmlUtil.options(html, HtmlUtil.selectTag("ddlCompany"))
+            .filter { (v, _) -> v.isNotEmpty() && v.all { it.isDigit() } && v != "0" }
+            .map { (v, t) -> RegistrarIssue(CODE, v, t) }
 
-    private fun payload(json: String): String? {
-        val o = MiniJson.obj(MiniJson.parseOrNull(json)) ?: return null
-        return MiniJson.str(MiniJson.get(o, "d"))
-    }
-
-    /** True when the server answered through its error channel (<Table1><Msg>), e.g. bad/expired token. */
-    fun isTokenRejected(json: String): Boolean = payload(json)?.contains("<Table1>", ignoreCase = true) == true
-
-    /** Body of POST IPO.aspx/GetDetails: {"d":"<NewDataSet><Table><company_id/><companyname/>..."} */
-    fun parseIssues(json: String): List<RegistrarIssue> {
-        val xml = payload(json) ?: throw RegistrarException("Unreadable MUFG issue list")
-        return rows(xml).mapNotNull { r ->
-            val id = r["COMPANY_ID"]?.trim().orEmpty()
-            val name = r["COMPANYNAME"]?.trim().orEmpty()
-            if (id.isNotEmpty() && name.isNotEmpty()) RegistrarIssue(CODE, id, name) else null
-        }
-    }
-
-    /** Body of POST IPO.aspx/SearchOnPan. Empty <NewDataSet /> == no application. */
-    fun parseSearch(pan: String, json: String): AllotmentResult {
-        val xml = payload(json) ?: return Parse.error(CODE, pan, "Unreadable MUFG response")
-        if (xml.isBlank()) return Parse.error(CODE, pan, "Empty MUFG response")
-        if (xml.contains("<Table1>", ignoreCase = true)) {
-            val msg = FIELD.findAll(xml).firstOrNull { it.groupValues[1].equals("Msg", true) }?.groupValues?.get(2).orEmpty()
-            return Parse.error(CODE, pan, "MUFG rejected the request: ${Parse.snippet(HtmlUtil.decode(msg))}")
-        }
-        if (!xml.contains("NewDataSet", ignoreCase = true)) return Parse.error(CODE, pan, "Unexpected MUFG response")
-
+    /**
+     * Body of POST /Investor/PublicIssues (ajax): a JSON array of
+     * `{PEMNDG (application no), NAME1, SHARES, offer_price, ALLOT, AMTADJ}`; `[]` = "Record not found" in the page's JS.
+     * Anything else (an HTML page, an object, a row without ALLOT) is unreadable => ERROR, never a negative outcome.
+     */
+    fun parseSearch(pan: String, body: String): AllotmentResult {
+        val list = MiniJson.arr(MiniJson.parseOrNull(body)) ?: return Parse.error(CODE, pan, "Unreadable MUFG response")
+        if (list.isEmpty()) return Parse.notApplied(CODE, pan)
         val triples = ArrayList<Triple<Int?, Int?, String?>>()
         var name: String? = null
-        for (r in rows(xml)) {
-            val msg = (r["MSG"] ?: r["MESSAGE"]).orEmpty()
-            if (msg.isNotBlank()) {
-                if (Parse.NO_RECORD.containsMatchIn(msg)) continue
-                return Parse.error(CODE, pan, "MUFG: ${Parse.snippet(msg)}")
+        for (item in list) {
+            val row = MiniJson.obj(item) ?: return Parse.error(CODE, pan, "Unrecognised MUFG row")
+            if (row.keys.none { it.equals("ALLOT", true) || it.equals("SHARES", true) }) {
+                return Parse.error(CODE, pan, "Unrecognised MUFG row (fields: ${row.keys.joinToString(",").take(80)})")
             }
-            if (r.keys.none { it == "ALLOT" || it == "SHARES" }) {
-                // A row without any quantity fields: unfamiliar schema, do not guess.
-                return Parse.error(CODE, pan, "Unrecognised MUFG row (fields: ${r.keys.joinToString(",")})")
-            }
-            triples.add(Triple(Parse.qty(r["SHARES"]), Parse.qty(r["ALLOT"]), r["PEMNDG"]))
-            if (name == null) name = r["NAME1"]
+            fun f(k: String) = row.entries.firstOrNull { it.key.equals(k, true) }?.value
+            triples.add(Triple(Parse.qty(f("SHARES")), Parse.qty(f("ALLOT")), MiniJson.str(f("PEMNDG"))))
+            if (name == null) name = MiniJson.str(f("NAME1"))
         }
         return Parse.aggregate(CODE, pan, triples, name)
     }
@@ -409,6 +388,9 @@ object PurvaParser {
         HtmlUtil.options(html, COMPANY)
             .filter { (v, _) -> v.isNotEmpty() && v.all { it.isDigit() } && v != "0" }
             .map { (v, t) -> RegistrarIssue(CODE, v, t) }
+
+    /** True when the page carries the IPO query form (company select + CSRF field), even if the select has no issues. */
+    fun isQueryForm(html: String): Boolean = COMPANY.containsMatchIn(HtmlUtil.stripComments(html)) && csrfToken(html) != null
 
     fun csrfToken(html: String): String? =
         Regex("name\\s*=\\s*[\"']csrfmiddlewaretoken[\"']\\s*value\\s*=\\s*[\"']([^\"']+)[\"']", RegexOption.IGNORE_CASE).find(html)?.groupValues?.get(1)

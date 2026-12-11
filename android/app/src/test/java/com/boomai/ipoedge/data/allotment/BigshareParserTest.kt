@@ -88,4 +88,21 @@ class BigshareParserTest {
         assertEquals(listOf("1201", "1202"), issues.map { it.issueId })
         assertEquals("BETA & GAMMA LTD", issues[1].issueName)
     }
+
+    @Test fun realPageWithMostOptionsCommentedOut() {
+        // REAL-FIXTURE: https://ipo.bigshareonline.com/ipo_status.html captured by tools/probe in CI (2026-12-11):
+        // three live options, then one big HTML comment containing all retired ones.
+        val html = """
+            <select id="ddlCompany">
+                <option>--Select Company--</option>
+                <option value="612">CLOUD INTERIORS LIMITED</option>
+                <option value="9056">MONOMARK ENGINEERING (INDIA) LIMITED</option>
+                <option value="9055">MATANGI RUBBER LIMITED</option>
+                <!--<option value="610">ANTALA INDUSTRIES LIMITED</option>
+                <option value="9054">M K SONS FINE JEWELS LIMITED</option>
+                <option value="9047">LUMINO INDUSTRIES LIMITED</option>	-->
+            </select>
+        """.trimIndent()
+        assertEquals(listOf("612", "9056", "9055"), BigshareParser.parseIssues(html).map { it.issueId })
+    }
 }

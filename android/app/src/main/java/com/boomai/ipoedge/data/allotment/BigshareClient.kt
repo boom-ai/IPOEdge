@@ -9,7 +9,7 @@ import okhttp3.Request
  * enforces one, which we map to NEEDS_CAPTCHA). A fresh allotment can reach one mirror before the others, so a
  * "not found" is only reported after every reachable mirror has said so.
  */
-internal class BigshareClient : BaseClient() {
+internal class BigshareClient : BaseClient(), WebFallbackOnListFailure {
     override val code = BigshareParser.CODE
     override val verified = false
 
@@ -57,6 +57,7 @@ internal class BigshareClient : BaseClient() {
     }
 
     override suspend fun doCheck(issue: RegistrarIssue, pan: String): AllotmentResult {
+        if (issue.issueId.isBlank()) return needsCaptcha(pan, "Bigshare's IPO list couldn't be loaded; complete the check on the registrar page")
         val answers = ArrayList<AllotmentResult>()
         var unreachable = 0
         for (m in MIRRORS) {

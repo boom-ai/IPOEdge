@@ -29,6 +29,9 @@ object AllotmentEngine {
         runner.resolveIssue(ipoName, registrarCode)?.let { (client, issue) -> client.webFallback(issue, pan) }
 }
 
+/** Marker: if [RegistrarClient.listIssues] fails, the engine hands the IPO name to the registrar page (WebView) instead of failing. */
+internal interface WebFallbackOnListFailure
+
 /** Engine implementation with injectable clients/limits so it is unit-testable with fakes. */
 class AllotmentRunner(
     private val clients: List<RegistrarClient>,
@@ -155,9 +158,9 @@ class AllotmentRunner(
         } catch (e: CancellationException) {
             throw e
         } catch (e: RegistrarException) {
-            return Resolution.Failed(client, e.message ?: "unreachable")
+            return listFailure(client, synthesizeAllowed, ipoName, e.message ?: "unreachable")
         } catch (e: Exception) {
-            return Resolution.Failed(client, e.javaClass.simpleName)
+            return listFailure(client, synthesizeAllowed, ipoName, e.javaClass.simpleName)
         }
         val hit = IssueMatcher.bestMatch(ipoName, issues)
         if (hit != null) return Resolution.Found(client, hit)
@@ -165,6 +168,15 @@ class AllotmentRunner(
         val ambiguous = issues.count { IssueMatcher.isMatch(ipoName, it.issueName) } > 1
         return if (ambiguous) Resolution.Failed(client, "ambiguous IPO name on ${client.code}") else Resolution.NotListed(client)
     }
+
+    /**
+     * A registrar whose list could not be loaded is a failure, except for clients marked [WebFallbackOnListFailure] when the
+     * registrar is explicit: then the user gets a synthetic issue (empty id) and the registrar page opens in the WebView.
+     * That is NEEDS_CAPTCHA, never "not listed" / "not applied".
+     */
+    private fun listFailure(client: RegistrarClient, synthesizeAllowed: Boolean, ipoName: String, reason: String): Resolution =
+        if (synthesizeAllowed && client is WebFallbackOnListFailure) Resolution.Found(client, RegistrarIssue(client.code, "", ipoName))
+        else Resolution.Failed(client, reason)
 
     private suspend fun cachedIssues(client: RegistrarClient): List<RegistrarIssue> {
         val now = clock()

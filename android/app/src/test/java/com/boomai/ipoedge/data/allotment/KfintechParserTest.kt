@@ -107,4 +107,21 @@ class KfintechParserTest {
         assertNull(KfintechParser.findBundlePath("<html></html>"))
         assertTrue(KfintechParser.parseIssuesFromBundle("nothing here").isEmpty())
     }
+
+    @Test fun realBundleLiteralInsideSingleQuotedJsonParse() {
+        // REAL-FIXTURE: excerpt of https://ipostatus.kfintech.com/static/js/main.0a2196b1.js captured by tools/probe in CI (2026-12-11).
+        val js = "...Misdirected Request\"};function nf(e){var t=tf[e.toString()];if(!t)throw new Error(\"x\");return t}" +
+            "const rf=JSON.parse('[{\"clientId\":\"98290530980\",\"name\":\"GUJARAT VICTORY FORGINGS LIMITED\"}," +
+            "{\"clientId\":\"21093073920\",\"name\":\"INTEGRIS MEDTECH LIMITED\"},{\"clientId\":\"27626396940\",\"name\":\"MUTHOOT MERCANTILE LIMITED NOVEMBER 2026\"}," +
+            "{\"clientId\":\"18068835070\",\"name\":\"MAHANADI COALFIELDS LIMITED\"}]');const x=1"
+        val issues = KfintechParser.parseIssuesFromBundle(js)
+        assertEquals(4, issues.size)
+        assertEquals("98290530980", issues[0].issueId)
+        assertEquals("MAHANADI COALFIELDS LIMITED", issues[3].issueName)
+    }
+
+    @Test fun htmlInPlaceOfBundleYieldsNothing() {
+        // REAL-FIXTURE shape: CloudFront served index.html (HTTP 200) for the JS path from some edges.
+        assertTrue(KfintechParser.parseIssuesFromBundle("<!doctype html><html><body><div id=\"root\"></div></body></html>").isEmpty())
+    }
 }

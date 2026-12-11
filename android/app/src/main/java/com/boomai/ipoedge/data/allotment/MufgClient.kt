@@ -8,84 +8,77 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * MUFG Intime India (ex Link Intime), in.mpms.mufg.com. ASP.NET page methods returning {"d":"<NewDataSet>..."}.
- * Flow: GET page (session cookie) -> generateToken -> SearchOnPan(token = AES(token)). The page's captcha field is
- * not validated server-side according to several independent implementations; if the server ever answers with a
- * token/captcha error we degrade to the WebView.
+ * MUFG Intime India (ex Link Intime). The old `Initial_Offer/IPO.aspx` page-methods are gone (they answer 401 since
+ * Dec 2026). Current site is an ASP.NET MVC form (see docs/REGISTRARS.md):
+ *  - list: GET /Investor/PublicIssues, server-rendered `<select id=ddlCompany name=ClientId>`;
+ *  - check: POST the same URL (ajax) with `ClientId, DemartType=PanCard, DemartNumber="", enCValue=base64(AES-128-CBC(PAN))`
+ *    (key = iv = the literal in the site's own /Scripts/PublicIssues.js) -> JSON array. No captcha field exists.
+ * The list page has been unreliable from the probe runner (origin 504 on in.mpms.mufg.com, empty select on webnew.*),
+ * so a failed/empty list falls back to the registrar page instead of an error ([WebFallbackOnListFailure]).
  */
-internal class MufgClient : BaseClient() {
+internal class MufgClient : BaseClient(), WebFallbackOnListFailure {
     override val code = MufgParser.CODE
     override val verified = false
 
     private companion object {
-        const val ORIGIN = "https://in.mpms.mufg.com"
-        const val BASE = "$ORIGIN/Initial_Offer"
-        const val PAGE = "$BASE/public-issues.html"
-        const val KEY = "8080808080808080" // AES-128-CBC key == IV, literal in the site's own JS (encVal)
+        val HOSTS = listOf("https://in.mpms.mufg.com", "https://webnew.in.mpms.mufg.com")
+        const val PATH = "/Investor/PublicIssues"
+        const val PAGE = "https://in.mpms.mufg.com$PATH"
+        const val KEY = "mufg!ntime!456#\$" // AES-128-CBC key == IV, literal in /Scripts/PublicIssues.js
 
-        fun encryptToken(token: String): String {
+        fun encrypt(value: String): String {
             val key = SecretKeySpec(KEY.toByteArray(Charsets.UTF_8), "AES")
             val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
             cipher.init(Cipher.ENCRYPT_MODE, key, IvParameterSpec(KEY.toByteArray(Charsets.UTF_8)))
-            return Base64.getEncoder().encodeToString(cipher.doFinal(token.toByteArray(Charsets.UTF_8)))
+            return Base64.getEncoder().encodeToString(cipher.doFinal(value.toByteArray(Charsets.UTF_8)))
         }
     }
 
-    private fun post(method: String, json: String): Request =
-        Request.Builder().url("$BASE/IPO.aspx/$method")
-            .post(RegistrarHttp.jsonBody(json))
-            .browser(origin = ORIGIN, referer = PAGE, ajax = true, accept = "application/json, text/javascript, */*; q=0.01")
-            .build()
+    @Volatile private var host: String = HOSTS[0]
 
     override suspend fun listIssues(): List<RegistrarIssue> {
-        var last: Exception? = null
-        for (body in listOf("{\"MODE\":\"1\"}", "{}")) {
+        var last: RegistrarException? = null
+        for (h in HOSTS) {
             try {
-                val http = RegistrarHttp.execute(RegistrarHttp.base, post("GetDetails", body))
+                val http = RegistrarHttp.execute(
+                    RegistrarHttp.base,
+                    Request.Builder().url("$h$PATH").browser(accept = "text/html,application/xhtml+xml,*/*;q=0.8").build(),
+                    retries = 0
+                )
                 if (http.code !in 200..299) { last = RegistrarException("MUFG list HTTP ${http.code}"); continue }
                 val issues = MufgParser.parseIssues(http.body)
-                if (issues.isNotEmpty()) return issues
+                if (issues.isNotEmpty()) { host = h; return issues }
+                last = RegistrarException("MUFG issue list empty")
             } catch (e: RegistrarException) {
                 last = e
             }
         }
-        throw (last as? RegistrarException ?: RegistrarException("MUFG issue list empty"))
+        throw last ?: RegistrarException("MUFG issue list unavailable")
     }
 
     override suspend fun doCheck(issue: RegistrarIssue, pan: String): AllotmentResult {
-        val client = RegistrarHttp.session()
-        // Warm the session: token issuance is cookie-bound.
-        runCatching {
-            RegistrarHttp.execute(client, Request.Builder().url(PAGE).browser(accept = "text/html,*/*").build(), retries = 0)
-        }
-        var lastResult: AllotmentResult? = null
-        // Variant 1: AES-encrypted token (what the site's encVal() does). Variant 2: raw token (seen in one OSS client).
-        for (encrypt in listOf(true, false)) {
-            val tokHttp = RegistrarHttp.execute(client, post("generateToken", "{}"))
-            statusGate(pan, tokHttp)?.let { return it }
-            val rawToken = (MiniJson.obj(MiniJson.parseOrNull(tokHttp.body))?.let { MiniJson.str(MiniJson.get(it, "d")) }).orEmpty().trim()
-            if (rawToken.isEmpty()) return Parse.error(code, pan, "MUFG token missing")
-            val token = if (encrypt) encryptToken(rawToken) else rawToken
-            val body = "{\"clientid\":${MiniJson.quote(issue.issueId)},\"PAN\":${MiniJson.quote(pan)}," +
-                "\"IFSC\":\"\",\"CHKVAL\":\"1\",\"token\":${MiniJson.quote(token)}}"
-            val http = RegistrarHttp.execute(client, post("SearchOnPan", body))
-            statusGate(pan, http)?.let { return it }
-            if (MufgParser.isTokenRejected(http.body)) {
-                lastResult = MufgParser.parseSearch(pan, http.body)
-                continue
-            }
-            return MufgParser.parseSearch(pan, http.body)
-        }
-        return lastResult ?: Parse.error(code, pan, "MUFG rejected the request")
+        if (issue.issueId.isBlank()) return needsCaptcha(pan, "MUFG's IPO list couldn't be loaded; complete the check on the registrar page")
+        val h = host
+        val http = RegistrarHttp.execute(
+            RegistrarHttp.base,
+            Request.Builder().url("$h$PATH").post(
+                RegistrarHttp.form(
+                    "ClientId" to issue.issueId, "DemartType" to "PanCard", "DemartNumber" to "",
+                    "enCValue" to encrypt(pan), "IFSCCode" to "", "enCIValue" to ""
+                )
+            ).browser(origin = h, referer = "$h$PATH", ajax = true, accept = "*/*").build()
+        )
+        statusGate(pan, http)?.let { return it }
+        return MufgParser.parseSearch(pan, http.body)
     }
 
     override fun webFallback(issue: RegistrarIssue, pan: String) = WebFallback(
         PAGE,
         PrefillJs.build(
             PrefillJs.Spec(
-                selectSelectors = listOf("#ddlCompany", "select[id*=ompany]", "select[name*=ompany]"),
-                panSelectors = listOf("#txtPAN", "input[id*=PAN i]", "input[name*=PAN i]"),
-                panModeSelectors = listOf("input[type=radio][value='1']", "input[type=radio][id*=PAN i]")
+                selectSelectors = listOf("#ddlCompany", "select[name=ClientId]"),
+                panSelectors = listOf("#demartNumber", "input[name=DemartNumber]"),
+                panModeSelectors = listOf("#DemartType1")
             ),
             issue, pan
         )
