@@ -1,0 +1,12 @@
+GET https://in.mpms.mufg.com/Investor/PublicIssues
+req-body: -
+status: 503
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"326","content-type":"text/html; charset=us-ascii","date":"Fri, 11 Dec 2026 10:13:04 GMT","expires":"Fri, 11 Dec 2026 10:13:04 GMT","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=593, origin; dur=617, ak_p; desc=\"1796983982951_389185958_1565426099_120780_9026_2_18_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 326
+-----
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN""http://www.w3.org/TR/html4/strict.dtd">
+<HTML><HEAD><TITLE>Service Unavailable</TITLE>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=us-ascii"></HEAD>
+<BODY><h2>Service Unavailable</h2>
+<hr><p>HTTP Error 503. The service is unavailable.</p>
+</BODY></HTML>

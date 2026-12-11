@@ -1,0 +1,11 @@
+POST https://webnew.in.mpms.mufg.com/Investor/GetPublicIssues
+req-body: -
+status: 503
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"282","content-type":"text/html","date":"Fri, 11 Dec 2026 10:13:50 GMT","expires":"Fri, 11 Dec 2026 10:13:50 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=2717, origin; dur=0, ak_p; desc=\"1796984027631_389072969_1843001228_271123_5280_6_3_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 282
+-----
+<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>
+An error occurred while processing your request.<p>
+Reference&#32;&#35;102&#46;258cd017&#46;1796984029&#46;29583d1c
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;258cd017&#46;1796984029&#46;29583d1c</P>
+</BODY></HTML>

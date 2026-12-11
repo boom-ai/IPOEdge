@@ -1,27 +1,27 @@
 {
-  "at": "2026-12-11T10:12:02.217Z",
+  "at": "2026-12-11T10:14:41.817Z",
   "pan": null,
   "rows": [
     {
       "registrar": "KFINTECH",
-      "list": "PASS",
-      "issues": 4,
+      "list": "FAIL",
+      "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: bundle URL served index.html instead of JS (CloudFront error fallback, HTTP 200)"
     },
     {
       "registrar": "MUFG",
       "list": "FAIL",
       "issues": 0,
       "check": "-",
-      "note": "list: in.mpms.mufg.com:The operation was aborted due to timeout; webnew.in.mpms.mufg.com:e"
+      "note": "list: in.mpms.mufg.com:HTTP 503; webnew.in.mpms.mufg.com:empty select"
     },
     {
       "registrar": "BIGSHARE",
-      "list": "PASS",
-      "issues": 3,
+      "list": "FAIL",
+      "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: ddlCompany not found on any mirror"
     },
     {
       "registrar": "MAASHITLA",
@@ -39,10 +39,10 @@
     },
     {
       "registrar": "PURVA",
-      "list": "PASS(empty list)",
+      "list": "FAIL",
       "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: HTTP 403"
     },
     {
       "registrar": "INTEGRATED",

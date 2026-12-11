@@ -1,0 +1,2331 @@
+GET https://in.mpms.mufg.com/Investor/PublicIssues
+req-body: -
+status: 200
+resp-headers: {"access-control-allow-credentials":"true","access-control-allow-headers":"Origin, X-Requested-With, Content-Type, Accept","access-control-allow-methods":"GET,POST","alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-encoding":"gzip","content-length":"19519","content-security-policy":"nosniff","content-type":"text/html; charset=utf-8","date":"Fri, 11 Dec 2026 10:13:29 GMT","expires":"Fri, 11 Dec 2026 10:13:29 GMT","feature-policy":"vibrate 'self'; usermedia *; sync-xhr 'self'","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server-timing":"cdn-cache; desc=MISS, edge; dur=479, origin; dur=772, ak_p; desc=\"1796984008061_389185957_1667994632_124884_7845_2_25_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","vary":"Accept-Encoding","x-akamai-transformed":"9 22784 0 pmb=mRUM,1","x-content-type-options":"nosniff","x-frame-options":"DENY","x-xss-protection":"1; mode=block"}
+length: 130482
+-----
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MUFG Intime India Private Limited</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+    <link rel="icon" type="image/png" href="/content/images/favicon.ico" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
+    <link rel="stylesheet" href="/Content/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+
+    <!-- Icon Font Stylesheet -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" />
+
+    <!-- Libraries Stylesheet -->
+    <link rel="stylesheet" href="/Content/lib/animate/animate.min.css" />
+    
+    <link rel="stylesheet" href="/Content/lib/owlcarousel/assets/owl.carousel.min.css" />
+
+    <!-- Bexon Css Stylesheet -->
+    <link rel="stylesheet" href="/Content/css/bexoncss/bexon-icons.css" />
+    <link rel="stylesheet" href="/Content/css/bexoncss/main.css" />
+    <link rel="stylesheet" href="/Content/css/bexoncss/swiper.min.css" />
+
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link rel="stylesheet" href="/Content/css/bootstrap.min.css" />
+
+    <!-- Template Stylesheet -->
+    <link rel="stylesheet" href="/Content/css/style_new.css" />
+
+    <link rel="stylesheet" href="/Content/css/custome.css" />
+    <link rel="stylesheet" href="/Content/css/cookie-consent.css" />
+
+    <!--  error message -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        .cookie-accordion {
+            max-width: 900px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .acc-item {
+            border: 1px solid #dcdcdc;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .acc-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border: 0;
+            padding: 16px 18px;
+            cursor: pointer;
+            text-align: left;
+            outline: none;
+        }
+
+            .acc-header:focus-visible {
+                box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.25);
+            }
+
+        .acc-icon {
+            font-size: 22px;
+            line-height: 1;
+            width: 22px;
+            color: #111;
+            transform: translateY(-1px);
+        }
+
+        .acc-title {
+            flex: 1;
+            font-size: 22px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .acc-status {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2b6ff6; /* blue like screenshot */
+        }
+
+        /* Panel animation */
+        .acc-panel {
+            max-height: 0;
+            overflow: hidden;
+            background: #fff;
+            transition: max-height 0.25s ease;
+            border-top: 1px solid #ededed;
+        }
+
+        .acc-content {
+            padding: 14px 18px 18px 54px; /* aligns with text after icon */
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+    </style>
+
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="CS6WF-XJ8SV-DDJYB-4D9FE-K35BG",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"CS6WF-XJ8SV-DDJYB-4D9FE-K35BG";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="gdm7wzyxguf2k2y3ztea-f-93d3de321-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1780647","ak.ai":parseInt("1286222",10),"ak.ol":"0","ak.cr":2,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"636b9408","ak.r":48873,"ak.a2":n,"ak.m":"","ak.n":"essl","ak.cport":33856,"ak.gh":"23.50.129.165","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796984008","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==bj18CL9J+rQ9BbdzBQB9a2c89/KrFxRqDmGct/0XcIJirQ8unPHsNRR6xifp7DWnBxKqU8l53uVY1i6goQ/vgsJzM3ovewlArRwFcJoB1cXmVenaCH2g0OjuNhGL05oHI3g5MSH/aPfSyJLlOZkjqp6BG8/4Q0bv5lKbazDHqG42cJikpDmqAzunCkvWmr1FTdcyM3kJ3LtQSixeUJ7pdJaxDA42npuBCXOa8dUG5J0f8KnE16LIjtEa6OdoMj2+bpt47Ezf2hlaK3+osxHCgK24j26SzmoKTC/BYm6W+U0pa5Cq0hyNLiXdWmDYg6QYWydm/RssPLhIF2x7xGt3Pc2LQuD9JIvQyrHqRnpVLaZr2qwVGbJdmFgUgTD1381083K3Y5L/30inzvQPO0WZZ2bix0SJOlavMFn3yHrXRhE=","ak.pv":"1","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    <div class="blackheader bg-black" style="height: 35px; background-color: #000 !important; --bs-bg-opacity: 1;"></div>
+
+    
+
+    <div id="tj-back-to-top"><span id="tj-back-to-top-percentage"></span></div>
+
+    <section class="container mb-5" style="margin-bottom: 0rem !important;">
+        <div class="row head-brdr">
+    <div class="col-md-6 col-lg-6 col-xl-8" style=" width: 49.666667%;">
+        <a class="d-inline-block" href="/">
+            <img alt="MUFG Logo" class="MUFG_Logo" src="/Content/images/MUFG_logo.png" style="width: 200px; padding: 25px 0 25px 0;">
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-6 col-xl-4" style="width: 50.333333%;">
+        <p class="identityText small text-dark float-end mt-3" style="text-align: right;">
+            <strong>MUFG Intime India Private Limited</strong><br>
+            A part of MUFG Corporate Markets, a division of MUFG Pension & Market Services
+        </p>
+    </div>
+</div>
+
+<div class="container bg-white pb-0 px-0 p-0">
+    <div class="row">
+        <div class="col-12 text-start">
+            <nav id="mainNav" class="navbar navbar-expand-lg pb-0 text-uppercase p-0 shadow-none" style="position: unset;">
+                <div class="container-fluid mx-0 px-0">
+                    <button class="d-none navbar-toggler collapsed bg-white py-0 px-3 p-sm-0" style="position: absolute; top: 88px; left: 18px;" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars text-MUFG_Gray hoverText-MUFG_Red" style="font-size: 1.5rem !important; padding: 0.5rem 0.65rem !important;"></i>
+                    </button>
+                    <div class="collapse navbar-collapse pb-1 " id="navbarNav" style="position: relative;">
+                        <ul class="navbar-nav pt-0 px-4 px-lg-0">
+                            <li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="aboutus.html" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">About</span>
+                                </a>
+                                <div class="dropdown-menu w-100">
+                                    <div class="mega-content">
+                                        <div class="container-fluid">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Our Story</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <a class="list-group-item px-3 py-1" href="/About/OurCompany">Our Company</a>
+                                                                <a class="list-group-item px-3 py-1" href="/About/History">OUR JOURNEY</a>
+                                                                <a class="list-group-item px-3 py-1" href="/About/OurParent">Our Parent</a>
+                                                                <a class="list-group-item px-3 py-1" href="/About/MUFGWAY">MUFG WAY</a>
+
+
+                                                                
+                                                                
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">About</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <div id="SubPages" class="">
+                                                                    <a class="list-group-item px-3 py-1" href="/About/Infrastructure">Infrastructure</a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/About/OfficeNetwork">
+                                                                    Office Network
+                                                                </a>
+                                                                    
+
+                                                                    <a class="list-group-item px-3 py-1" href="/About/Community">Community</a>
+                                                                    <a class="list-group-item px-3 py-1" href="/About/Sustainability">Sustainability</a>
+
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        
+                                                        <a class="list-group-item px-3 py-1" style="text-transform: capitalize !important; font-size: 0.9rem !important; line-height: 1.15rem !important; font-weight: 600 !important; color: #e60000 !important; padding-left: 0px !important; padding-top: 7px !important; " href="https://webnew.in.mpms.mufg.com/Resources/MUFGIPO">List Of IPOs</a>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <div id="SubPages" class="">
+                                                                    
+
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">Investor Services</span>
+                                </a>
+                                <div class="dropdown-menu w-100">
+                                    <div class="mega-content">
+                                        <div class="container-fluid">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Primary Market</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <a class="list-group-item px-3 py-1" href="/Investor/PublicIssues">Public Issues</a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/RightIssues/Entitlement">
+                                                                    Rights Issue
+                                                                </a>
+                                                                
+                                                                <a class="list-group-item px-3 py-1" href="/Investor/Offers">Offers - Buyback</a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/Bonds/Allotment">
+                                                                    Bonds
+                                                                </a>
+                                                                
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Services</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <div id="SubPages" class="">
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/Investor/EmailRegistration">
+                                                                    Email Registration
+                                                                </a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/Investor/TaxExemptionRegistration">
+                                                                    Tax Exemption Registration
+                                                                </a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/Helpdesk">
+                                                                    Service Request
+                                                                </a>
+                                                                   
+                                                                    <a class="list-group-item subNoChildren px-3 py-1" href="https://swayam.in.mpms.mufg.com">Swayam</a>
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Others</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/Investor/ClientList">
+                                                                    Client List
+                                                                </a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/Investor/SurveyResult">
+                                                                    Investor Survey Result
+                                                                </a>
+
+                                                               
+                                                                <a class="list-group-item px-3 py-1" href="/Investor/ServiceStandards">Service Standards</a>
+                                                                <a class="list-group-item px-3 py-1" href="/Investor/InvestorCharter">Investor Charter</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">Corporate Services</span>
+                                </a>
+                                <div class="dropdown-menu w-100">
+                                    <div class="mega-content">
+                                        <div class="container-fluid">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Services</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                
+                                                                <a class="list-group-item px-3 py-1" href="/Client/InstaMeet">InstaMeet</a>
+                                                                <a class="list-group-item px-3 py-1" href="/Client/InstaVote">InstaVote</a>
+                                                                <a class="list-group-item px-3 py-1" href="/Client/InstaWeb">InstaWeb</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Services</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <div id="SubPages" class="">
+                                                                    <a class="list-group-item px-3 py-1" href="/Client/Empower">Empower</a>
+                                                                    <a class="list-group-item px-3 py-1" href="/Client/Trackin">Trackin</a>
+                                                                    <a class="list-group-item px-3 py-1" href="/Client/Meetezy">Meetezy</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-4 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Others</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <a class="list-group-item px-3 py-1" href="/Client/DematUnlisted">Demat - Unlisted</a>
+                                                                <a class="list-group-item px-3 py-1" href="/Client/DigitalSignature">Digital Signature</a>
+                                                                <a class="list-group-item px-3 py-1" href="/Client/TripartiteAggrement">Tripartite Agreement</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+
+
+                            <li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">Resources</span>
+                                </a>
+                                <div class="dropdown-menu w-100">
+                                    <div class="mega-content">
+                                        <div class="container-fluid">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 xpy-4">
+                                                    <div class="row">
+                                                        <h5 class="col-12 pt-3">Support</h5>
+                                                        <div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/DownloadFormat/FAQs">
+                                                                    FAQs
+                                                                </a>
+<a class="list-group-item px-3 py-1" href="https://webnew.in.mpms.mufg.com/DownloadFormat/ClientSpecific">
+                                                                    Downloads
+                                                                </a>
+                                                               
+                                                                
+                                                                 
+                                                                <a class="list-group-item px-3 py-1" href="/Resources/InnovationSandbox">Innovation Sandbox</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            
+
+
+                            <!--<li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">Insights</span>
+                                </a>
+                                <div class="dropdown-menu w-100">
+                                    <div class="mega-content">
+                                        <div class="container-fluid">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-6 col-lg-6 xpy-4">
+                                                    <div class="row">-->
+                                                        
+                                                        <!--<div class="col-12 p-0">
+                                                            <div class="list-group">
+                                                                <a class="list-group-item px-3 py-1" style=" text-transform: capitalize !important;" href="/Resources/MUFGIPO">IPOs@MUFG INTIME</a>-->
+                                                                
+                                                                <!--<a class="list-group-item px-3 py-1" href="/Insights/NewsLetter">NewsLetter</a>
+                                                                <a class="list-group-item px-3 py-1" href="/Insights/Enkai">Enkai</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>-->
+                            <li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="https://webnew.in.mpms.mufg.com/Resources/ContactUs" target="_blank" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">Contact Us</span>
+                                </a>
+
+                            </li>
+                            <li class="nav-item dropdown dropdown-mega position-static mt-1">
+                                <a class="text-MUFG_Gray nav-link dropdown-toggle py-2 py-lg-3 px-0" href="/Resources/CareerWithUs" target="_blank" data-bs-auto-close="outside" aria-expanded="false">
+                                    <span class="Level_One mnItem">Career</span>
+                                </a>
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+        <!--<div id="overlay" class="search-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Search dialog">
+    <div class="search-panel" role="document">
+        <div class="search-bar">
+            <input id="q" class="search-input" type="search" placeholder="Search…" autocomplete="off"
+                   role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" />
+            
+            <!--<button class="close-btn" id="closeBtn" aria-label="Close search">✕</button>
+        </div>
+
+        <div id="results" class="results" role="listbox" aria-label="Search results"></div>
+    </div>
+</div>-->
+
+<div class="accordion" >
+    <div class="accordion-item" style="border: none !important;">
+        <div id="SearchBar" class="search accordion-collapse collapse" data-bs-parent="#SearchBar" style="position: absolute; top: -56px;">
+            <div class="container overflow-auto" style="">
+                <div class="row">
+                    <div class="col-12 px-2 m-0">
+                        <div class="searchForm">
+                            <input type="hidden" id="SearchNodestoAvoid" value="9278,9334,9324,9300,9233,9268,9258,9254,9310,9327,9378,9352,9288,9436,9238,9375,9427,">
+                            <div class="form-inline">
+                                <div id="searchbox" class="search-input" data-placeholder="Search">
+                                    <div class="ais-SearchBox">
+                                        <div id="overlay" class="search-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Search dialog">
+                                            <div class="search-panel" role="document">
+                                                <div class="search-bar">
+                                                    <input id="q" class="search-input" type="search" placeholder="Search…" autocomplete="off"
+                                                           role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" style=" width: 100%;  padding: 12px; box-sizing: border-box; border: 2px solid #ccc; border-radius: 10px; background-color: #f8f8f8; font-size: 16px; resize: none;" />
+                                                    <button class="close-btn text-dark" id="closeBtn" aria-label="Close search" data-bs-toggle="collapse" data-bs-target="#SearchBar" aria-expanded="false" style="position:absolute; right:34px;font-size:24px; top:14px;" >✕</button>
+                                                </div>
+
+                                                <div id="results" class="results" role="listbox" aria-label="Search results"></div>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function myFunction() {
+        var x = document.getElementById("SearchBar");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+</script>
+    </section>
+
+
+    
+
+
+<section class="rightIssues mb-5">
+    <div class="tj-faq-section section-gap p-5 rounded container">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12">
+                <div class="sec-heading wow fadeInUp text-center mb-4" style="visibility: visible; animation-name: fadeInUp;">
+                    <span class="sub-title" data-wow-delay=".1s"><i class="tji-box"></i>Primary Market</span>
+                    <h2 class="sec-title"> Public <span>Issues</span> </h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12">
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="tab-pane fade show active" id="nav-kye" role="tabpanel" aria-labelledby="nav-kye-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12">
+                                <div class="card border-0 shadow">
+                                    <div class="card-body p-4">
+                                        <div class="row">
+                                            <div class="col-xl-6 col-lg-6 col-md-6 ps-5 py-5 card2mufg gavOrder0">
+                                                
+                                                <div class="wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
+                                                    
+                                                    <p class="text-black-50">
+                                                        <b> Highest Number of Public Issues handled for 15 Years.</b>
+                                                    </p>
+                                                </div>
+                                                <div class="my-4 wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
+<form action="/Investor/PublicIssues" id="secureForm" method="post">                                                        <div class="mb-3">
+                                                            <h6><label for="exampleDataList" class="form-label">Select Company</label></h6>
+                                                            <select class="form-control p-2 px-3 select-client-search" data-val="true" data-val-number="The field ClientId must be a number." id="ddlCompany" name="ClientId"><option value="">--- Select Company ---</option>
+<option value="11981">Shreyas Fabtech Limited - SME IPO</option>
+<option value="11979">Travelstack Tech Limited - IPO</option>
+<option value="11980">TMC Transformers (India) Limited - IPO</option>
+<option value="11977">Encube Ethicals Limited - IPO</option>
+<option value="11978">Vishwas Refoils &amp; Consumer Limited - SME IPO</option>
+<option value="11976">Swara Baby Products Limited - IPO</option>
+<option value="11975">A J Packaging Limited - SME IPO</option>
+<option value="11974">Airpro Technology India Limited - SME IPO</option>
+<option value="11973">Foodlink F&amp;B Holdings India Limited - IPO</option>
+<option value="11972">Crystal Crop Protection Limited - IPO</option>
+<option value="11971">Vectras Enprocon Limited - IPO</option>
+</select>
+                                                            <span class="field-validation-valid field-validation-error" data-valmsg-for="ClientId" data-valmsg-replace="true"></span>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <div class="d-flex justify-content-around align-items-center">
+                                                                
+
+<div class="form-check mb-3">
+    <input checked="checked" class="form-check-input" id="DemartType1" name="DemartType" type="radio" value="PanCard" />
+    <label class="form-check-label" for="DemartType1">PAN </label>
+</div>
+<div class="form-check mb-3">
+    <input class="form-check-input" id="DemartType2" name="DemartType" type="radio" value="AppNumber" />
+    <label class="form-check-label" for="DemartType2">App.No.</label>
+</div>
+<div class="form-check mb-3">
+    <input class="form-check-input" id="DemartType3" name="DemartType" type="radio" value="DP_ClientId" />
+    <label class="form-check-label" for="DemartType3">DPID/Client ID</label>
+</div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" id="DemartType4" name="DemartType" type="radio" value="AccountNoIFSC" />
+        <label class="form-check-label" for="DemartType4">Account No./IFSC</label>
+    </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <input autocomplete="off" class="form-control p-2 px-3" id="demartNumber" maxlength="10" name="DemartNumber" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, &#39;&#39;)" type="text" value="" />
+                                                            <input id="hdnPanActual" name="enCValue" type="hidden" value="" />
+                                                            <span class="field-validation-valid field-validation-error" data-valmsg-for="DemartNumber" data-valmsg-replace="true"></span>
+                                                            <br />
+                                                            <input class="form-control p-2 px-3" id="ifsc" maxlength="11" name="IFSCCode" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, &#39;&#39;)" placeholder="Enter IFSC" type="text" value="" />
+                                                            <input id="hdnIFSCValue" name="enCIValue" type="hidden" value="" />
+                                                            <span class="field-validation-valid field-validation-error" data-valmsg-for="IFSCCode" data-valmsg-replace="true"></span>
+                                                        </div>
+                                                        <div class="submE mb-3">
+                                                            <button type="submit" class="btn btn-primary px-5 py-2" id="p">Submit</button>
+                                                        </div>
+</form>                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 gavOrder1">
+                                                <div class="card border-0 h-100 rounded-5 bg-light">
+                                                    <div class="card-body p-5">
+                                                        <div class="wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
+                                                            <h3 class="text-dark invQueTRegt">Investor Query Registration</h3>
+                                                            
+                                                        </div>
+                                                        <div class="card border-0 mb-3 wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
+                                                            <div class="card-body p-3">
+                                                                <div class="d-flex align-items-center ms-3">
+                                                                    <div><i class="fas fa-envelope text-primary" style="font-size: 35px;"></i></div>
+                                                                    <div class="ms-4">
+                                                                        <h6>Email</h6>
+                                                                        <p class="m-0 fw-light" id="help_desk_email"></p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card border-0 mb-3 wow fadeInUp" style="visibility: visible;">
+                                                            <div class="card-body p-3">
+                                                                <div class="d-flex align-items-center ms-3">
+                                                                    <div><i class="fa fa-phone-alt text-primary" style="font-size: 35px;"></i></div>
+                                                                    <div class="ms-4">
+                                                                        <h6>Phone No.</h6>
+                                                                        <p class="m-0 fw-light PhnNo">
+                                                                            <span>+91 8108114949</span>
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card border-0 mb-3 wow fadeInUp" style="display:none;" id="basiscard">
+                                                            <div class="card-body p-3">
+                                                                <div class="d-flex align-items-center ms-3">
+                                                                    <div><i class="fa fa-download text-primary" style="font-size: 35px;"></i></div>
+                                                                    <div class="ms-4">
+                                                                        <p class="m-0 fw-light" style="margin-top: 5px !important;">
+                                                                            <a href="#" id="basisOfAllotment" target="_blank">
+                                                                                Basis Of Allotment
+                                                                            </a>
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 gavOrder2">
+                                                <div class="tablegridRecor" id="div_grid">
+                                                    
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <footer class="footer-class text-white bg-dark p-5">
+    <div class="container">
+        <div class="row pb-3">
+            <div class="col-md-3 col-lg-3 col-xl-3">
+                <div class="footer-item">
+                    <h6 class="text-white text-uppercase mb-4">Quick Links</h6>
+                    <ul>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="/About/OurCompany" class="text-white text-uppercase fw-light">
+                                Our Company
+
+                            </a>
+                        </li>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="/Investor/PublicIssues" class="text-white text-uppercase fw-light">
+                                Investor Services
+
+                            </a>
+                        </li>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="/Client/TripartiteAggrement" class="text-white text-uppercase fw-light">
+                                Corporate Services
+
+                            </a>
+                        </li>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="https://webnew.in.mpms.mufg.com/DownloadFormat/FAQs" class="text-white text-uppercase fw-light">
+                                Resources
+
+                            </a>
+                        </li>
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="https://swayam.in.mpms.mufg.com/" class="text-white text-uppercase fw-light" target="_blank">
+                                Swayam
+
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-3 col-lg-3 col-xl-3">
+                <div class="footer-item">
+                    <h6 class="text-white text-uppercase mb-4">Support</h6>
+                    <ul>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="/Resources/privacy" class="text-white text-uppercase fw-light">
+                                Privacy Policy
+
+                            </a>
+                        </li>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="/Resources/termscondition" class="text-white text-uppercase fw-light">
+                                Terms & Conditions
+
+                            </a>
+                        </li>
+                        
+                    <li class="text-white text-uppercase fw-light">
+                        
+                        <a href="/Resources/disclaimer" class="text-white text-uppercase fw-light">
+                            Disclaimer
+
+                        </a>
+                    </li>
+                        
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="https://webnew.in.mpms.mufg.com/Resources/ContactUs" class="text-white text-uppercase fw-light">
+                                Contact Us
+
+                            </a>
+                        </li>
+                        
+                       
+                        <li class="text-white text-uppercase fw-light">
+                            <a href="https://webnew.in.mpms.mufg.com/DownloadFormat/FAQs" class="text-white text-uppercase fw-light" >
+                                FAQs
+
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-3 col-lg-3 col-xl-3">
+                <div class="footer-item">
+                    <h6 class="text-white text-uppercase mb-4">Contact Info</h6>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-map-marker-alt text-primary me-3"></i>
+                        <p class="text-white fw-light mb-0" >
+                            MUFG Intime India Private Limited,<br />
+                           <strong>C-101, Embassy 247, LBS.Marg, Vikhroli (West), MUMBAI - 400083</strong>  
+                        </p>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-envelope text-primary me-3"></i>
+                        <a href="mailto:mumbai@in.mpms.mufg.com" class="text-white fw-light mb-0">mumbai@in.mpms.mufg.com</a>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fa fa-phone-alt text-primary me-3"></i>
+                        <a href="tel:022 4918 6000" class="text-white fw-light mb-0">022 - 4918 6000</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-lg-3 col-xl-3">
+                <div class="text-lg-end">
+                    <h6 class="text-white text-uppercase me-5">Connect with us</h6>
+                    <div class="d-flex justify-content-center mt-4">
+                        
+                        <a class="btn btn-primary btn-sm-square rounded-circle me-0" href="https://www.linkedin.com/company/link-intime-india-pvt-ltd-/"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row pt-5 align-items-center">
+            <div class="col-md-6 col-lg-6 col-xl-6">
+                <div>
+                    <span class="text-body fw-light text-white" style="font-size: 13px; color: white !important;">
+                        
+                            A part of MUFG Corporate Markets, a division of MUFG Pension & Market Services
+                        
+                    </span>
+                    <div class="mt-2">
+                        <a href="#" id="openCookieSettings">Change Cookie Settings</a> |
+                        <a href="#" id="withdrawConsent">Withdraw Consent</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-6">
+                <div class="float-end">
+                    <p class="mt-3" id="copy-right"></p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</footer>
+
+
+<script type="text/javascript">
+    document.getElementById('copy-right').innerHTML = '© Copyright ' + new Date().getFullYear() + '- MUFG Intime India Private Limited (v5.0)';
+</script>
+    <style>
+    /* .dropbtn {
+                                    background-color: #04AA6D;
+                                    color: white;
+                                    padding: 16px;
+                                    font-size: 16px;
+                                    border: none;
+                                    cursor: pointer;
+                                } */
+
+    .offcanvas,
+    .offcanvas-body {
+        overflow: visible !important;
+    }
+
+        /*  Position  list item */
+        .offcanvas .dropdown {
+            position: relative;
+            list-style: none;
+        }
+
+            .offcanvas .dropdown .dropdown-item:hover {
+                color: #1e2125;
+                background-color: #d3d3d3;
+            }
+
+            .offcanvas .dropdown .dropdown-item:active {
+                color: #fff;
+                text-decoration: none;
+                background-color: #e60000;
+            }
+
+        /*  Push content to the left  */
+        .offcanvas .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 100%;
+            top: -7px;
+            width: 360px;
+            background-color: #ffffff;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        /* .dropdown-content:hover {
+            box-shadow: 0px 8px 16px 0px rgba(241, 4, 4, 0.2);
+            background-color: #eceaea;
+        } */
+
+        /*  Hover Action */
+        .offcanvas .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /*  Pointer Bridge (Optional) */
+        .offcanvas .dropdown-content::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -20px;
+            width: 20px;
+            height: 100%;
+        }
+
+        .offcanvas .dropdown-content a {
+            background-color: rgb(255, 255, 255);
+            color: black;
+            text-decoration: none;
+            display: block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* .dropdown-content a:hover {
+            background-color: #201f1f;
+        } */
+
+        .offcanvas .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+    /* .dropdown:hover .dropbtn {
+                                    background-color: #3e8e41;
+                                } */
+</style>
+<div class="offCanvasNav offcanvas offcanvas-end text-black bg-white" id="Region" style="z-index: 2000;"
+     aria-modal="true" role="dialog">
+    <div class="offcanvas-body">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 p-0 pt-4 mt-3">
+                    <ul class="list-group border-0">
+                        <li class="list-group-item small border-0">
+                            <p class="text-MUFG_Red text-uppercase pb-0 mb-2"><strong>Region</strong></p>
+                        </li>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray en"
+                                    value="AU" name="region">
+                                MUMBAI
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>MUMBAI-MAIN OFFICE</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                C 101, Embassy 247,
+                                                L.B,S.Marg, Vikhroli (West),
+                                                MUMBAI - 400083
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:+918108116767"
+                                                   class="text-danger"> +91 810 811 6767</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <!--<button type="button"
+                                class="text-uppercase dropdown-item dropbtn text-black hoverText-MUFG_Gray en"
+                                value="EU" name="region" data-bs-toggle="modal"
+                                data-bs-target="#ahemdabadModal">AHMEDABAD</button> -->
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray en"
+                                    value="EU" name="region">
+                                AHMEDABAD
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>AHMEDABAD</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                5th Floor, 506 TO 508
+                                                Amarnath Business Centre – I ( ABC- I )
+                                                Nr St. Xavier’s College Corner
+                                                Off C G Road, Ellisbridge
+                                                AHMEDABAD - 380006
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:0792646 5179"
+                                                   class="text-danger"> 079 - 2646 5179</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray en"
+                                    value="HK" name="region">
+                                COIMBATORE
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>COIMBATORE</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                Surya 35, Mayflower Avenue,
+                                                Behind Senthil Nagar,
+                                                Sowripalayam Road,
+                                                COIMBATORE - 641028
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:04222314792" class="text-danger">
+                                                    0422-2314792 /
+                                                </a>
+                                                <a href="tel:04224958995" class="text-danger">
+                                                    0422-4958995 /
+                                                </a>
+                                                <a href="tel:04222539835" class="text-danger">
+                                                    0422-2539835 /
+                                                </a>
+                                                <a href="tel:04222539836" class="text-danger"> 0422-2539836</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+                        <form class="" action="/cn/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray cn"
+                                    value="HK" name="region">
+                                KOLKATA
+                                <!--香港 - 简体中文-->
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>KOLKATA</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                Rasoi Court,
+                                                5th Floor,
+                                                20, Sir R.N Mukherjee Road,
+                                                KOLKATA - 700001
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:033 - 69066200"
+                                                   class="text-danger"> 033 - 69066200</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+                        <form class="" action="/hk/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray hk"
+                                    value="HK" name="region">
+                                NEW DELHI
+                                <!--香港 - 繁體中文-->
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>NEW DELHI</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                Noble Heights, 1st Floor, Plot NH 2,
+                                                C-1 Block LSC,Near Savitri Market,
+                                                Janakpuri,
+                                                NEW DELHI - 110058
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:01149411000"
+                                                   class="text-danger"> 011 - 49411000</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray en"
+                                    value="IN" name="region">
+                                PUNE
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>PUNE</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                Block No. 202,
+                                                2nd Floor, Akshay Complex,
+                                                Near Ganesh Temple,
+                                                Off. Dhole Patil Road
+                                                PUNE - 411001
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:02046014473"
+                                                   class="text-danger"> 020 - 4601 4473</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="small border-0 dropdown" style="list-style-type: none;">
+                            <button type="button"
+                                    class="text-uppercase dropdown-item dropbtn rounded text-black hoverText-MUFG_Gray en"
+                                    value="IE" name="region">
+                                VADODARA
+                            </button>
+                            <div class="dropdown-content rounded p-4">
+                                <div class="desc p-0">
+                                    <div class="mb-3">
+                                        <h4>VADODARA</h4>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-map-marker-alt text-primary" style="font-size: 25px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                MUFG Intime India Private Limited,
+                                                “Geetakunj”,
+                                                1, Bhakti Nagar Society
+                                                Behind Abs Tower, Old Padra Road,
+                                                VADODARA - 390015
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fa fa-phone-alt text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="tel:02653566768"
+                                                   class="text-danger"> 0265 - 3566 768</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-envelope text-primary"
+                                               style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="mailto:investor.helpdesk@in.mpms.mufg.com"
+                                                   class="text-danger">investor.helpdesk@in.mpms.mufg.com</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center my-2">
+                                        <div>
+                                            <i class="fas fa-clock text-primary" style="font-size: 20px;"></i>
+                                        </div>
+                                        <div class="ms-4">
+                                            <p class="m-0 fw-light">
+                                                <a href="#" class="text-dark">
+                                                    Monday
+                                                    -
+                                                    Friday 10:00 AM
+                                                    - 5:00 PM
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        </form>
+                        <!--<form class="" action="/" method="post" id="Region">
+                        <li class="list-group-item small border-0">
+                            <button type="submit" class="text-uppercase dropdown-item text-black hoverText-MUFG_Gray en" value="ME" name="region">Middle East</button>
+                        </li>
+                        </form>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="list-group-item small border-0">
+                            <button type="submit" class="text-uppercase dropdown-item text-black hoverText-MUFG_Gray en" value="NZ" name="region">New Zealand</button>
+                        </li>
+                        </form>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="list-group-item small border-0">
+                            <button type="submit" class="text-uppercase dropdown-item text-black hoverText-MUFG_Gray en" value="ZA" name="region">South Africa</button>
+                        </li>
+                        </form>
+                        <form class="" action="/" method="post" id="Region">
+                        <li class="list-group-item small border-0">
+                            <button type="submit" class="text-uppercase dropdown-item text-black hoverText-MUFG_Gray en" value="UK" name="region">UK &amp; British Islands</button>
+                        </li>
+                        </form>-->
+                    </ul>
+                </div>
+                <div class="col-12 p-0"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div id="movableNav" draggable="true" class="FloatingNav p-0 m-0" style="top: 197px; position: fixed;">
+    <div id="movableNavHandle" class="d-none d-md-block text-center p-0 m-0">
+        <span class="text-light">::::::::</span>
+    </div>
+    <div class="text-center p-0 m-0">
+        <p class="navbar-toggler d-block d-lg-none" style="cursor: pointer; padding: 20px 15px 8px 15px;  margin-bottom: 2px;" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="true">
+            <img alt="Menu Icon" width="36" height="36" class="globe" src="/Content/images/icon-hamburger.svg">
+        </p>
+        <p class="open-search text-center m-0 collapsed" data-bs-toggle="collapse" data-bs-target="#SearchBar" aria-expanded="false" aria-controls="SearchBar" style="cursor: pointer; width: 70px; padding: 8px 0 10px 0;">
+            <img alt="Globe Icon" width="36" height="36" class="searchIcon" src="/Content/images/icon-search.svg">
+        </p>
+        
+        <p class="regionSelector text-center m-0" data-bs-toggle="offcanvas" data-bs-target="#Region" style="cursor: pointer; width: 70px; padding-top: 10px;">
+            <img alt="Globe Icon" width="36" height="36" class="globe" src="/Content/images/globe-with-cutout.svg">
+            <span class="regionId">IN</span>
+        </p>
+        <button id="a11y-close1" type="button" class="text-center pb-3" data-bs-toggle="offcanvas" data-bs-target="#" style="cursor: pointer; width: 70px; padding-top: 0px;">
+            <img alt="Accessibility Icon" width="36" height="36" class="searchIcon" src="/Content/images/accessibility_icon.svg">
+        </button>
+    </div>
+</div>
+    <div id="popup" class="w3-animate-right" style="display:none">
+    <aside class="a11y-toolbar" role="region" aria-label="Accessibility tools">
+        <div class="a11y-section">
+            <h2>Accessibility Tools</h2>
+            <button class="a11y-close" aria-label="Close accessibility tools" id="a11y-close2" style="font-size: 25px;  padding: 0px 4px;">x</button>
+
+        </div>
+
+        <div class="a11y-section">
+            <div class="a11y-section-label">Color Adjustment</div>
+            <div class="a11y-grid" role="toolbar" aria-label="Color adjustments">
+                <button class="a11y-btn" id="btn-high-contrast" aria-pressed="false">☀ High Contrast</button>
+                <button class="a11y-btn" id="btn-dark-contrast" aria-pressed="false">🌙 Dark Contrast</button>
+                <button class="a11y-btn" id="btn-highlight-links" aria-pressed="false">🔗 Highlight Links</button>
+            </div>
+        </div>
+
+        <div class="a11y-section">
+            <div class="a11y-section-label">Text Size</div>
+            <div class="a11y-grid" role="toolbar" aria-label="Text size controls">
+                <button class="a11y-btn" id="btn-increase">⬆ Increase Text</button>
+                <button class="a11y-btn" id="btn-decrease">⬇ Decrease Text</button>
+                <button class="a11y-btn" id="btn-reset">⟲ Reset Text</button>
+                <button class="a11y-btn" id="btn-line-height" aria-pressed="false">↕ Line Height</button>
+                <button class="a11y-btn" id="btn-text-spacing" aria-pressed="false">↔ Text Spacing</button>
+                <div></div>
+            </div>
+        </div>
+
+        <div class="a11y-section">
+            <div class="a11y-section-label">Navigation Adjustment</div>
+            <div class="a11y-grid" role="toolbar" aria-label="Navigation adjustments">
+                <button class="a11y-btn" id="btn-big-cursor" aria-pressed="false">🖱 Big Cursor</button>
+                <button class="a11y-btn" id="btn-hide-images" aria-pressed="false">🖼 Hide Images</button>
+                <button class="a11y-btn" id="btn-screen-reader" aria-pressed="false">🔊 Screen Reader</button>
+            </div>
+        </div>
+        <div class="a11y-section a11y-footer-section">
+            
+            <button class="a11y-btn reset-all-btn" id="btn-reset-all" style=" padding: 0px 87px;"> ↺ Reset All Settings</button>
+        </div>
+
+        <div class="a11y-status" id="a11y-status" aria-live="polite"></div>
+    </aside>
+</div>
+<script src="/Content/js/AccessibilityTool.js"></script>
+
+
+
+
+
+
+    
+
+
+
+
+    
+
+    <!--<footer class="text-center mt-5">
+        <a href="#" id="openCookieSettings">Change Cookie Settings</a> |
+        <a href="#" id="withdrawConsent">Withdraw Consent</a>
+    </footer>
+
+    <div id="cookieOverlay" class="cookie-overlay" style="display:none;">
+        <div class="cookie-box">
+            <h3>Cookie Preferences</h3>
+            <p>
+                By clicking “Accept All Cookies”, you agree to the storing of cookies on your device
+                to enhance site navigation, analyse site usage, and assist in our marketing efforts.
+            </p>
+
+            <button id="customizeBtn" class="btn btn-secondary">Customize</button>
+            <button id="rejectAll" class="btn btn-danger">Reject All</button>
+            <button id="acceptAll" class="btn btn-success">Accept All Cookies</button>
+
+
+
+            <div id="customPanel" style="display:none;">
+                <label><input type="checkbox" id="analytics"> Analytics</label><br />
+                <label><input type="checkbox" id="marketing"> Marketing</label><br />
+                <button id="savePrefs" class="btn btn-primary mt-2">Save</button>
+            </div>
+        </div>
+    </div>-->
+    <!-- Modal Backdrop -->
+    
+
+    <!-- Settings Modal -->
+    <div id="cookie-modal" class="cookie-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Cookie Settings" tabindex="-1">
+        <div class="cookie-modal-header">
+            <h3>Cookie Settings</h3>
+            
+            <button type="button" id="cancel" data-bs-dismiss="cookie-modal" class="text-secondary cookie-modal-close" aria-label="Close">×</button>
+
+        </div>
+
+        <div class="cookie-modal-body">
+            <div style="width: auto; /* Set a specific width */ height: 150px; /* Set a specific height */ border: 1px solid #ccc; padding: 10px; overflow-y: auto; /* Enable vertical scrolling if needed */">
+                Privacy Preference Center<br />
+                When you visit any website, it may store or retrieve information on your browser, mostly in the form of cookies. This information might be about you, your preferences or your device and is mostly used to make the site work as you expect it to. The information does not usually directly identify you, but it can give you a more personalized web experience. Because we respect your right to privacy, you can choose not to allow some types of cookies. Click on the different category headings to find out more and change our default settings. However, blocking some types of cookies may impact your experience of the site and the services we are able to offer.
+
+                <div class="cookie-accordion">
+
+                    <div class="acc-item">
+                        <button class="acc-header" type="button"
+                                aria-expanded="false"
+                                aria-controls="acc-panel-1"
+                                id="acc-btn-1">
+                            <span class="acc-icon" aria-hidden="true">+</span>
+
+                            <span class="acc-title">Strictly Necessary Cookies</span>
+
+                            <span class="acc-status">Always Active</span>
+                        </button>
+
+                        <div class="acc-panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+                            <div class="acc-content" style="background:#E9E9E9">
+                                <p>
+                                    These cookies are necessary for the website to function and cannot be switched off in our systems. They are usually only set in response to actions made by you which amount to a request for services, such as setting your privacy preferences, logging in or filling in forms. You can set your browser to block or alert you about these cookies, but some parts of the site will not then work. These cookies do not store any personally identifiable information.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+            <div class="cookie-setting-row">
+                <div>
+                    <strong>Necessary</strong>
+                    <div class="muted">Required for the site to function.</div>
+                </div>
+                <input type="checkbox" checked="checked" disabled="disabled" />
+            </div>
+
+            <div class="cookie-setting-row">
+                <div>
+                    <strong>Analytics</strong>
+                    <div class="muted">Helps us improve the website (e.g., Google Analytics).</div>
+                </div>
+                <input id="ccAnalytics" type="checkbox" />
+            </div>
+
+            <div class="cookie-setting-row">
+                <div>
+                    <strong>Marketing</strong>
+                    <div class="muted">Used for marketing and personalized ads.</div>
+                </div>
+                <input id="ccMarketing" type="checkbox" />
+            </div>
+        </div>
+
+        <div class="cookie-modal-footer text-center">
+
+            <input type="hidden" id="hdnAnalytics" name="Analytics" value="false" />
+            <input type="hidden" id="hdnMarketing" name="Marketing" value="false" />
+
+            <button type="button" class="btn btn-outline-primary px-4 me-3 mb-3 rounded-pill reje">REJECT ALL</button>
+
+            <button id="savePrefs" class="btn btn-outline-primary px-4 me-3 mb-3 rounded-pill">CONFIRM MY CHOICES</button>
+
+
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-bottom show h-auto" data-bs-backdrop="false" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel">
+
+
+        <div class="small p-4" style="background: linear-gradient(0deg, rgba(219, 219, 219, 0.1) 75%, rgba(90, 90, 90, 0.2) 100%);">
+            <p>By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyse site usage, and assist in our marketing efforts.</p>
+            <div>
+                <button id="onetrust-pc-btn-handler" class="btn btn-outline-primary px-4 me-3 mb-3 rounded-pill" data-bs-dismiss="offcanvas">Cookies Settings</button>
+                
+                <button id="rejectAll" class="btn btn-primary  px-4 me-3 mb-3 rounded-pill" data-bs-dismiss="offcanvas">Reject All</button>
+                <button id="acceptAll" class="btn btn-primary px-4 me-3 mb-3 rounded-pill" data-bs-dismiss="offcanvas">Accept All Cookies</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script src="/Scripts/jquery.cookie.min.js"></script>
+
+
+    
+    <script src="/Content/lib/wow/wow.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/Content/lib/wow/wow.min.js"></script>
+    <script src="/Content/lib/easing/easing.min.js"></script>
+    <script src="/Content/lib/waypoints/waypoints.min.js"></script>
+    <script src="/Content/lib/counterup/counterup.min.js"></script>
+    <script src="/Content/lib/lightbox/js/lightbox.min.js"></script>
+
+
+    <script src="/Content/js/bexonjs/jquery.min.js"></script>
+    <script src="/Content/js/bexonjs/gsap.min.js"></script>
+    <script src="/Content/js/bexonjs/ScrollSmoother.js"></script>
+    <script src="/Content/js/bexonjs/gsap-scroll-to-plugin.min.js"></script>
+    <script src="/Content/js/bexonjs/gsap-scroll-trigger.min.js"></script>
+    <script src="/Content/js/bexonjs/gsap-split-text.min.js"></script>
+
+    <script src="/Content/js/bexonjs/swiper.min.js"></script>
+    <script src="/Content/js/bexonjs/odometer.min.js"></script>
+    <script src="/Content/js/bexonjs/venobox.min.js"></script>
+    <script src="/Content/js/bexonjs/appear.min.js"></script>
+    <script src="/Content/js/bexonjs/wow.min.js"></script>
+    <script src="/Content/js/bexonjs/meanmenu.js"></script>
+    <script src="/Content/js/bexonjs/main.js"></script>
+    
+    <script src="/Content/lib/owlcarousel/owl.carousel.min.js"></script>
+    
+    
+
+    <script src="/Content/js/init.js"></script>
+    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script>
+        function initMap() {
+            var map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: -34.397, lng: 150.644 },
+                zoom: 8
+            });
+        }
+        function findLocation() {
+            var input = document.getElementById('search-box').value;
+        }
+    </script>
+    <script type="text/plain" data-cookie="analytics">
+        console.log("Analytics Loaded");
+    </script>
+
+    <script>
+        $('.acc-header').on('click', function () {
+            var $btn = $(this);
+            var expanded = $btn.attr('aria-expanded') === 'true';
+            var panelId = $btn.attr('aria-controls');
+            var $panel = $('#' + panelId);
+
+            $btn.attr('aria-expanded', !expanded);
+            $btn.find('.acc-icon').text(expanded ? '+' : '–');
+
+            if (!expanded) {
+                $panel.css('max-height', $panel[0].scrollHeight + 'px');
+            } else {
+                $panel.css('max-height', '0px');
+            }
+        });
+    </script>
+
+
+
+
+
+
+    <script src="/Content/js/searchweb.js"></script>
+    <script src="/Scripts/cookieconsent.js"></script>
+  
+
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+
+        //$(document).ready(() => {
+        //    var placeholder = $('input[name="DemartType"]:checked').val();
+        //    var placeholder_value = "";
+        //    switch (placeholder) {
+        //        case 'PanCard': placeholder_value = 'Enter PAN'; break;
+        //        case 'AppNumber': placeholder_value = 'Enter App. No'; break;
+        //        case 'DP_ClientId': placeholder_value = 'Enter DPID/ClientID'; break;
+        //        default:
+        //            ifscCode.show();
+        //            placeholder_value = 'Enter Account No.';
+        //            break;
+        //    }
+        //  //  document.querySelector('[data-valmsg-for="DemartNumber"]').style.display = 'none';
+
+        //    $("#demartNumber").attr('placeholder', placeholder_value);
+
+
+
+        //})
+        debugger;
+
+        $(document).ready(function () {
+            debugger;
+            // Auto-uppercase PAN while typing
+            $("#demartNumber").on("input", function () {
+                var selectedType = $('input[name="DemartType"]:checked').val();
+                if (selectedType === "PanCard") {
+                    this.value = this.value.toUpperCase();
+                }
+            });
+
+            function getPlaceholderText(type) {
+                switch (type) {
+                    case 'PanCard': return 'Enter PAN';
+                    case 'AppNumber': return 'Enter App. No.';
+                    case 'DP_ClientId': return 'Enter DPID/Client ID';
+                    case 'IFSC': return 'Enter IFSC Code';
+                    default: return 'Enter Account No.';
+                }
+            }
+
+            function getLabelText(type) {
+                switch (type) {
+                    case 'PanCard': return 'PAN';
+                    case 'AppNumber': return 'App. No.';
+                    case 'DP_ClientId': return 'DPID/Client ID';
+                    case 'IFSC': return 'IFSC Code';
+                    default: return 'Account No.';
+                }
+            }
+
+            function updatePlaceholderAndClearError() {
+                var selectedType = $('input[name="DemartType"]:checked').val();
+                var placeholder_value = getPlaceholderText(selectedType);
+                $("#demartNumber").attr('placeholder', placeholder_value);
+                $("#demartNumber").removeClass("input-validation-error");
+                $("#IFSCCode").removeClass("input-validation-error");
+                $('[data-valmsg-for="DemartNumber"]').empty();
+                $('[data-valmsg-for="IFSCCode"]').empty();
+
+
+
+            }
+
+
+            //document.querySelectorAll('input[name="DemartType"]').forEach(function (radio) {
+            //    radio.addEventListener('click', (event) => {
+            //        //const selectedValue = event.target.value; // Get clicked radio's value
+
+            //        document.getElementById("modelchange").style.display = "none";
+
+            //    });
+            //});
+
+            updatePlaceholderAndClearError();
+
+            $('input[name="DemartType"]').on('change', function () {
+                updatePlaceholderAndClearError();
+            });
+
+            $("form").on("submit", function (e) {
+                debugger;
+                let isValid = true;
+
+                var demartNumber = ($("#demartNumber").val() || "").trim();
+                var ifscCode = ($("#ifsc").val() || "").trim();
+                var ddlCompany = $("#ddlCompany").val();
+                var selectedType = $('input[name="DemartType"]:checked').val();
+                var label_value = getLabelText(selectedType);
+
+
+                // ✅ Validate Company dropdown (treat "0" or "" as empty)
+                if (!ddlCompany || ddlCompany === "" || ddlCompany === "0") {
+                    isValid = false;
+                    $("#ddlCompany").addClass("input-validation-error");
+                    $('[data-valmsg-for="ClientId"]').text("Please select a Company.").show();
+                } else {
+                    $("#ddlCompany").removeClass("input-validation-error");
+                    $('[data-valmsg-for="ClientId"]').text("").hide();
+                }
+
+                // ✅ Validate demartNumber only if NOT PlainPaper
+                if (selectedType !== "PlainPaper") {
+                    if (demartNumber === "") {
+                        isValid = false;
+                        $("#demartNumber").addClass("input-validation-error");
+                        $('[data-valmsg-for="DemartNumber"]').text(label_value + " is required.").show();
+                    }
+
+                    else {
+
+                          if (demartNumber !== "") {
+                            $("#demartNumber").removeClass("input-validation-error");
+                            $('[data-valmsg-for="DemartNumber"]').empty();
+                        }
+
+
+                        // ✅ Length & format checks
+                        if (selectedType === "PanCard") {
+                            var panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+                            if (!panRegex.test(demartNumber)) {
+                                isValid = false;
+                                $("#demartNumber").addClass("input-validation-error");
+                                $('[data-valmsg-for="DemartNumber"]').text("Please enter a valid PAN.").show();
+                            }
+                        }
+                        if (selectedType === "DP_ClientId" && demartNumber.length !== 16) {
+                            isValid = false;
+                            $("#demartNumber").addClass("input-validation-error");
+                            $('[data-valmsg-for="DemartNumber"]').text("Please enter a valid DPID/Client ID.").show();
+                        }
+                        else if (selectedType === "DP_ClientId" && demartNumber.length !== 16) {
+
+                            $("#demartNumber").removeClass("input-validation-error");
+
+                        }
+
+
+                        //if (selectedType === "AccountNoIFSC" && ifscCode.length === 11) {
+                        //    isValid = false;
+                        //    //$("#IFSCCode").Class("input-validation-error");
+                        //    //$('[data-valmsg-for="IFSCCode"]').text("Please enter a valid IFSC Code.").show();
+                        //    $("#IFSCCode").addClass("input-validation-error");
+                        //    $('[data-valmsg-for="IFSCCode"]').text("Please enter a valid IFSC Code.").show();
+                        //}
+                        //else if (selectedType === "AccountNoIFSC" && ifscCode.length === 11) {
+
+                        //    $("#IFSCCode").removeClass("input-validation-error");
+
+                        //}
+
+                        //if (selectedType === "AccountNoIFSC") {
+                        //    var ifscCode = $("#IFSCCode").val();
+                        //    var pattern = /^[A-Za-z0-9]{11}$/; // ✅ exactly 11 alphanumeric characters
+                        //    var errorSpan = $('[data-valmsg-for="IFSCCode"]');
+
+                        //    if (!pattern.test(ifscCode)) {
+                        //        // Invalid: either not 11 chars or contains non-alphanumeric
+                        //        isValid = false;
+                        //        $("#IFSCCode").addClass("input-validation-error");
+                        //        errorSpan.text("Please enter a valid IFSC Code.").show();
+                        //    } else {
+                        //        // Valid
+                        //        $("#IFSCCode").removeClass("input-validation-error");
+                        //        errorSpan.text("").hide();
+                        //    }
+                        //}
+
+
+
+                        if (selectedType === "AccountNoIFSC") {
+                            var ifscCode = $("#ifsc").val().toUpperCase();
+                            var errorSpan = $('[data-valmsg-for="IFSCCode"]');
+
+                            ifscCode = ifscCode ? ifscCode.trim() : "";
+
+                            if (!ifscCode) {
+                                isValid = false;
+                                $("#IFSCCode").addClass("input-validation-error");
+                                errorSpan.text("IFSC Code is required.").show();
+                            }
+                            else if (ifscCode.length !== 11) {
+                                isValid = false;
+                                $("#IFSCCode").addClass("input-validation-error");
+                                errorSpan.text("Please enter a valid IFSC Code.").show();
+                            }
+                            else if (!/^[A-Za-z0-9]+$/.test(ifscCode)) {
+                                isValid = false;
+                                $("#IFSCCode").addClass("input-validation-error");
+                                errorSpan.text("Please enter a valid IFSC Code.").show();
+                            }
+                            else {
+                                $("#IFSCCode").removeClass("input-validation-error");
+                                errorSpan.text("").hide();
+                            }
+                        }
+
+
+
+                        //if (selectedType === "AccountNoIFSC") {
+                        //    var ifscCode = $("#IFSCCode").val().trim();
+                        //    var ifscPattern = /^[A-Za-z0-9]{1,12}$/; // 1–12 alphanumeric only
+                        //    var errorSpan = $('[data-valmsg-for="IFSCCode"]');
+
+                        //    if (ifscCode.length === 0) {
+                        //        isValid = false;
+                        //        $("#IFSCCode").addClass("input-validation-error");
+                        //        errorSpan.text("Please enter a valid IFSC Code.").css("display", "block");
+                        //    }
+                        //    else if (!ifscPattern.test(ifscCode)) {
+                        //        isValid = false;
+                        //        $("#IFSCCode").addClass("input-validation-error");
+                        //        errorSpan.text("Please enter a valid IFSC Code.").css("display", "block");
+                        //    }
+                        //    else {
+                        //        $("#IFSCCode").removeClass("input-validation-error");
+                        //        errorSpan.text("").hide();
+                        //    }
+                        //}
+
+
+
+
+                    }
+                }
+
+                e.preventDefault();
+
+                if (!isValid) {
+                    //e.preventDefault();
+                    return;
+                }
+                ////Added By Atul Pawar 05.12.2026 Start
+                else {
+                    $("#demartNumber").val('');
+                    $("#ifsc").val('');
+                }
+                ////Added By Atul Pawar 05.12.2026 End
+                // ✅ AJAX submit
+                $.ajax({
+                    url: $(this).attr("action"), // form action URL
+                    type: $(this).attr("method"), // form method (POST/GET)
+                    data: $(this).serialize(),    // serialize form fields
+                    beforeSend: function () {
+                        $("#submitBtn").prop("disabled", true); // disable button while sending
+                    },
+                    success: function (response) {
+                        // Handle success — update UI without reload
+
+                        if (response != undefined && response != null && response.length > 0) {
+
+                            var html = `<table class="table table-bordered" id="modelchange" >
+                            <thead style = "background-color: #e60000; color: white;" >
+                                <tr>
+                                    <th>Application Details</th>
+                                    <th>Sole / 1st Applicant</th>
+                                    <th>Securities applied</th>
+                                    <th>Cut off Price</th>
+                                    <th>Securities Allotted</th>
+                                    <th>Amount Adjusted</th>
+                                </tr>
+</thead >
+                            <tbody>`;
+
+                            response.forEach((allot,count) => {
+                                html += ` <tr>
+                             <td>${allot.PEMNDG}</td>
+                             <td>${allot.NAME1}</td>
+                             <td style="text-align:right;">${allot.SHARES}</td>
+                             <td style="text-align:right;">${allot.offer_price}</td>
+                             <td style="text-align:right;">${allot.ALLOT}</td>
+                             <td style="text-align:right;">${allot.AMTADJ}</td>
+                         </tr>`;
+
+                            });
+
+
+                            html += `    </tbody></table>`;
+
+                            $("#div_grid").html(html);
+                        }
+                        else {
+                            $("#div_grid").html('');
+
+                                Swal.fire({
+                                    icon: 'error',
+                                    /*title: 'Oops...',*/
+                                    text: 'Record not found',
+                                    width: '15em',
+                                    padding: '1em',
+                                    confirmButtonColor: '#e60000',
+                                    confirmButtonText: 'OK'
+                                }).then(() => {
+                                    // ✅ Clear all textboxes
+                                    document.querySelectorAll('input[type="text"], input[type="number"], input[type="email"], textarea')
+                                        .forEach(el => el.value = '');
+
+                                    // ✅ Reset all dropdowns
+                                    document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+                                });
+
+                        }
+
+
+
+
+
+                    },
+                    error: function (xhr, status, error) {
+                        alert("Error submitting form: " + error);
+                    },
+                    complete: function () {
+                        $("#submitBtn").prop("disabled", false); // re-enable button
+                    }
+                });
+
+            });
+        });
+
+
+
+
+
+        var ifscCode = $('#ifsc');
+        var demartNumberNode = $('#demartNumber');
+        demartNumberNode.attr('placeholder', 'Enter PAN');
+        var selectedType = $('input[name="DemartType"]:checked').val();
+        if (selectedType !== "AccountNoIFSC") {
+            ifscCode.hide();
+        }
+
+        $('input[name="DemartType"]').click(function () {
+            ifscCode.val();
+            var value = $(this).val();
+            ifscCode.hide();
+            document.getElementById("demartNumber").value = "";
+            document.getElementById("ifsc").value = "";
+            demartNumberNode.show();
+            switch (value) {
+                case 'PanCard': placeholder_value = 'Enter PAN'; break;
+                case 'AppNumber': placeholder_value = 'Enter App. No.'; break;
+                case 'DP_ClientId': placeholder_value = 'Enter DPID/Client ID'; break;
+                default:
+                    ifscCode.show();
+                    placeholder_value = 'Enter Account No.';
+                    break;
+            }
+            demartNumberNode.attr('placeholder', placeholder_value);
+        });
+
+        const DEFAULT_EMAIL = 'ipo.helpdesk@in.mpms.mufg.com';
+        const $email = $('#help_desk_email');
+        const $ddlCompany = $('#ddlCompany');
+
+        function renderHelpDesk(email) {
+            $email.html(`<a href="mailto:${email}">${email}</a>`);
+        }
+        function renderDefaultHelpDesk() {
+            renderHelpDesk(DEFAULT_EMAIL);
+        }
+
+        let xhr;
+        function publicIssuesClientDetailById(clientId) {
+            renderDefaultHelpDesk();
+            xhr?.abort();
+            xhr = $.ajax({
+                url: '/Mufg/GetPublicIssuesClientDetailByIdAsync',
+                type: 'POST',
+                data: { ClientId: clientId }
+            })
+                .done(function (res) {
+                    if (res?.InvestorEmail) {
+                        renderHelpDesk(res.InvestorEmail);
+                        BindBasicOFAllotment();
+                    }
+                })
+                .fail(function () {
+                    console.error('Failed to load help desk details');
+                });
+        }
+
+
+        const initialClientId = $ddlCompany.val();
+        initialClientId ? publicIssuesClientDetailById(initialClientId) : renderDefaultHelpDesk();
+
+        $ddlCompany.on('change', function () {
+            debugger;
+            const clientId = this.value;
+            clientId ? publicIssuesClientDetailById(clientId) : renderDefaultHelpDesk();
+        });
+
+        function BindBasicOFAllotment() {
+
+            //        var url ='Template/'+$('#ddlCompany').val()+'/BasisOfAllotment.pdf'
+            var url = "/Documents/Initial_Offer/" + $('#ddlCompany').val() + "/BasisOfAllotment.pdf";
+            $('#basiscard').show();
+            debugger;
+            $.ajax({
+                url: url,
+                type: 'GET',
+                error: function () {
+                    $('#basisOfAllotment').hide();
+                    $('#basiscard').hide();
+                },
+                success: function () {
+                    $("#basisOfAllotment").attr('href', url)
+                    $('#basisOfAllotment').show();
+                    $('#basiscard').show();
+
+                }
+            });
+
+        }
+
+        $(document).ready(function () {
+            $("#ddlCompany").change(function () {
+                // Clear all textboxes
+                $("input[type='text']").val("");
+
+                // Reset all dropdowns except the one that triggered the event
+                $("select").not(this).prop("selectedIndex", 0);
+
+                let modelChangeDiv = document.getElementById("modelchange");
+                if (modelChangeDiv) modelChangeDiv.style.display = "none";
+            });
+        });
+
+
+
+
+
+    </script>
+
+
+    <script>
+        //added by swayam
+        function tjBaackTopController() {
+            const scrollElementWrap = $("#tj-back-to-top");
+            if (scrollElementWrap?.length) {
+                const scrollPercentage = () => {
+                    const scrollTopPos = document.documentElement.scrollTop;
+                    const calcHeight =
+                        document.documentElement.scrollHeight -
+                        document.documentElement.clientHeight;
+                    const scrollValue = Math.round((scrollTopPos / calcHeight) * 100);
+
+                    // scrollElementWrap.css(
+                    // 	"background",
+                    // 	`conic-gradient( var(--tj-color-theme-primary) ${scrollValue}%, var(--tj-color-common-white) ${scrollValue}%)`
+                    // );
+
+                    // ScrollProgress
+                    if (scrollTopPos > 100) {
+                        scrollElementWrap.addClass("active");
+                    } else {
+                        scrollElementWrap.removeClass("active");
+                    }
+
+                    if (scrollValue < 96) {
+                        $("#tj-back-to-top-percentage").text(`${scrollValue}%`);
+                    } else {
+                        $("#tj-back-to-top-percentage").html(
+                            '<i class="tji-arrow-up-long"></i>'
+                        );
+                    }
+                };
+                window.onscroll = scrollPercentage;
+                window.onload = scrollPercentage;
+
+                // Back to Top
+                function scrollToTop() {
+                    document.documentElement.scrollTo({
+                        top: 0,
+                        behavior: "smooth",
+                    });
+                }
+
+                $("#tj-back-to-top").on("click", scrollToTop);
+            }
+        }
+
+        tjBaackTopController();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const demartTypeConfig = {
+                "PanCard": { limit: 10 },
+                "DP_ClientId": { limit: 16 },
+                "AppNumber": { limit: 20 }
+            };
+
+            const textbox = document.getElementById('demartNumber');
+
+            // DP_ClientId partial validation
+            function validateDPClientIdPartial(value) {
+                value = value.toUpperCase();
+                const partialPattern1 = /^IN?\d{0,14}$/; // "I", "IN", "IN123..."
+                const partialPattern2 = /^\d{0,16}$/;    // digits only
+                return partialPattern1.test(value) || partialPattern2.test(value);
+            }
+
+            // PAN Card step-by-step validation
+            function validatePanStepByStep(value) {
+                value = value.toUpperCase();
+                const len = value.length;
+
+                // First 5 chars: letters only
+                if (len <= 5 && !/^[A-Z]*$/.test(value)) {
+                    return false;
+                }
+
+                // Chars 6–9: digits only
+                if (len > 5 && len <= 9) {
+                    const firstPart = value.slice(0, 5);
+                    const secondPart = value.slice(5);
+                    if (!/^[A-Z]{5}$/.test(firstPart)) return false;
+                    if (!/^\d*$/.test(secondPart)) return false;
+                }
+
+                // Char 10: letter only
+                if (len === 10) {
+                    const firstPart = value.slice(0, 5);
+                    const secondPart = value.slice(5, 9);
+                    const lastChar = value.slice(9);
+                    if (!/^[A-Z]{5}$/.test(firstPart)) return false;
+                    if (!/^\d{4}$/.test(secondPart)) return false;
+                    if (!/^[A-Z]$/.test(lastChar)) return false;
+                }
+
+                return true;
+            }
+
+            // Function to set textbox attributes based on selected type
+            function setTextboxForType(selectedType) {
+                let config = demartTypeConfig[selectedType];
+                if (textbox) {
+                    if (config) {
+                        textbox.setAttribute('maxlength', config.limit);
+                    } else {
+                        textbox.removeAttribute('maxlength');
+                    }
+                    textbox.value = '';
+                    textbox.setAttribute('data-type', selectedType);
+                }
+            }
+
+            // Radio button change listener
+            document.querySelectorAll('input[name="DemartType"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    setTextboxForType(this.value);
+
+                    let modelChangeEl = document.getElementById("modelchange");
+                    if (modelChangeEl) {
+                        modelChangeEl.style.display = "none";
+                    }
+                });
+            });
+
+            // ✅ Initialize on page load for default selected radio
+            const defaultRadio = document.querySelector('input[name="DemartType"]:checked');
+            if (defaultRadio) {
+                setTextboxForType(defaultRadio.value);
+            }
+
+            // Input validation
+            if (textbox) {
+                textbox.addEventListener('input', function () {
+                    const currentType = this.getAttribute('data-type');
+
+                    if (currentType === 'DP_ClientId') {
+                        this.value = this.value.toUpperCase();
+                        if (!validateDPClientIdPartial(this.value)) {
+                            this.value = this.value.slice(0, -1);
+                        }
+                    }
+
+                    if (currentType === 'PanCard') {
+                        this.value = this.value.toUpperCase();
+                        if (!validatePanStepByStep(this.value)) {
+                            this.value = this.value.slice(0, -1);
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="/Scripts/PublicIssues.js"></script>
+
+    
+    <script>
+        debugger;
+        document.getElementById("secureForm").addEventListener("submit", function () {
+            var input = document.getElementById("hdnPanActual");
+            var input12 = document.getElementById("hdnIFSCValue");
+
+            var input1 = document.getElementById("demartNumber");
+            var input2 = document.getElementById("ifsc");
+
+            input.value = EncryptVAl(input1.value).toString();
+            if (input2.value !== "") {
+                input12.value = EncryptVAl(input2.value).toString();
+            }
+        });
+    </script>
+    
+
+
+</body>
+</html>

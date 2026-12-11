@@ -1,0 +1,7 @@
+GET https://api.maashitla.com/api/public-issue/companies
+req-body: -
+status: 200
+resp-headers: {"access-control-allow-credentials":"true","access-control-allow-origin":"https://www.maashitla.com","connection":"keep-alive","content-length":"295","content-type":"application/json","date":"Fri, 11 Dec 2026 10:14:13 GMT","server":"nginx/1.28.3 (Ubuntu)","vary":"Origin"}
+length: 295
+-----
+[{"company_id":"4b413882-804e-4754-89b2-22e3e4ca7852","company_name":"WISCON INDUSTRIES LIMITED"},{"company_id":"5ec8d337-bdec-4e21-be51-dbb585f53b7d","company_name":"WATRANA RENTALS LIMITED"},{"company_id":"7d6e9ca9-ecb5-4806-9998-bf2b24c5cffe","company_name":"JOHNSONCAB ELECTRICALS LIMITED"}]
