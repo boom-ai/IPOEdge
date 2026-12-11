@@ -1,0 +1,62 @@
+GET https://webnew.in.mpms.mufg.com/Content/js/init.js
+req-body: -
+status: 200
+resp-headers: {"accept-ranges":"bytes","access-control-allow-credentials":"true","access-control-allow-headers":"Origin, X-Requested-With, Content-Type, Accept","access-control-allow-methods":"GET,POST","alt-svc":"h3=\":443\"; ma=93600","cache-control":"no-cache, no-store, must-revalidate","connection":"keep-alive","content-encoding":"gzip","content-length":"742","content-security-policy":"nosniff","content-type":"application/javascript","date":"Fri, 11 Dec 2026 09:53:23 GMT","etag":"\"f98bf91a5c8cdc1:0\"","last-modified":"Fri, 23 Jan 2026 11:33:33 GMT","permissions-policy":"geolocation=(), microphone=(), camera=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1796982803592_389524442_2840820789_520_9979_2_0_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","vary":"Accept-Encoding","x-content-type-options":"nosniff","x-frame-options":"DENY","x-xss-protection":"1; mode=block"}
+length: 1876
+-----
+document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200; // The lower the number, the faster the animation
+
+    // Function to start the animation for a single counter
+    const animateCounter = (counter) => {
+        const target = +counter.getAttribute('data-target');
+        let currentCount = 0;
+        const increment = target / speed;
+
+        const updateCount = () => {
+            if (currentCount < target) {
+                currentCount += increment;
+                counter.innerText = Math.ceil(currentCount);
+                requestAnimationFrame(updateCount);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    };
+
+    // Create an IntersectionObserver to watch for when a counter becomes visible
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // The counter is visible, so start the animation
+                animateCounter(entry.target);
+                // Stop observing this counter once the animation has started
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.5 // Trigger when 50% of the element is visible
+    });
+
+    // Observe each counter element
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+});
+
+
+function loadPartialForm({ url, form }) {
+    var container = document.getElementById(form);
+    container.innerHTML = '';
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('Get', url, true);
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            container.innerHTML = xhr.responseText;
+        }
+    };
+    xhr.send();
+}

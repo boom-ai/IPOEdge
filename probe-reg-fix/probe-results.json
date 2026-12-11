@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T09:51:08.882Z",
+  "at": "2026-12-11T09:54:11.899Z",
   "pan": null,
   "rows": [
     {
@@ -74,10 +74,10 @@
     },
     {
       "registrar": "MAHESHWARI",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 1,
       "check": "-",
-      "note": "list: UND_ERR_CONNECT_TIMEOUT"
+      "note": ""
     },
     {
       "registrar": "CIL",

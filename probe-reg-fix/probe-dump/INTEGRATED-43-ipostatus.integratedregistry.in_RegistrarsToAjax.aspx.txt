@@ -1,7 +1,0 @@
-POST https://ipostatus.integratedregistry.in/RegistrarsToAjax.aspx
-req-body: Req=1&Comp=IPO
-status: 200
-resp-headers: {"cache-control":"private","content-encoding":"gzip","content-length":"326","content-type":"text/html; charset=utf-8","date":"Fri, 11 Dec 2026 09:50:42 GMT","server":"Microsoft-IIS/10.0","vary":"Accept-Encoding","x-aspnet-version":"4.0.30319","x-powered-by":"ASP.NET"}
-length: 454
------
-<option value='0'>--select--</option><option value=GUJ>Gujarat Peanuts and Agri Products Limited</option><option value=SHL>Shanmuga Hospital Limited</option><option value=DENTA>Denta Water and Infra Solutions Limited</option><option value=IIL>Indobell Insulations Limited</option><option value=SPPL>Solve Plastic Products Limited</option><option value=STAL>Storage Technologies & Automation Limited</option><option value=SCL>Service Care Limited</option>
