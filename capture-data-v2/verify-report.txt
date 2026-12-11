@@ -1,0 +1,143 @@
+
+> ipoedge-worker@0.1.0 verify-captures
+> tsx scripts/verify-captures.ts
+
+captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
+   403       366  nse-home
+   200       695  nse-upcoming
+   200      4624  nse-current
+   200     16305  nse-detail
+   200      2920  nse-bid-details
+   200     18315  nse-detail-2
+   200      2576  nse-bid-details-2
+   200     11207  nse-detail-3
+   200      1967  nse-bid-details-3
+   403       395  nse-quote
+   200     22082  nse-historical
+   200      3226  yahoo-chart
+   404       108  yahoo-chart-sme
+   404      3534  nse-bhavcopy
+   200    402388  nse-bhavcopy
+   200     16612  bse-bhavcopy
+   200     16806  bse-issues
+   200        99  investorgain-api
+   200     52352  investorgain-api-v2
+   200    345010  investorgain-page
+   200    228664  ipowatch-gmp
+   200    139384  chittorgarh-dashboard
+   200    155988  chittorgarh-list82
+   200    243185  chittorgarh-detail1
+   200    275609  chittorgarh-detail2
+   200    331673  chittorgarh-detail3
+   200    409552  chittorgarh-detail4
+   200    368364  chittorgarh-detail5
+   200    375400  chittorgarh-detail6
+   200    426535  chittorgarh-detail7
+   200    231064  chittorgarh-sub1
+   200    223800  chittorgarh-sub2
+   200    243469  chittorgarh-sub3
+   200    458367  ch-list-cur
+   200      6864  ch-list-2025-all
+   200      6863  ch-list-2025-m1
+   200      7097  ch-list-2025-main
+   200      6864  ch-list-2025-sme
+   200      6810  ch-list-2023-sme-p2
+   200        38  ch-rep25-2025-main
+   200      2496  ch-rep236-2025-main
+   200        42  ch-rep21-cur
+
+== NSE upcoming: 2 rows
+   closeDate            2/2  null   0%
+   exchanges            2/2  null   0%
+   gmp                  0/2  null 100%
+   issueSizeCr          0/2  null 100%
+   lotSize              0/2  null 100%
+   openDate             2/2  null   0%
+   priceBandHigh        2/2  null   0%
+   priceBandLow         2/2  null   0%
+   symbol               2/2  null   0%
+   type                 2/2  null   0%
+   sample: Alps Digital Devices Limited | Dasra Healthcare Limited
+
+== NSE current: 7 rows
+   closeDate            7/7  null   0%
+   exchanges            7/7  null   0%
+   gmp                  0/7  null 100%
+   issueSizeCr          0/7  null 100%
+   lotSize              0/7  null 100%
+   openDate             7/7  null   0%
+   priceBandHigh        7/7  null   0%
+   priceBandLow         7/7  null   0%
+   subscription         7/7  null   0%
+   symbol               7/7  null   0%
+   type                 7/7  null   0%
+   sample: InCred Holdings Limited | Veritas Finance Limited | Aditya Creative Ornaments Limited
+
+== NSE ipo-detail: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
+   subscription (inside detail): source=COMBINED total=5.55 categories=QIB:18.12 NII:1.4 BNII:1.45 SNII:1.3 RETAIL:0.53 EMPLOYEE:1.23 TOTAL:5.55
+== NSE bid-details endpoint: source=NSE total=1.53 categories=QIB:4.39 NII:1 BNII:1.06 SNII:0.88 RETAIL:0.22 EMPLOYEE:0.43 TOTAL:1.53
+
+== NSE ipo-detail-2: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
+   subscription (inside detail): source=COMBINED total=1.43 categories=QIB:4.31 NII:0.61 BNII:0.78 SNII:0.26 RETAIL:0.17 TOTAL:1.43
+== NSE bid-details-2 endpoint: source=NSE total=0.52 categories=QIB:1.4 NII:0.39 BNII:0.51 SNII:0.14 RETAIL:0.08 TOTAL:0.52
+
+== NSE ipo-detail-3: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, symbol, registrarName, leadManagers, rhpUrl
+   subscription (inside detail): source=COMBINED total=0 categories=QIB:0 NII:0 BNII:0 SNII:0 TOTAL:0
+== NSE bid-details-3 endpoint: source=undefined total=undefined categories=undefined
+
+== NSE quote: {"lastPrice":null,"listingDate":null}
+
+== NSE historical earliest session: null
+
+== BSE issues: 0 rows
+   !! zero rows parsed
+
+== investorgain (JSON api): 0 rows
+   !! zero rows parsed
+
+== investorgain (HTML page): 40 rows
+   allotmentDate       40/40  null   0%
+   closeDate           40/40  null   0%
+   exchanges           17/40  null  57%
+   gmp                 24/40  null  40%
+   gmpAtListing        15/40  null  63%
+   gmpUpdatedAt        24/40  null  40%
+   issueSizeCr         40/40  null   0%
+   listingDate         40/40  null   0%
+   listingPrice        15/40  null  63%
+   lotSize             38/40  null   5%
+   openDate            40/40  null   0%
+   priceBandHigh       38/40  null   5%
+   priceBandLow         0/40  null 100%
+   subscription        31/40  null  22%
+   symbol               0/40  null 100%
+   type                40/40  null   0%
+   sample: NDR InvIT Trust InvIT | Anjali Labtech | Appl Containers
+
+== ipowatch: 30 rows
+   closeDate           20/30  null  33%
+   exchanges            7/30  null  77%
+   gmp                 16/30  null  47%
+   gmpUpdatedAt        16/30  null  47%
+   issueSizeCr          0/30  null 100%
+   listingDate         10/30  null  67%
+   listingPrice        10/30  null  67%
+   lotSize              0/30  null 100%
+   openDate            20/30  null  33%
+   priceBandHigh       28/30  null   7%
+   priceBandLow         0/30  null 100%
+   symbol               0/30  null 100%
+   type                20/30  null  33%
+   sample: Atomberg Technologies | Oravel Stays (Oyo) | Govindah Nutrition
+
+== chittorgarh-dashboard.html: 19 IPO links (e.g. Hotel Polo Towers -> https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/)
+
+== chittorgarh-list82.html: 17 IPO links (e.g. Svatantra Microfin -> https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/)
+
+== chittorgarh detail 1: 15 fields; MISSING: openDate, closeDate, priceBandHigh, lotSize, lots, rhpUrl
+
+== chittorgarh detail 2: 22 fields; MISSING: priceBandHigh, lotSize, lots, rhpUrl
+
+== chittorgarh detail 3: 28 fields; MISSING: none
+
+2 problem(s) found
