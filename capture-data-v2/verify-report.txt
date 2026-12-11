@@ -3,13 +3,13 @@
 > tsx scripts/verify-captures.ts
 
 captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
-   403       370  nse-home
+   403       368  nse-home
    200       695  nse-upcoming
-   200      4625  nse-current
-   200     16313  nse-detail
-   200      2921  nse-bid-details
+   200      4623  nse-current
+   200     16316  nse-detail
+   200      2923  nse-bid-details
    200     18323  nse-detail-2
-   200      2581  nse-bid-details-2
+   200      2580  nse-bid-details-2
    200     11207  nse-detail-3
    200      1968  nse-bid-details-3
    200    467133  nse-past-issues
@@ -18,7 +18,7 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    200     10557  nse-detail-past3
    200     10506  nse-detail-past4
    200     10389  nse-detail-past5
-   404      3534  nse-bhavcopy-listing
+   200    315147  nse-bhavcopy-listing
    403       399  nse-quote
    200     22083  nse-historical
    200      3226  yahoo-chart
@@ -38,7 +38,7 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    403       407  bse-api-ipoyear
    200        99  investorgain-api
    200     52352  investorgain-api-v2
-   200    345010  investorgain-page
+   200    344101  investorgain-page
    200    228310  ipowatch-gmp
    200    139384  chittorgarh-dashboard
    200    155988  chittorgarh-list82
@@ -102,11 +102,11 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
 
 == NSE ipo-detail: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
    subscription (inside detail): source=COMBINED total=4.14 categories=QIB:12.93 NII:1.66 BNII:1.8 SNII:1.39 RETAIL:0.47 EMPLOYEE:0.87 TOTAL:4.14
-== NSE bid-details endpoint: source=NSE total=1.71 categories=QIB:4.65 NII:1.33 BNII:1.46 SNII:1.09 RETAIL:0.28 EMPLOYEE:0.44 TOTAL:1.71
+== NSE bid-details endpoint: source=NSE total=1.72 categories=QIB:4.65 NII:1.35 BNII:1.47 SNII:1.11 RETAIL:0.31 EMPLOYEE:0.45 TOTAL:1.72
 
 == NSE ipo-detail-2: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
    subscription (inside detail): source=COMBINED total=1.03 categories=QIB:3.03 NII:0.52 BNII:0.66 SNII:0.23 RETAIL:0.13 TOTAL:1.03
-== NSE bid-details-2 endpoint: source=NSE total=0.55 categories=QIB:1.48 NII:0.4 BNII:0.53 SNII:0.16 RETAIL:0.08 TOTAL:0.55
+== NSE bid-details-2 endpoint: source=NSE total=0.55 categories=QIB:1.48 NII:0.41 BNII:0.53 SNII:0.17 RETAIL:0.08 TOTAL:0.55
 
 == NSE ipo-detail-3: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, symbol, registrarName, leadManagers, rhpUrl
    subscription (inside detail): source=COMBINED total=undefined categories=QIB:null NII:null BNII:null SNII:null TOTAL:null
@@ -151,23 +151,23 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    sample: Hotel Polo Towers | Anjali Labtech | Appl Containers
 
 == investorgain (HTML page): 39 rows
-   allotmentDate       39/39  null   0%
-   closeDate           39/39  null   0%
+   allotmentDate       38/39  null   3%
+   closeDate           38/39  null   3%
    exchanges           17/39  null  56%
    gmp                 24/39  null  38%
-   gmpAtListing        15/39  null  62%
+   gmpAtListing        14/39  null  64%
    gmpUpdatedAt        24/39  null  38%
-   issueSizeCr         39/39  null   0%
-   listingDate         39/39  null   0%
-   listingPrice        15/39  null  62%
-   lotSize             38/39  null   3%
-   openDate            39/39  null   0%
-   priceBandHigh       38/39  null   3%
+   issueSizeCr         38/39  null   3%
+   listingDate         38/39  null   3%
+   listingPrice        14/39  null  64%
+   lotSize             37/39  null   5%
+   openDate            38/39  null   3%
+   priceBandHigh       37/39  null   5%
    priceBandLow         0/39  null 100%
-   subscription        31/39  null  21%
+   subscription        30/39  null  23%
    symbol               0/39  null 100%
    type                39/39  null   0%
-   sample: Anjali Labtech | Appl Containers | Sillverton Industries
+   sample: Hotel Polo Towers | Anjali Labtech | Appl Containers
 
 == ipowatch: 30 rows
    closeDate           20/30  null  33%
@@ -240,7 +240,7 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    website              8/8  null   0%
    sample: chittorgarh-detail-old.html | chittorgarh-detail1.html | chittorgarh-detail2.html
 
-== chittorgarh-sub-old.html: total=3.42 categories=QIB_EX_ANCHOR:null ANCHOR:null QIB:null BNII:null SNII:null NII:null RETAIL:null TOTAL:3.42/apps249303 byDay=0 updatedAt=null
+== chittorgarh-sub-old.html: total=3.42 categories=TOTAL:3.42/apps249303 byDay=0 updatedAt=null
 
 == chittorgarh-sub1.html: total=3.26 categories=ANCHOR:1 QIB_EX_ANCHOR:10.13 NII:1.08 BNII:1.12 SNII:1 RETAIL:0.37 EMPLOYEE:0.87 TOTAL:3.26 byDay=3 updatedAt=2026-12-11T09:48:11Z
 
@@ -258,7 +258,7 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
 
 == nse-bhavcopy-15092020.csv: 11 symbols with EQ/SM/BE rows; sample 20MICRONS/EQ o=29.65 c=29.3, 21STCENMGM/EQ o=10.25 c=10.1
 
-== nse-bhavcopy-listing.csv: 0 symbols with EQ/SM/BE rows; sample 
+== nse-bhavcopy-listing.csv: 1 symbols with EQ/SM/BE rows; sample INDOFARM/EQ o=256 c=273.69
 
 == nse-bhavcopy.csv: 9 symbols with EQ/SM/BE rows; sample RELIANCE/EQ o=1320.6 c=1278.8, AAKAAR/SM o=61.65 c=61.65
 == yahoo-chart-bo.json: no chart result
@@ -266,4 +266,4 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
 == yahoo-chart-sm.json: AATMAJ.NS 181 sessions
 == yahoo-chart.json: RELIANCE.NS 22 sessions
 
-3 problem(s) found
+2 problem(s) found

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-11T10:16:34.509Z",
+  "capturedAt": "2026-12-11T10:20:37.381Z",
   "node": "v20.20.2",
   "entries": [
     {
@@ -7,7 +7,7 @@
       "file": "nse-home.html",
       "url": "https://www.nseindia.com/",
       "status": 403,
-      "bytes": 370,
+      "bytes": 368,
       "contentType": "text/html",
       "error": null
     },
@@ -25,7 +25,7 @@
       "file": "nse-current.json",
       "url": "https://www.nseindia.com/api/ipo-current-issue",
       "status": 200,
-      "bytes": 4625,
+      "bytes": 4623,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -34,7 +34,7 @@
       "file": "nse-detail.json",
       "url": "https://www.nseindia.com/api/ipo-detail?symbol=INCRDFIN&series=EQ",
       "status": 200,
-      "bytes": 16313,
+      "bytes": 16316,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -43,7 +43,7 @@
       "file": "nse-bid-details.json",
       "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=INCRDFIN&series=EQ",
       "status": 200,
-      "bytes": 2921,
+      "bytes": 2923,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -61,7 +61,7 @@
       "file": "nse-bid-details-2.json",
       "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=VERITASFIN&series=EQ",
       "status": 200,
-      "bytes": 2581,
+      "bytes": 2580,
       "contentType": "application/json; charset=utf-8",
       "error": null
     },
@@ -140,10 +140,10 @@
     {
       "name": "nse-bhavcopy-listing",
       "file": "nse-bhavcopy-listing.csv",
-      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11122026.csv",
-      "status": 404,
-      "bytes": 3534,
-      "contentType": "text/html;charset=UTF-8",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_07012025.csv",
+      "status": 200,
+      "bytes": 315147,
+      "contentType": "text/csv",
       "error": null
     },
     {
@@ -322,7 +322,7 @@
       "file": "investorgain-page.html",
       "url": "https://www.investorgain.com/report/live-ipo-gmp/331/",
       "status": 200,
-      "bytes": 345010,
+      "bytes": 344101,
       "contentType": "text/html; charset=utf-8",
       "error": null
     },
