@@ -142,3 +142,55 @@ if `registrarCode` is null, search all registrars' issue lists.
   captcha fallback sheet per PAN when needed.
 - Extras: watchlist; notifications via WorkManager (IPO opens, allotment out for watched/applied IPOs, listing day);
   "Applied" marker per IPO; listing-gain calculator; dark/light; pull-to-refresh; offline cache (Room) with "updated x min ago".
+
+---
+# Contract v2 additions (Lead, 2026-12-11) — binding
+
+## Findings from first real CI run (ci-results branch)
+- Registrar probe: MAASHITLA, SKYLINE, INTEGRATED, CAMEO, ALANKIT, BEETAL, MAHESHWARI, CIL list OK.
+  FAIL: KFINTECH (issue list literal not in bundle), MUFG (GetDetails no issues), BIGSHARE (ddlCompany not found), PURVA (HTTP 403).
+- Worker sources: NSE upcoming/current/ipo-detail/bid-details/historical = 200 OK; NSE quote-equity and homepage = 403
+  (use /api/historical/cm/equity for last/listing prices instead). BSE = 0 rows, investorgain (api+page) = 0 rows,
+  chittorgarh detail pages missing openDate/closeDate/priceBand/lotSize/leadManagers/lots/about/objects/promoters/rhpUrl/kpis.
+- Real captures live in branch `ci-results` (capture/, probe/). Use them as fixtures (copy into worker/test/fixtures/real/).
+
+## Full subscription breakdown (all categories)
+`IpoDetail.subscription` gains (existing scalar fields stay):
+```ts
+policyholder: number | null;
+categories: {
+  category: "QIB" | "QIB_EX_ANCHOR" | "NII" | "BNII" | "SNII" | "RETAIL" | "EMPLOYEE" | "SHAREHOLDER" | "POLICYHOLDER" | "ANCHOR" | "TOTAL";
+  times: number | null; sharesOffered: number | null; sharesBid: number | null;
+  applications: number | null; amountCr: number | null;
+}[];
+byDay: { date: string; total; qib; nii; bnii; snii; retail; employee; shareholder; }[]  // all number|null
+source: "NSE" | "BSE" | "COMBINED" | "AGGREGATOR" | null;
+```
+NII = HNI. bNII = big HNI (> ₹10 L), sNII = small HNI (₹2–10 L). Prefer exchange data (NSE+BSE combined when both listed), else aggregator.
+
+## Past IPO history
+`GET /v1/history?year=2025&type=MAINBOARD|SME&q=` →
+`{ updatedAt, years: number[], ipos: HistoryIpo[] }`
+```ts
+interface HistoryIpo {
+  id: string; name: string; type: IpoType; exchanges: string[]; symbol: string | null; logoUrl: string | null;
+  openDate: string | null; closeDate: string | null; listingDate: string | null;
+  issuePrice: number | null; issueSizeCr: number | null; lotSize: number | null;
+  subscriptionTotal: number | null; qib: number | null; nii: number | null; retail: number | null;
+  gmpAtListing: number | null;
+  listingOpen: number | null; listingClose: number | null; listingGainPercent: number | null;   // vs issuePrice, open
+  currentPrice: number | null; currentGainPercent: number | null;
+  registrar: { code: RegistrarCode; name: string } | null;
+}
+```
+Coverage target: 2020 → today, mainboard + SME. Backfilled gradually under the free-plan budget (one year-page per tick),
+stored per year in KV (`history:YYYY`). Each history IPO is also openable via `GET /v1/ipos/{id}` (detail may be partial).
+
+## App feature list v2 (App dept)
+History tab (year chips, Mainboard/SME, search, sort by listing gain / subscription / size, stats header: count, avg & median
+listing gain, % positive); Full subscription screen (category table with times, shares offered, shares bid, applications, amount;
+day-wise chart; "updated hh:mm" + auto refresh every 5 min while OPEN); Retail/sHNI allotment-chance estimator (retail lots
+available ÷ retail applications when known; labelled "estimate"); IPO calendar (month view of open/close/allotment/listing);
+Compare 2–3 IPOs side by side; UPI mandate deadline reminder (5 PM IST on close day) for applied IPOs; Sort tiles by GMP %,
+subscription, closing soon; Home summary strip (open now, closing today, allotment today, listing today);
+Listing-day performance on listed tiles; Share IPO card as image.
