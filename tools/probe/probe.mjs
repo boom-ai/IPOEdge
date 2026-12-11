@@ -16,6 +16,7 @@
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { createCipheriv } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 const PAN = (process.env.PROBE_PAN || '').trim().toUpperCase();
 const PAN_OK = /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(PAN);
@@ -146,13 +147,16 @@ R.MUFG = {
     throw new Error('GetDetails returned no issues (either body variant)');
   },
   async explore() {
-    const SCRIPT_HDRS = { ...BROWSER_HDRS, accept: '*/*', 'sec-fetch-dest': 'script', 'sec-fetch-mode': 'no-cors', 'sec-fetch-site': 'same-origin' };
-    for (const host of ['https://in.mpms.mufg.com', 'https://webnew.in.mpms.mufg.com']) {
-      const page = `${host}/Investor/PublicIssues`;
-      const r = await tryGet(page, { headers: BROWSER_HDRS, timeout: 45000 });
-      const cookie = cookieHeader(r?.cookies);
-      for (const sp of ['/Scripts/PublicIssues.js', '/Scripts/PublicIssues.js?v=1', '/Content/js/init.js']) {
-        await tryGet(`${host}${sp}`, { headers: { ...SCRIPT_HDRS, referer: page, ...(cookie ? { cookie } : {}) }, timeout: 45000 });
+    const page = 'https://in.mpms.mufg.com/Investor/PublicIssues';
+    // 1) undici with a long timeout.
+    const t0 = Date.now();
+    const r = await tryGet(page, { headers: BROWSER_HDRS, timeout: 100000 });
+    if (DUMP) writeFileSync(`${DUMP_DIR}/MUFG-timing.txt`, `undici ${page} -> ${r ? r.status : 'fail'} after ${Date.now() - t0}ms\n`);
+    // 2) curl (HTTP/2, different TLS fingerprint).
+    if (DUMP) {
+      for (const [i, args] of [['h2', ['--http2']], ['h11', ['--http1.1']]]) {
+        const c = spawnSync('curl', ['-sS', '-L', '--max-time', '90', ...args, '-A', UA, '-H', 'Accept: text/html,application/xhtml+xml,*/*;q=0.8', '-H', 'Accept-Language: en-IN,en;q=0.9', '-D', '-', page], { encoding: 'utf8', maxBuffer: 20e6 });
+        writeFileSync(`${DUMP_DIR}/MUFG-curl-${i}.txt`, `exit=${c.status} ${c.stderr || ''}\n${(c.stdout || '').slice(0, 400000)}`);
       }
     }
   },
