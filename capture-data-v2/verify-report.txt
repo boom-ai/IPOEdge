@@ -3,23 +3,28 @@
 > tsx scripts/verify-captures.ts
 
 captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
-   403       368  nse-home
+   403       370  nse-home
    200       695  nse-upcoming
-   200      4623  nse-current
-   200     16310  nse-detail
-   200      2918  nse-bid-details
-   200     18318  nse-detail-2
-   200      2576  nse-bid-details-2
-   200     11209  nse-detail-3
+   200      4625  nse-current
+   200     16313  nse-detail
+   200      2921  nse-bid-details
+   200     18323  nse-detail-2
+   200      2581  nse-bid-details-2
+   200     11207  nse-detail-3
    200      1968  nse-bid-details-3
-   200    467133  nse-past-issues-equities
-   200    467133  nse-past-issues-sme
+   200    467133  nse-past-issues
+   200     12932  nse-detail-past1
+   200     13035  nse-detail-past2
+   200     10557  nse-detail-past3
+   200     10506  nse-detail-past4
+   200     10389  nse-detail-past5
+   404      3534  nse-bhavcopy-listing
    403       399  nse-quote
-   200     22084  nse-historical
+   200     22083  nse-historical
    200      3226  yahoo-chart
    200     16796  yahoo-chart-sm
    404       108  yahoo-chart-bo
-   200     24801  yahoo-chart-ipo
+   200     24829  yahoo-chart-ipo
    404      3534  nse-bhavcopy
    200    402388  nse-bhavcopy
    200    247789  nse-bhavcopy-10062022
@@ -34,20 +39,22 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    200        99  investorgain-api
    200     52352  investorgain-api-v2
    200    345010  investorgain-page
-   200    228291  ipowatch-gmp
+   200    228310  ipowatch-gmp
    200    139384  chittorgarh-dashboard
    200    155988  chittorgarh-list82
    200    243185  chittorgarh-detail1
-   200    274499  chittorgarh-detail2
-   200    331673  chittorgarh-detail3
-   200    409514  chittorgarh-detail4
-   200    368365  chittorgarh-detail5
-   200    375182  chittorgarh-detail6
+   200    275609  chittorgarh-detail2
+   200    332739  chittorgarh-detail3
+   200    409512  chittorgarh-detail4
+   200    368334  chittorgarh-detail5
+   200    375400  chittorgarh-detail6
    200    426535  chittorgarh-detail7
-   200    231066  chittorgarh-sub1
-   200    223797  chittorgarh-sub2
-   200    191696  chittorgarh-sub3
-   200    243119  chittorgarh-sub4
+   200    231098  chittorgarh-sub1
+   200    223800  chittorgarh-sub2
+   200    191622  chittorgarh-sub3
+   200    244616  chittorgarh-sub4
+   200    377165  chittorgarh-detail-old
+   200    211737  chittorgarh-sub-old
    200    458367  ch-list-cur
    200    176720  ch-list-cur-main
    200    458367  ch-list-prevmonth
@@ -63,7 +70,7 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    200     85289  ch-rep236-cur-sme
    200        38  ch-rep25-all
    200        42  ch-rep25-0
-   200    148722  chittorgarh-hist-main-2025
+   200    150219  chittorgarh-hist-main-2025
    200    149295  chittorgarh-hist-sme-2025
 
 == NSE upcoming: 2 rows
@@ -94,45 +101,73 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
    sample: InCred Holdings Limited | Veritas Finance Limited | Aditya Creative Ornaments Limited
 
 == NSE ipo-detail: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
-   subscription (inside detail): source=COMBINED total=3.99 categories=QIB:12.66 NII:1.44 BNII:1.54 SNII:1.23 RETAIL:0.4 EMPLOYEE:0.85 TOTAL:3.99
-== NSE bid-details endpoint: source=NSE total=1.65 categories=QIB:4.65 NII:1.2 BNII:1.31 SNII:0.97 RETAIL:0.23 EMPLOYEE:0.43 TOTAL:1.65
+   subscription (inside detail): source=COMBINED total=4.14 categories=QIB:12.93 NII:1.66 BNII:1.8 SNII:1.39 RETAIL:0.47 EMPLOYEE:0.87 TOTAL:4.14
+== NSE bid-details endpoint: source=NSE total=1.71 categories=QIB:4.65 NII:1.33 BNII:1.46 SNII:1.09 RETAIL:0.28 EMPLOYEE:0.44 TOTAL:1.71
 
 == NSE ipo-detail-2: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
-   subscription (inside detail): source=COMBINED total=1 categories=QIB:2.94 NII:0.5 BNII:0.65 SNII:0.21 RETAIL:0.13 TOTAL:1
-== NSE bid-details-2 endpoint: source=NSE total=0.52 categories=QIB:1.4 NII:0.39 BNII:0.51 SNII:0.15 RETAIL:0.08 TOTAL:0.52
+   subscription (inside detail): source=COMBINED total=1.03 categories=QIB:3.03 NII:0.52 BNII:0.66 SNII:0.23 RETAIL:0.13 TOTAL:1.03
+== NSE bid-details-2 endpoint: source=NSE total=0.55 categories=QIB:1.48 NII:0.4 BNII:0.53 SNII:0.16 RETAIL:0.08 TOTAL:0.55
 
 == NSE ipo-detail-3: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, symbol, registrarName, leadManagers, rhpUrl
-   subscription (inside detail): source=COMBINED total=0 categories=QIB:0 NII:0 BNII:0 SNII:0 TOTAL:0
-== NSE bid-details-3 endpoint: source=undefined total=undefined categories=undefined
+   subscription (inside detail): source=COMBINED total=undefined categories=QIB:null NII:null BNII:null SNII:null TOTAL:null
+== NSE bid-details-3 endpoint: source=NSE total=undefined categories=QIB:null NII:null BNII:null SNII:null TOTAL:null
 
-== NSE quote: {"lastPrice":null,"listingDate":null}
+== NSE quote-equity (no longer used; 403 from datacenters): <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> 
+== NSE historical (no longer used): NOT JSON ( <!DOCTYPE html> <html lang="en"> <head> <meta content="noin)
 
-== NSE historical earliest session: null
-
-== BSE issues: 0 rows
+== BSE page (SPA shell expected): 0 rows
    !! zero rows parsed
 
-== investorgain (JSON api): 0 rows
+== bse-api-public-issue.json: not JSON (<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><)
+
+== bse-api-public-issue-filter.json: not JSON (<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><)
+
+== bse-api-tracker-2025.json: not JSON (<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><)
+
+== bse-api-ipoyear.json: not JSON (<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><)
+
+== bse-api-more-company.json: not JSON (<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><)
+
+== investorgain (JSON api v1, 404 expected): 0 rows
    !! zero rows parsed
 
-== investorgain (HTML page): 40 rows
-   allotmentDate       40/40  null   0%
-   closeDate           40/40  null   0%
-   exchanges           17/40  null  57%
-   gmp                 24/40  null  40%
-   gmpAtListing        15/40  null  63%
-   gmpUpdatedAt        24/40  null  40%
-   issueSizeCr         40/40  null   0%
-   listingDate         40/40  null   0%
-   listingPrice        15/40  null  63%
-   lotSize             38/40  null   5%
-   openDate            40/40  null   0%
-   priceBandHigh       38/40  null   5%
-   priceBandLow         0/40  null 100%
-   subscription        31/40  null  22%
-   symbol               0/40  null 100%
-   type                40/40  null   0%
-   sample: NDR InvIT Trust InvIT | Anjali Labtech | Appl Containers
+== investorgain (JSON api v2): 39 rows
+   allotmentDate       38/39  null   3%
+   closeDate           38/39  null   3%
+   exchanges           17/39  null  56%
+   gmp                 24/39  null  38%
+   gmpAtListing        14/39  null  64%
+   gmpUpdatedAt        24/39  null  38%
+   issueSizeCr         38/39  null   3%
+   listingDate         38/39  null   3%
+   listingPrice        14/39  null  64%
+   lotSize             37/39  null   5%
+   openDate            38/39  null   3%
+   priceBandHigh       37/39  null   5%
+   priceBandLow         0/39  null 100%
+   subscription        30/39  null  23%
+   symbol               0/39  null 100%
+   type                39/39  null   0%
+   sample: Hotel Polo Towers | Anjali Labtech | Appl Containers
+
+== investorgain (HTML page): 39 rows
+   allotmentDate       39/39  null   0%
+   closeDate           39/39  null   0%
+   exchanges           17/39  null  56%
+   gmp                 24/39  null  38%
+   gmpAtListing        15/39  null  62%
+   gmpUpdatedAt        24/39  null  38%
+   issueSizeCr         39/39  null   0%
+   listingDate         39/39  null   0%
+   listingPrice        15/39  null  62%
+   lotSize             38/39  null   3%
+   openDate            39/39  null   0%
+   priceBandHigh       38/39  null   3%
+   priceBandLow         0/39  null 100%
+   subscription        31/39  null  21%
+   symbol               0/39  null 100%
+   type                39/39  null   0%
+   sample: Anjali Labtech | Appl Containers | Sillverton Industries
 
 == ipowatch: 30 rows
    closeDate           20/30  null  33%
@@ -154,10 +189,81 @@ captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
 
 == chittorgarh-list82.html: 17 IPO links (e.g. Svatantra Microfin -> https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/)
 
-== chittorgarh detail 1: 15 fields; MISSING: openDate, closeDate, priceBandHigh, lotSize, lots, rhpUrl
+== chittorgarh-detail-old.html: 29 fields; not found: none
 
-== chittorgarh detail 2: 22 fields; MISSING: priceBandHigh, lotSize, lots, rhpUrl
+== chittorgarh-detail1.html: 15 fields; not found: openDate, closeDate, priceBandHigh, lotSize, lots, rhpUrl, anchor, symbol
 
-== chittorgarh detail 3: 28 fields; MISSING: none
+== chittorgarh-detail2.html: 22 fields; not found: priceBandHigh, lotSize, lots, rhpUrl, anchor, symbol
 
-2 problem(s) found
+== chittorgarh-detail3.html: 28 fields; not found: anchor, symbol
+
+== chittorgarh-detail4.html: 29 fields; not found: symbol
+
+== chittorgarh-detail5.html: 28 fields; not found: promoters, symbol
+
+== chittorgarh-detail6.html: 28 fields; not found: symbol
+
+== chittorgarh-detail7.html: 28 fields; not found: promoters
+
+== chittorgarh detail pages (aggregate null ratios; DRHP-stage pages legitimately lack band/dates/lots): 8 rows
+   about                8/8  null   0%
+   allotmentDate        7/8  null  13%
+   anchor               5/8  null  38%
+   closeDate            7/8  null  13%
+   creditDate           7/8  null  13%
+   drhpUrl              2/8  null  75%
+   exchanges            8/8  null   0%
+   faceValue            7/8  null  13%
+   financials           8/8  null   0%
+   freshIssueCr         8/8  null   0%
+   gmp                  0/8  null 100%
+   issueSizeCr          7/8  null  13%
+   kpis                 8/8  null   0%
+   leadManagers         8/8  null   0%
+   listingDate          7/8  null  13%
+   logoUrl              8/8  null   0%
+   lotSize              6/8  null  25%
+   lots                 6/8  null  25%
+   marketCapCr          6/8  null  25%
+   objectsOfIssue       8/8  null   0%
+   ofsCr                4/8  null  50%
+   openDate             7/8  null  13%
+   priceBandHigh        6/8  null  25%
+   priceBandLow         6/8  null  25%
+   promoters            6/8  null  25%
+   refundDate           7/8  null  13%
+   registrarName        8/8  null   0%
+   reservation          8/8  null   0%
+   rhpUrl               6/8  null  25%
+   symbol               2/8  null  75%
+   type                 8/8  null   0%
+   website              8/8  null   0%
+   sample: chittorgarh-detail-old.html | chittorgarh-detail1.html | chittorgarh-detail2.html
+
+== chittorgarh-sub-old.html: total=3.42 categories=QIB_EX_ANCHOR:null ANCHOR:null QIB:null BNII:null SNII:null NII:null RETAIL:null TOTAL:3.42/apps249303 byDay=0 updatedAt=null
+
+== chittorgarh-sub1.html: total=3.26 categories=ANCHOR:1 QIB_EX_ANCHOR:10.13 NII:1.08 BNII:1.12 SNII:1 RETAIL:0.37 EMPLOYEE:0.87 TOTAL:3.26 byDay=3 updatedAt=2026-12-11T09:48:11Z
+
+== chittorgarh-sub2.html: total=0.52 categories=ANCHOR:1 QIB_EX_ANCHOR:1.48 NII:0.23 BNII:0.3 SNII:0.09 RETAIL:0.1 TOTAL:0.52 byDay=3 updatedAt=2026-12-11T07:14:28Z
+
+== chittorgarh-sub3.html: total=0.82 categories=ANCHOR:1 QIB_EX_ANCHOR:2.15 NII:1.01 BNII:1.3 SNII:0.44 TOTAL:0.82 byDay=3 updatedAt=2026-12-11T07:09:59Z
+
+== chittorgarh-sub4.html: total=2.37 categories=QIB_EX_ANCHOR:1.97/apps26 ANCHOR:1.06/apps25 QIB:1.43/apps51 BNII:5.51/apps2847 SNII:4.8/apps6158 NII:5.27/apps9005 RETAIL:5.18/apps158735 EMPLOYEE:1.4/apps101 TOTAL:2.37/apps167892 byDay=0 updatedAt=null
+
+== chittorgarh report 236 (MAINBOARD, current year): 119 rows -> 119 listed; filled symbol: 114/119  listingDate: 119/119  issuePrice: 116/119  issueSizeCr: 119/119  listingClose: 116/119  currentPrice: 116/119  currentGainPercent: 116/119
+
+== chittorgarh report 236 (SME, current year): 198 rows -> 198 listed; filled symbol: 70/198  listingDate: 198/198  issuePrice: 198/198  issueSizeCr: 198/198  listingClose: 198/198  currentPrice: 198/198  currentGainPercent: 198/198
+
+== nse-bhavcopy-10062022.csv: 7 symbols with EQ/SM/BE rows; sample 20MICRONS/EQ o=76.8 c=77, 21STCENMGM/EQ o=21.5 c=21.4
+
+== nse-bhavcopy-15092020.csv: 11 symbols with EQ/SM/BE rows; sample 20MICRONS/EQ o=29.65 c=29.3, 21STCENMGM/EQ o=10.25 c=10.1
+
+== nse-bhavcopy-listing.csv: 0 symbols with EQ/SM/BE rows; sample 
+
+== nse-bhavcopy.csv: 9 symbols with EQ/SM/BE rows; sample RELIANCE/EQ o=1320.6 c=1278.8, AAKAAR/SM o=61.65 c=61.65
+== yahoo-chart-bo.json: no chart result
+== yahoo-chart-ipo.json: GKSL.NS 235 sessions
+== yahoo-chart-sm.json: AATMAJ.NS 181 sessions
+== yahoo-chart.json: RELIANCE.NS 22 sessions
+
+3 problem(s) found
