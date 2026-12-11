@@ -1,0 +1,7 @@
+GET https://ipo.alankit.com/Query/companylist
+req-body: -
+status: 200
+resp-headers: {"cache-control":"private","content-length":"84","content-security-policy":"frame-ancestors 'self'","content-type":"application/json; charset=utf-8","date":"Fri, 11 Dec 2026 09:46:01 GMT","server":"Microsoft-IIS/8.5","x-aspnetmvc-version":"5.2","x-frame-options":"SAMEORIGIN"}
+length: 84
+-----
+[{"CompanyCode":"COMP112","CompanyName":"PAISALO DIGITAL LIMITED","Category":"NCD"}]

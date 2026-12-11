@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-11T09:46:49.680Z",
+  "at": "2026-12-11T09:51:08.882Z",
   "pan": null,
   "rows": [
     {
       "registrar": "KFINTECH",
-      "list": "PASS",
-      "issues": 4,
+      "list": "FAIL",
+      "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: issue list literal not found in bundle"
     },
     {
       "registrar": "MUFG",
@@ -18,10 +18,10 @@
     },
     {
       "registrar": "BIGSHARE",
-      "list": "PASS",
-      "issues": 3,
+      "list": "FAIL",
+      "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: ddlCompany not found on any mirror"
     },
     {
       "registrar": "MAASHITLA",
@@ -42,7 +42,7 @@
       "list": "FAIL",
       "issues": 0,
       "check": "-",
-      "note": "list: no options (HTTP 200)"
+      "note": "list: HTTP 403"
     },
     {
       "registrar": "INTEGRATED",
@@ -74,10 +74,10 @@
     },
     {
       "registrar": "MAHESHWARI",
-      "list": "PASS",
-      "issues": 1,
+      "list": "FAIL",
+      "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "registrar": "CIL",

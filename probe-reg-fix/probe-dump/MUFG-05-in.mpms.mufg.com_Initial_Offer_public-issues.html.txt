@@ -1,6 +1,0 @@
-GET https://in.mpms.mufg.com/Initial_Offer/public-issues.html
-req-body: -
-status: 404
-resp-headers: {"access-control-allow-credentials":"true","access-control-allow-headers":"Origin, X-Requested-With, Content-Type, Accept","access-control-allow-methods":"GET,POST","alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"0","content-security-policy":"nosniff","date":"Fri, 11 Dec 2026 09:46:00 GMT","expires":"Fri, 11 Dec 2026 09:46:00 GMT","feature-policy":"vibrate 'self'; usermedia *; sync-xhr 'self'","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server-timing":"cdn-cache; desc=MISS, edge; dur=469, origin; dur=155, ak_p; desc=\"1796982359904_389380947_2887915295_62413_10774_11_11_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","x-content-type-options":"nosniff","x-frame-options":"DENY","x-xss-protection":"1; mode=block"}
-length: 0
------

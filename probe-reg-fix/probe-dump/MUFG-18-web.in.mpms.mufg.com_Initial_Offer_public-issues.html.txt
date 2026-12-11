@@ -1,7 +1,0 @@
-GET https://web.in.mpms.mufg.com/Initial_Offer/public-issues.html
-req-body: -
-status: 404
-resp-headers: {"access-control-allow-credentials":"no-cache, no-store, must-revalidate","access-control-allow-headers":"GET,POST","access-control-allow-methods":"true","alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"103","content-security-policy":"frame-ancestors 'self';","content-type":"text/html","date":"Fri, 11 Dec 2026 09:46:06 GMT","etag":"vibrate 'self'; usermedia *; sync-xhr 'self'","expires":"Fri, 11 Dec 2026 09:46:06 GMT","feature-policy":": Origin, X-Requested-With, Content-Type, Accept","permissions-policy":"LinkIntime","pragma":"no-cache","referrer-policy":": no-referrer","server-timing":"edge; dur=12, origin; dur=1643, cdn-cache; desc=MISS, ak_p; desc=\"1796982364674_388125521_40153102_165513_31142_6_49_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","x-content-type-options":"nosniff","x-frame-options":"sameorigin","x-xss-protection":"1; mode=block"}
-length: 103
------
-The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.
