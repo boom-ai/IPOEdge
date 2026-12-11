@@ -194,9 +194,10 @@ export const historyYears = (now: Date): number[] => {
   for (let y = HISTORY_FIRST_YEAR; y <= currentYear(now); y++) out.push(y);
   return out;
 };
-export async function readDocs(kv: KVNamespace, now: Date): Promise<Map<number, HistDoc>> {
+export async function readDocs(kv: KVNamespace, now: Date, onlyYear?: number): Promise<Map<number, HistDoc>> {
   const m = new Map<number, HistDoc>();
-  for (const y of historyYears(now)) { const d = await store.readHistory(kv, y); if (d) m.set(y, d); }
+  for (const y of historyYears(now)) {
+    if (onlyYear && y !== onlyYear) continue; const d = await store.readHistory(kv, y); if (d) m.set(y, d); }
   return m;
 }
 

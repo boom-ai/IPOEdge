@@ -82,7 +82,7 @@ export async function handleRequest(req: Request, env: Env, deps?: Partial<Refre
       const year = yp ? Number(yp) : undefined;
       if (yp && (!Number.isInteger(year) || year! < 2000 || year! > 2100)) return err("invalid year", 400);
       if (tp && !TYPES.includes(tp.toUpperCase() as IpoType)) return err(`invalid type; one of ${TYPES.join(",")}`, 400);
-      const docs = await readDocs(env.IPO_KV, now);
+      const docs = await readDocs(env.IPO_KV, now, year);
       return json(historyView(docs, now, { year, type: tp ? (tp.toUpperCase() as IpoType) : undefined, q: url.searchParams.get("q") ?? undefined }), 200, "public, max-age=300");
     }
     return err("not found", 404);

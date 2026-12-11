@@ -43,8 +43,8 @@ function dumpReq(url, method, reqBody, status, headers, text) {
     const n = String(++dumpSeq).padStart(2, '0');
     const slug = url.replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 70);
     const hdrs = {}; headers.forEach((v, k) => { if (k !== 'set-cookie') hdrs[k] = v; });
-    const meta = `${method} ${url}\nreq-body: ${reqBody ? String(reqBody).slice(0, 300) : '-'}\nstatus: ${status}\nresp-headers: ${JSON.stringify(hdrs)}\nlength: ${text.length}\n-----\n`;
-    writeFileSync(`${DUMP_DIR}/${dumpCode}-${n}-${slug}.txt`, meta + text.slice(0, 1500000));
+    const meta = `${method} ${url}\nreq-body: ${reqBody ? redact(String(reqBody).slice(0, 300)) : '-'}\nstatus: ${status}\nresp-headers: ${JSON.stringify(hdrs)}\nlength: ${text.length}\n-----\n`;
+    writeFileSync(`${DUMP_DIR}/${dumpCode}-${n}-${slug}.txt`, redact(meta + text.slice(0, 1500000)));
   } catch { /* ignore */ }
 }
 

@@ -422,8 +422,10 @@ private fun SubscriptionCard(summary: IpoSummary, extras: IpoExtras, onOpenFull:
     SectionCard("Subscription", trailing = updated?.let { "as of ${Fmt.dateTimeIst(it)}" }) {
         val total = sub?.total ?: summary.subscriptionTotal
         TextButton(onClick = onOpenFull) { Text("Full subscription breakdown") }
+        val cats = sub?.categories.orEmpty()
+        val qibExAnchor = cats.any { it.category == "QIB_EX_ANCHOR" } && cats.none { it.category == "QIB" }
         val categories = listOf(
-            "QIB" to sub?.qib,
+            (if (qibExAnchor) "QIB (ex-anchor)" else "QIB") to sub?.qib,
             "NII (HNI)" to sub?.nii,
             "bNII (above ₹10L)" to sub?.bnii,
             "sNII (₹2–10L)" to sub?.snii,

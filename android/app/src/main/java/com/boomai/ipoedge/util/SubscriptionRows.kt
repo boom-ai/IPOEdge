@@ -48,7 +48,10 @@ object SubscriptionRows {
         val out = ArrayList<CategoryRow>()
         for ((key, label) in ORDER) {
             var c = byKey[key]
-            val times = c?.times ?: scalar(sub, key) ?: if (key == "TOTAL") summaryTotal else null
+            // The scalar `qib` follows the exchange convention (non-anchor portion). When the Worker labels that
+            // row QIB_EX_ANCHOR, it must not be repeated as a plain "QIB" row.
+            val scalarOk = !(key == "QIB" && c == null && byKey.containsKey("QIB_EX_ANCHOR"))
+            val times = c?.times ?: (if (scalarOk) scalar(sub, key) else null) ?: if (key == "TOTAL") summaryTotal else null
             c = (c ?: SubscriptionCategory(category = key)).let { if (it.times == null && times != null) it.copy(times = times) else it }
             if (hasData(c)) out.add(CategoryRow(key, label, c))
         }

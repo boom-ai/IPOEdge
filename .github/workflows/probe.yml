@@ -45,10 +45,15 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROBE_PAN: ${{ secrets.PROBE_PAN }}
         run: |
           mkdir -p probe-pub
           cp probe-output.txt probe-pub/ 2>/dev/null || true
           cp probe-exit.txt probe-pub/ 2>/dev/null || true
           cp probe-results.json probe-pub/ 2>/dev/null || true
           cp -r probe-dump probe-pub/ 2>/dev/null || true
+          # Safety net: never publish if the raw PAN appears anywhere in the results.
+          if [ -n "${PROBE_PAN:-}" ] && grep -rIlF -- "$PROBE_PAN" probe-pub >/dev/null 2>&1; then
+            echo "::error::PAN found in probe results; refusing to publish"; exit 1
+          fi
           .github/scripts/publish-results.sh probe-pub "probe-${GITHUB_REF_NAME//\//-}"

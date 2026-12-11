@@ -130,6 +130,14 @@ class V2LogicTest {
         assertTrue(SubscriptionRows.rows(null).isEmpty())
     }
 
+    @Test fun qibExAnchorIsNotDuplicatedAsPlainQib() {
+        val s = Subscription(
+            total = 5.0, qib = 10.0,
+            categories = listOf(SubscriptionCategory(category = "QIB_EX_ANCHOR", times = 10.0)),
+        )
+        assertEquals(listOf("QIB_EX_ANCHOR", "TOTAL"), SubscriptionRows.rows(s).map { it.key })
+    }
+
     @Test fun totalFallsBackToSummaryOnly() {
         val keys = SubscriptionRows.rows(Subscription(), summaryTotal = 2.0).map { it.key }
         assertEquals(listOf("TOTAL"), keys)
