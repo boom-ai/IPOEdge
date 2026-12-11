@@ -33,6 +33,20 @@ export function parseCrore(s: unknown): number | null {
   return m ? Number(m[1]) : null;
 }
 
+/**
+ * "37,45,000 shares\n(agg. up to ₹306.72 Cr)" / "₹925.00 Cr" -> crore amount. Placeholders ("₹[.] Cr") and plain share counts -> null.
+ * The amount must be explicitly in crore; a bare share count is never turned into money here.
+ */
+export function parseAggCrore(s: unknown): number | null {
+  if (typeof s !== "string") return null;
+  const t = s.replace(/,/g, "");
+  const agg = t.match(/agg(?:regating|\.)?\s*(?:up\s*to\s*)?₹?\s*(\d+(?:\.\d+)?)\s*(?:cr\b|crore)/i);
+  if (agg) return Number(agg[1]);
+  if (/shares?/i.test(t)) return null;
+  const m = t.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:cr\b|crore)/i);
+  return m ? Number(m[1]) : null;
+}
+
 export function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }

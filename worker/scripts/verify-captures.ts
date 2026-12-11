@@ -47,15 +47,18 @@ const run = (label: string, file: string, fn: (text: string) => SourceRecord[]) 
 
 run("NSE upcoming", "nse-upcoming.json", (t) => parseNseIssueList(jsonOf(t), now, T));
 run("NSE current", "nse-current.json", (t) => parseNseIssueList(jsonOf(t), now, T));
-const detail = read("nse-detail.json");
-if (detail) {
-  const f = parseNseDetail(jsonOf(detail), now, T);
-  line(`\n== NSE ipo-detail: fields found = ${Object.keys(f).join(", ") || "NONE"}`);
-  if (!Object.keys(f).length) problems++;
-  line(`   bid details (inside detail): ${JSON.stringify(parseNseBidDetails(jsonOf(detail), T))}`);
+for (const sfx of ["", "-2", "-3"]) {
+  const detail = read(`nse-detail${sfx}.json`);
+  if (detail) {
+    const f = parseNseDetail(jsonOf(detail), now, T);
+    line(`\n== NSE ipo-detail${sfx}: fields found = ${Object.keys(f).join(", ") || "NONE"}`);
+    if (!Object.keys(f).length) problems++;
+    const sub = parseNseBidDetails(jsonOf(detail), T);
+    line(`   subscription (inside detail): source=${sub?.source} total=${sub?.total} categories=${sub?.categories?.map((c) => `${c.category}:${c.times}`).join(" ")}`);
+  }
+  const bid = read(`nse-bid-details${sfx}.json`);
+  if (bid) { const sub = parseNseBidDetails(jsonOf(bid), T); line(`== NSE bid-details${sfx} endpoint: source=${sub?.source} total=${sub?.total} categories=${sub?.categories?.map((c) => `${c.category}:${c.times}`).join(" ")}`); }
 }
-const bid = read("nse-bid-details.json");
-if (bid) line(`\n== NSE bid-details endpoint: ${JSON.stringify(parseNseBidDetails(jsonOf(bid), T))}`);
 const quote = read("nse-quote.json");
 if (quote) line(`\n== NSE quote: ${JSON.stringify(parseQuote(jsonOf(quote)))}`);
 const hist = read("nse-historical.json");

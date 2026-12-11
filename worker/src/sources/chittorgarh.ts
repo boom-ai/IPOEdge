@@ -3,7 +3,7 @@ import type { Exchange, FinancialRow, Fields, Kpis, LotRow, ReservationRow, Sour
 import { BudgetExceeded, getText, type SourceCtx } from "../util/http";
 import { absUrl, attr, parseTables, stripTags, type Row } from "../util/html";
 import { parseDate, parseDateRange } from "../util/dates";
-import { parseCrore, parseNumber, parsePriceBand } from "../util/num";
+import { parseAggCrore, parseCrore, parseNumber, parsePriceBand } from "../util/num";
 import { cleanDisplayName, namesMatch } from "../util/names";
 
 const BASE = "https://www.chittorgarh.com";
@@ -36,7 +36,10 @@ export function parseChittorgarhList(html: string): Discovered[] {
 const labelMap = (tables: Row[][]): Map<string, string> => {
   const map = new Map<string, string>();
   for (const rows of tables) for (const r of rows) {
-    if (r.length === 2 && r[0].text && r[1].text) map.set(r[0].text.toLowerCase().replace(/[:\s]+$/g, ""), r[1].text);
+    if (r.length === 2 && r[0].text && r[1].text) {
+      const k = r[0].text.toLowerCase().replace(/[:\s]+$/g, "");
+      if (!map.has(k)) map.set(k, r[1].text);
+    }
   }
   return map;
 };
@@ -44,6 +47,20 @@ const lv = (m: Map<string, string>, ...res: RegExp[]) => {
   for (const re of res) for (const [k, v] of m) if (re.test(k)) return v;
   return null;
 };
+
+/** Split the page into <h2> sections: [{ title, html }]. Real pages use <h2 class="section-title">Title</h2>. */
+export function h2Sections(html: string): { title: string; html: string }[] {
+  const out: { title: string; html: string }[] = [];
+  const re = /<h2\b[^>]*>([\s\S]*?)<\/h2>/gi;
+  const hits = [...html.matchAll(re)];
+  hits.forEach((m, i) => {
+    const start = (m.index ?? 0) + m[0].length;
+    const end = i + 1 < hits.length ? hits[i + 1].index ?? html.length : html.length;
+    out.push({ title: stripTags(m[1]), html: html.slice(start, end) });
+  });
+  return out;
+}
+const sectionOf = (secs: { title: string; html: string }[], re: RegExp) => secs.find((x) => re.test(x.title))?.html ?? null;
 
 function parseLots(tables: Row[][]): LotRow[] {
   const lots: LotRow[] = [];
@@ -69,7 +86,7 @@ function parseReservation(tables: Row[][]): ReservationRow[] {
   const out: ReservationRow[] = [];
   for (const rows of tables) {
     const head = rows[0]?.map((c) => c.text.toLowerCase()).join("|") ?? "";
-    if (!/investor category|shares offered/.test(head)) continue;
+    if (!/investor category/.test(head)) continue;
     for (const r of rows.slice(1)) {
       if (r.length < 2) continue;
       const pct = r[1].text.match(/(\d+(?:\.\d+)?)\s*%/);
@@ -86,7 +103,7 @@ function parseFinancials(tables: Row[][]): FinancialRow[] {
   for (const rows of tables) {
     const head = rows[0]?.map((c) => c.text.toLowerCase()) ?? [];
     if (!head[0]?.includes("period ended") || head.length < 2) continue;
-    const periods = rows[0].slice(1).map((c) => c.text);
+    const periods = rows[0].slice(1).map((c) => c.text).filter(Boolean);
     const byLabel = (re: RegExp) => rows.find((r) => re.test(r[0].text));
     const get = (re: RegExp, i: number): number | null => {
       const row = byLabel(re);
@@ -104,42 +121,95 @@ function parseFinancials(tables: Row[][]): FinancialRow[] {
   return [];
 }
 
-function parseKpis(m: Map<string, string>): Partial<Kpis> {
+/** First (latest-period) value of each row of a table whose header starts with `head`. */
+function firstValues(tables: Row[][], head: RegExp): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const rows of tables) {
+    if (!rows[0] || !head.test(rows[0][0]?.text ?? "")) continue;
+    for (const r of rows.slice(1)) if (r.length >= 2 && r[0].text) { const v = r.slice(1).map((c) => c.text).find((t) => /\d/.test(t)); if (v) m.set(r[0].text.toLowerCase(), v); }
+  }
+  return m;
+}
+
+function parseKpis(tables: Row[][]): Partial<Kpis> {
   const k: Partial<Kpis> = {};
-  const roe = lv(m, /^roe\b/); if (roe) k.roePercent = parseNumber(roe);
-  const roce = lv(m, /^roce\b/); if (roce) k.rocePercent = parseNumber(roce);
-  const de = lv(m, /debt\s*\/\s*equity|debt to equity/); if (de) k.debtToEquity = parseNumber(de);
-  const pe = lv(m, /p\/e.*post|pe.*post/); if (pe) k.pePost = parseNumber(pe);
-  const pm = lv(m, /pat\s*margin/); if (pm) k.patMarginPercent = parseNumber(pm);
+  const kp = firstValues(tables, /^kpi$/i);
+  const val = firstValues(tables, /^valuation metric/i);
+  const g = (m: Map<string, string>, re: RegExp) => { for (const [key, v] of m) if (re.test(key)) return parseNumber(v); return null; };
+  const roe = g(kp, /^roe\b/); if (roe !== null) k.roePercent = roe;
+  const roce = g(kp, /^roce\b/); if (roce !== null) k.rocePercent = roce;
+  const de = g(kp, /debt\s*\/\s*equity|debt to equity/); if (de !== null) k.debtToEquity = de;
+  const pm = g(kp, /pat\s*margin/); if (pm !== null) k.patMarginPercent = pm;
+  // Valuation table: "P/E (x) | <pre IPO> | <post IPO>" -> post-IPO is the last number.
+  for (const rows of tables) {
+    if (!/^valuation metric/i.test(rows[0]?.[0]?.text ?? "")) continue;
+    const pe = rows.find((r) => /^p\/e/i.test(r[0].text));
+    if (pe && pe.length >= 3) { const post = parseNumber(pe[pe.length - 1].text); if (post !== null) k.pePost = post; }
+  }
+  void val;
   return k;
 }
 
-function listAfterHeading(html: string, headingRe: RegExp): string[] {
-  const m = html.match(new RegExp(`<h[1-6][^>]*>[^<]*${headingRe.source}[^<]*<\\/h[1-6]>([\\s\\S]{0,4000}?)(?=<h[1-6]|<table)`, "i"));
-  if (!m) return [];
-  const items = [...m[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((x) => stripTags(x[1])).filter(Boolean);
-  return items;
+const listItems = (html: string | null): string[] => (html ? [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((x) => stripTags(x[1])).filter(Boolean) : []);
+
+/** The business description: leading prose blocks of #ipoSummary (bullet lists and "strengths" headings excluded). */
+function parseAbout(html: string): string | null {
+  const i = html.search(/id="ipoSummary"/i);
+  if (i < 0) return null;
+  let seg = html.slice(i);
+  const end = seg.search(/<div[^>]*float-end|id="anchorReadText"/i);
+  if (end > 0) seg = seg.slice(0, end);
+  seg = seg.replace(/^[^>]*>/, "").replace(/<ul[\s\S]*?<\/ul>/gi, "<hr>").replace(/<ol[\s\S]*?<\/ol>/gi, "<hr>");
+  const blocks = seg.split(/<hr>|<\/div>|<\/p>/i).map((b) => stripTags(b)).filter((b) => b.length > 40 && !/:$/.test(b));   // blocks ending in ":" introduce a bullet list we dropped
+  const picked: string[] = [];
+  let len = 0;
+  for (const b of blocks) { if (len + b.length > 1500 && picked.length) break; picked.push(b); len += b.length; }
+  return picked.length ? picked.join("\n\n") : null;
 }
 
-/** Parse one chittorgarh IPO page (labels observed in the real page: IPO Date, Listing Date, Face Value, Price Band, Lot Size, ...). */
+/** "Company Promoters: A, B and C." -> ["A","B","C"] */
+function parsePromoters(html: string): string[] {
+  const m = html.match(/<b>\s*Company Promoters:?\s*<\/b>([\s\S]*?)<\/p>/i);
+  if (!m) return [];
+  const t = stripTags(m[1]).replace(/\.\s*$/, "");
+  return t.split(/\s*,\s*|\s+and\s+/i).map((x) => x.trim()).filter(Boolean);
+}
+
+/** IPO Timetable list items: <li><span>IPO Open</span><span class="text-end">Thu, Dec 17, 2026</span></li> */
+function parseTimetable(sectionHtml: string | null, now: Date): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  if (!sectionHtml) return out;
+  for (const li of sectionHtml.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
+    const spans = [...li[1].matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/gi)].map((x) => stripTags(x[1]));
+    // spans nest (keyword-popup wrapper); label = first non-empty, value = last
+    const label = spans.find((x) => x) ?? "";
+    const value = spans[spans.length - 1];
+    if (label && value && value !== label) out[label.toLowerCase()] = parseDate(value, now);
+  }
+  return out;
+}
+
+/** Parse one chittorgarh IPO page (server-rendered Next.js HTML; structure verified against real captures, see test/fixtures/real). */
 export function parseChittorgarhDetail(html: string, pageUrl: string, now: Date): Fields {
   const tables = parseTables(html);
   const m = labelMap(tables);
+  const secs = h2Sections(html);
   const f: Fields = {};
 
   const [open, close] = parseDateRange(lv(m, /^ipo date|^issue date|^ipo open/), now);
-  f.openDate = open; f.closeDate = close;
-  f.listingDate = parseDate(lv(m, /^listing date|tentative listing/), now);
-  f.allotmentDate = parseDate(lv(m, /basis of allotment|tentative allotment/), now);
-  f.refundDate = parseDate(lv(m, /initiation of refunds/), now);
-  f.creditDate = parseDate(lv(m, /credit of shares/), now);
+  const tt = parseTimetable(sectionOf(secs, /timetable/i), now);
+  f.openDate = open ?? tt["ipo open"] ?? null; f.closeDate = close ?? tt["ipo close"] ?? null;
+  f.listingDate = tt["listing"] ?? parseDate(lv(m, /^listing date|tentative listing/), now);
+  f.allotmentDate = tt["allotment"] ?? parseDate(lv(m, /basis of allotment|tentative allotment/), now);
+  f.refundDate = tt["refund"] ?? parseDate(lv(m, /initiation of refunds/), now);
+  f.creditDate = tt["credit of shares"] ?? parseDate(lv(m, /credit of shares/), now);
   f.faceValue = parseNumber(lv(m, /^face value/));
   const band = parsePriceBand(lv(m, /^price band|^issue price/));
   f.priceBandLow = band.low; f.priceBandHigh = band.high;
   const lot = lv(m, /^lot size/);
   f.lotSize = lot ? parseNumber(lot) : null;
   const listAt = (lv(m, /^listing at/) ?? "").toUpperCase();
-  const sme = /SME|EMERGE/.test(listAt);
+  const sme = /SME|EMERGE/.test(listAt) || /\bSME IPO\b/i.test(stripTags(html.match(/What is the [^?]*\?<\/[^>]+>[\s\S]{0,400}/i)?.[0] ?? ""));
   if (listAt) {
     const ex: Exchange[] = [];
     if (/BSE/.test(listAt)) ex.push(sme ? "BSE_SME" : "BSE");
@@ -147,46 +217,55 @@ export function parseChittorgarhDetail(html: string, pageUrl: string, now: Date)
     if (ex.length) f.exchanges = ex;
     f.type = sme ? "SME" : "MAINBOARD";
   }
-  f.issueSizeCr = parseCrore(lv(m, /^total issue size/));
-  f.freshIssueCr = parseCrore(lv(m, /^fresh issue/));
-  f.ofsCr = parseCrore(lv(m, /^offer for sale/));
-  f.marketCapCr = parseCrore(lv(m, /market cap/));
+  f.issueSizeCr = parseAggCrore(lv(m, /^total issue size/)) ?? parseAggCrore(lv(m, /^issue size/));
+  f.freshIssueCr = parseAggCrore(lv(m, /^fresh issue/));
+  f.ofsCr = parseAggCrore(lv(m, /^offer for sale/));
+  // header stat card: "Market Cap*  ₹1,225.11 Cr* on Upper Price"
+  const mc = html.match(/Market Cap(?:<sup>\*<\/sup>|\*)?<\/p>\s*<div[^>]*>\s*<span>([^<]*)/i);
+  f.marketCapCr = parseCrore(mc?.[1] ?? null) ?? parseCrore(lv(m, /market cap/));
 
-  // registrar: "Registrar" heading followed by name, or a 2-col label row
-  const regRow = lv(m, /^registrar/);
-  if (regRow) f.registrarName = regRow;
-  else {
-    const rm = html.match(/Registrar[\s\S]{0,300}?<(?:strong|b|a)[^>]*>([^<]{3,80})<\/(?:strong|b|a)>/i);
-    if (rm) f.registrarName = stripTags(rm[1]);
-  }
+  // registrar
+  const reg = html.match(/class="registrar-name"[^>]*>([^<]{3,120})</i) ?? html.match(/<a[^>]*class="[^"]*registrar-name[^"]*"[^>]*>([^<]{3,120})</i);
+  if (reg) f.registrarName = stripTags(reg[1]);
+  else { const r2 = lv(m, /^registrar/); if (r2) f.registrarName = r2; }
 
-  // logo: image under /images/ipo/ (or whose alt mentions the company)
-  for (const t of html.matchAll(/<img\b[^>]*>/gi)) {
+  // logo: og:image (the per-IPO logo under /images/ipo/), else the page <img> carrying the IPO logo
+  const og = html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i)?.[1];
+  if (og && /\/images\/ipo\/.+-logo/i.test(og)) f.logoUrl = absUrl(og, BASE);
+  else for (const t of html.matchAll(/<img\b[^>]*>/gi)) {
     const src = attr(t[0], "src") ?? attr(t[0], "data-src");
-    if (src && /\/images\/ipo\/[^"']+\.(png|jpe?g|webp|svg)/i.test(src)) { f.logoUrl = absUrl(src, BASE); break; }
+    if (src && /\/images\/ipo\/[^"']+-logo\.(png|jpe?g|webp|svg)/i.test(src) && !/prostocks|small/i.test(src)) { f.logoUrl = absUrl(src, BASE); break; }
   }
 
   f.lots = parseLots(tables);
   f.reservation = parseReservation(tables);
   f.financials = parseFinancials(tables);
-  f.kpis = parseKpis(labelMap(tables));
-  f.leadManagers = listAfterHeading(html, /lead manager/);
-  f.objectsOfIssue = listAfterHeading(html, /objects? of the (?:issue|offer)/);
-  f.promoters = listAfterHeading(html, /promoters?\b/);
+  f.kpis = parseKpis(tables);
+  f.leadManagers = listItems(sectionOf(secs, /lead manager/i)?.match(/<ol\b[\s\S]*?<\/ol>/i)?.[0] ?? null);
+  const obj = sectionOf(secs, /objects? of the (?:issue|offer)/i);
+  if (obj) {
+    const objRows = parseTables(obj).flatMap((t) => t.slice(1)).filter((r) => r.length >= 2 && /^\d+$/.test(r[0].text)).map((r) => r[1].text).filter(Boolean);
+    f.objectsOfIssue = objRows;
+  }
+  f.promoters = parsePromoters(html);
+  const about = parseAbout(html);
+  if (about) f.about = about;
 
-  const about = html.match(/<h[1-6][^>]*>\s*About[^<]*<\/h[1-6]>\s*<p[^>]*>([\s\S]*?)<\/p>/i);
-  if (about) f.about = stripTags(about[1]);
+  // company website: the "Visit Website" link inside the Contact Details card
+  const contact = sectionOf(secs, /contact details/i);
+  const web = contact?.match(/<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*class="[^"]*registrar-website|<a\b[^>]*class="[^"]*registrar-website[^"]*"[^>]*href\s*=\s*["']([^"']+)["']/i);
+  const webHref = web?.[1] ?? web?.[2];
+  if (webHref) f.website = absUrl(webHref, pageUrl);
 
   // documents
   for (const a of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     const text = stripTags(a[2]);
     if (/^rhp\b/i.test(text) && !f.rhpUrl) f.rhpUrl = absUrl(a[1], pageUrl);
     else if (/^drhp\b/i.test(text) && !f.drhpUrl) f.drhpUrl = absUrl(a[1], pageUrl);
-    else if (/^(visit\s+)?(company\s+)?website/i.test(text) && !f.website && !/chittorgarh/i.test(a[1])) f.website = absUrl(a[1], pageUrl);
   }
 
-  const anchorDate = parseDate(lv(m, /^anchor.*(date|bidding)/), now);
-  const anchorAmt = parseCrore(lv(m, /anchor.*(size|amount|portion)/));
+  const anchorDate = tt["anchor investors bidding"] ?? parseDate(lv(m, /^anchor.*(date|bidding)/), now);
+  const anchorAmt = parseAggCrore(lv(m, /anchor.*(size|amount|portion)/));
   if (anchorDate || anchorAmt !== null) f.anchor = { date: anchorDate, amountCr: anchorAmt };
 
   const out: Fields = {};
