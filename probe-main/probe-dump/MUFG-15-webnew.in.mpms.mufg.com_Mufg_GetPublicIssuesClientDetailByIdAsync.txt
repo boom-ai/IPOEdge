@@ -1,0 +1,11 @@
+POST https://webnew.in.mpms.mufg.com/Mufg/GetPublicIssuesClientDetailByIdAsync
+req-body: ClientId=1
+status: 503
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"282","content-type":"text/html","date":"Sat, 12 Dec 2026 19:58:36 GMT","expires":"Sat, 12 Dec 2026 19:58:36 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=2288, origin; dur=0, ak_p; desc=\"1797105514254_389967208_1125549086_228456_7606_1_0_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 282
+-----
+<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>
+An error occurred while processing your request.<p>
+Reference&#32;&#35;102&#46;8ea2dfad&#46;1797105516&#46;76b62f55
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;8ea2dfad&#46;1797105516&#46;76b62f55</P>
+</BODY></HTML>
