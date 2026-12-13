@@ -1,7 +1,7 @@
 GET https://www.mdpl.in/
 req-body: -
 status: 200
-resp-headers: {"cache-control":"no-store, no-cache, must-revalidate","connection":"Upgrade, Keep-Alive","content-encoding":"gzip","content-length":"16401","content-type":"text/html; charset=UTF-8","date":"Sat, 12 Dec 2026 19:59:43 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","keep-alive":"timeout=5, max=75","pragma":"no-cache","server":"Apache","upgrade":"h2c","vary":"Accept-Encoding"}
+resp-headers: {"cache-control":"no-store, no-cache, must-revalidate","connection":"Upgrade, Keep-Alive","content-encoding":"gzip","content-length":"16401","content-type":"text/html; charset=UTF-8","date":"Sun, 13 Dec 2026 19:25:18 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","keep-alive":"timeout=5, max=75","pragma":"no-cache","server":"Apache","upgrade":"h2c","vary":"Accept-Encoding"}
 length: 95129
 -----
 

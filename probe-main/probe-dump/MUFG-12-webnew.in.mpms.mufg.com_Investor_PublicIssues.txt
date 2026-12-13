@@ -1,11 +1,11 @@
 GET https://webnew.in.mpms.mufg.com/Investor/PublicIssues
 req-body: -
 status: 503
-resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"282","content-type":"text/html","date":"Sat, 12 Dec 2026 19:58:26 GMT","expires":"Sat, 12 Dec 2026 19:58:26 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=3280, origin; dur=0, ak_p; desc=\"1797105503427_389967208_1125498409_327375_10862_1_6_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"282","content-type":"text/html","date":"Sun, 13 Dec 2026 19:24:19 GMT","expires":"Sun, 13 Dec 2026 19:24:19 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=3054, origin; dur=0, ak_p; desc=\"1797189856232_399906153_1235037551_304770_11197_13_9_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
 length: 282
 -----
 <HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>
 An error occurred while processing your request.<p>
-Reference&#32;&#35;102&#46;ef1cc517&#46;1797105506&#46;5f7811a4
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;ef1cc517&#46;1797105506&#46;5f7811a4</P>
+Reference&#32;&#35;102&#46;ce543f17&#46;1797189859&#46;82cb5e58
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;ce543f17&#46;1797189859&#46;82cb5e58</P>
 </BODY></HTML>
