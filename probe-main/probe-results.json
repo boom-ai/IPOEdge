@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T19:25:24.231Z",
+  "at": "2026-12-14T21:26:58.489Z",
   "pan": null,
   "rows": [
     {
@@ -14,7 +14,7 @@
       "list": "FAIL",
       "issues": 0,
       "check": "-",
-      "note": "list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:HTTP 503"
+      "note": "list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:HTTP 403"
     },
     {
       "registrar": "BIGSHARE",

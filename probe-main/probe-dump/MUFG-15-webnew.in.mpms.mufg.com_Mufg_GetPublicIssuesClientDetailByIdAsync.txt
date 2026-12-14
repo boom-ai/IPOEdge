@@ -1,11 +1,16 @@
 POST https://webnew.in.mpms.mufg.com/Mufg/GetPublicIssuesClientDetailByIdAsync
 req-body: ClientId=1
-status: 503
-resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"280","content-type":"text/html","date":"Sun, 13 Dec 2026 19:24:29 GMT","expires":"Sun, 13 Dec 2026 19:24:29 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=2210, origin; dur=0, ak_p; desc=\"1797189867134_399906153_1235096098_220642_7775_11_0_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
-length: 280
+status: 403
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"428","content-type":"text/html","date":"Mon, 14 Dec 2026 21:26:11 GMT","expires":"Mon, 14 Dec 2026 21:26:11 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797283571272_399407111_1263217960_90_5816_7_9_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 428
 -----
-<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>
-An error occurred while processing your request.<p>
-Reference&#32;&#35;102&#46;9dc133b8&#46;1797189869&#46;2a9ba7d
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;9dc133b8&#46;1797189869&#46;2a9ba7d</P>
-</BODY></HTML>
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Mufg&#47;GetPublicIssuesClientDetailByIdAsync" on this server.<P>
+Reference&#32;&#35;18&#46;778ce17&#46;1797283571&#46;4b4b2d28
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;778ce17&#46;1797283571&#46;4b4b2d28</P>
+</BODY>
+</HTML>

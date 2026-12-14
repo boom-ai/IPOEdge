@@ -1,11 +1,16 @@
 GET https://webnew.in.mpms.mufg.com/Investor/PublicIssues
 req-body: -
-status: 503
-resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"282","content-type":"text/html","date":"Sun, 13 Dec 2026 19:24:05 GMT","expires":"Sun, 13 Dec 2026 19:24:05 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=MISS, edge; dur=8516, origin; dur=0, ak_p; desc=\"1797189837203_399906153_1234925668_849960_28655_8_31_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
-length: 282
+status: 403
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"408","content-type":"text/html","date":"Mon, 14 Dec 2026 21:26:02 GMT","expires":"Mon, 14 Dec 2026 21:26:02 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797283562671_399407111_1263177382_19_8276_7_44_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 408
 -----
-<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY>
-An error occurred while processing your request.<p>
-Reference&#32;&#35;102&#46;ce543f17&#46;1797189845&#46;82ca770a
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;102&#46;ce543f17&#46;1797189845&#46;82ca770a</P>
-</BODY></HTML>
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Investor&#47;PublicIssues" on this server.<P>
+Reference&#32;&#35;18&#46;778ce17&#46;1797283562&#46;4b4a8ea6
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;778ce17&#46;1797283562&#46;4b4a8ea6</P>
+</BODY>
+</HTML>

@@ -1,6 +1,16 @@
 POST https://webnew.in.mpms.mufg.com/Investor/GetPublicIssues
 req-body: -
-status: 404
-resp-headers: {"access-control-allow-credentials":"true","access-control-allow-headers":"Origin, X-Requested-With, Content-Type, Accept","access-control-allow-methods":"GET,POST","alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"0","content-security-policy":"nosniff","date":"Sun, 13 Dec 2026 19:24:34 GMT","expires":"Sun, 13 Dec 2026 19:24:34 GMT","permissions-policy":"geolocation=(), microphone=(), camera=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server-timing":"edge; dur=1, origin; dur=246, cdn-cache; desc=MISS, ak_p; desc=\"1797189873943_3089012172_2991659546_24656_13240_10_0_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","x-content-type-options":"nosniff","x-frame-options":"DENY","x-xss-protection":"1; mode=block"}
-length: 0
+status: 403
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"411","content-type":"text/html","date":"Mon, 14 Dec 2026 21:26:11 GMT","expires":"Mon, 14 Dec 2026 21:26:11 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797283571543_399407111_1263219211_120_7976_7_9_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 411
 -----
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Investor&#47;GetPublicIssues" on this server.<P>
+Reference&#32;&#35;18&#46;778ce17&#46;1797283571&#46;4b4b320b
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;778ce17&#46;1797283571&#46;4b4b320b</P>
+</BODY>
+</HTML>
