@@ -1,0 +1,16 @@
+HTTP/2 200 
+content-type: text/html
+content-length: 1003
+accept-ranges: bytes
+server: AmazonS3
+last-modified: Mon, 14 Dec 2026 17:28:57 GMT
+x-amz-server-side-encryption: AES256
+date: Tue, 15 Dec 2026 17:56:15 GMT
+etag: "e7faa7420152eafaab280bd13f8c2b33"
+x-cache: Error from cloudfront
+via: 1.1 bbbf5b005219c1aba4258ed2665d16aa.cloudfront.net (CloudFront)
+x-amz-cf-pop: DFW56-P3
+x-amz-cf-id: o06eS7LCyoAF6b8NHjCAzFXN1o8vGAMOQuQ-ETba4IYiGJf7SZbC0w==
+age: 78440
+
+
