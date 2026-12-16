@@ -1,0 +1,16 @@
+POST https://webnew.in.mpms.mufg.com/Mufg/GetPublicIssuesClientDetailByIdAsync
+req-body: ClientId=1
+status: 403
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"430","content-type":"text/html","date":"Wed, 16 Dec 2026 00:39:23 GMT","expires":"Wed, 16 Dec 2026 00:39:23 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797381562949_400127877_356999680_140_10633_32_38_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 430
+-----
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Mufg&#47;GetPublicIssuesClientDetailByIdAsync" on this server.<P>
+Reference&#32;&#35;18&#46;8577d917&#46;1797381562&#46;15476200
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8577d917&#46;1797381562&#46;15476200</P>
+</BODY>
+</HTML>

@@ -1,16 +1,16 @@
   [ALANKIT] list keys: CompanyCode,CompanyName,Category
-IPOEdge registrar probe  2026-12-14T21:26:58.488Z  PAN=(none)
-registrar  | list | issues | check | note                                                                                  
------------+------+--------+-------+---------------------------------------------------------------------------------------
-KFINTECH   | FAIL | 0      | -     | list: bundle URL served index.html instead of JS (CloudFront error fallback, HTTP 200)
-MUFG       | FAIL | 0      | -     | list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:HTTP 403                     
-BIGSHARE   | FAIL | 0      | -     | list: ddlCompany not found on any mirror                                              
-MAASHITLA  | PASS | 3      | -     |                                                                                       
-SKYLINE    | PASS | 36     | -     |                                                                                       
-PURVA      | FAIL | 0      | -     | list: HTTP 403                                                                        
-INTEGRATED | PASS | 7      | -     |                                                                                       
-CAMEO      | PASS | 26     | -     |                                                                                       
-ALANKIT    | PASS | 1      | -     |                                                                                       
-BEETAL     | PASS | 1      | -     |                                                                                       
-MAHESHWARI | PASS | 1      | -     |                                                                                       
-CIL        | PASS | 1      | -     |                                                                                       
+IPOEdge registrar probe  2026-12-16T00:39:53.238Z  PAN=(none)
+registrar  | list | issues | check | note                                                             
+-----------+------+--------+-------+------------------------------------------------------------------
+KFINTECH   | PASS | 7      | -     |                                                                  
+MUFG       | FAIL | 0      | -     | list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:HTTP 403
+BIGSHARE   | PASS | 4      | -     |                                                                  
+MAASHITLA  | PASS | 3      | -     |                                                                  
+SKYLINE    | PASS | 36     | -     |                                                                  
+PURVA      | PASS | 1      | -     |                                                                  
+INTEGRATED | PASS | 7      | -     |                                                                  
+CAMEO      | PASS | 26     | -     |                                                                  
+ALANKIT    | PASS | 1      | -     |                                                                  
+BEETAL     | PASS | 1      | -     |                                                                  
+MAHESHWARI | PASS | 1      | -     |                                                                  
+CIL        | PASS | 1      | -     |                                                                  

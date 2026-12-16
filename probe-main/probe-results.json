@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-14T21:26:58.489Z",
+  "at": "2026-12-16T00:39:53.239Z",
   "pan": null,
   "rows": [
     {
       "registrar": "KFINTECH",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 7,
       "check": "-",
-      "note": "list: bundle URL served index.html instead of JS (CloudFront error fallback, HTTP 200)"
+      "note": ""
     },
     {
       "registrar": "MUFG",
@@ -18,10 +18,10 @@
     },
     {
       "registrar": "BIGSHARE",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 4,
       "check": "-",
-      "note": "list: ddlCompany not found on any mirror"
+      "note": ""
     },
     {
       "registrar": "MAASHITLA",
@@ -39,10 +39,10 @@
     },
     {
       "registrar": "PURVA",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 1,
       "check": "-",
-      "note": "list: HTTP 403"
+      "note": ""
     },
     {
       "registrar": "INTEGRATED",
