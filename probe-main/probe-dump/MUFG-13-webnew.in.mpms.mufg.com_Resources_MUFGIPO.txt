@@ -1,8 +1,8 @@
 GET https://webnew.in.mpms.mufg.com/Resources/MUFGIPO
 req-body: -
 status: 403
-resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"404","content-type":"text/html","date":"Wed, 16 Dec 2026 15:34:41 GMT","expires":"Wed, 16 Dec 2026 15:34:41 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797435281099_399337367_202353177_16_11782_17_23_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
-length: 404
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"406","content-type":"text/html","date":"Thu, 17 Dec 2026 11:11:40 GMT","expires":"Thu, 17 Dec 2026 11:11:40 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797505900727_3089012040_629962729_21_10367_7_11_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+length: 406
 -----
 <HTML><HEAD>
 <TITLE>Access Denied</TITLE>
@@ -10,7 +10,7 @@ length: 404
 <H1>Access Denied</H1>
  
 You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Resources&#47;MUFGIPO" on this server.<P>
-Reference&#32;&#35;18&#46;9767cd17&#46;1797435281&#46;c0faa19
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;9767cd17&#46;1797435281&#46;c0faa19</P>
+Reference&#32;&#35;18&#46;48951eb8&#46;1797505900&#46;258c77e9
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;48951eb8&#46;1797505900&#46;258c77e9</P>
 </BODY>
 </HTML>

@@ -1,5 +1,5 @@
   [ALANKIT] list keys: CompanyCode,CompanyName,Category
-IPOEdge registrar probe  2026-12-16T15:35:36.987Z  PAN=(none)
+IPOEdge registrar probe  2026-12-17T11:12:30.684Z  PAN=(none)
 registrar  | list | issues | check | note                                                                                  
 -----------+------+--------+-------+---------------------------------------------------------------------------------------
 KFINTECH   | FAIL | 0      | -     | list: bundle URL served index.html instead of JS (CloudFront error fallback, HTTP 200)
