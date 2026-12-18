@@ -1,7 +1,7 @@
 GET https://www.cilsecurities.com/
 req-body: -
 status: 200
-resp-headers: {"cache-control":"no-cache, private","connection":"Keep-Alive","content-encoding":"gzip","content-length":"13771","content-security-policy":"frame-ancestors 'self';","content-type":"text/html; charset=UTF-8","date":"Thu, 17 Dec 2026 10:55:32 GMT","keep-alive":"timeout=5, max=100","permissions-policy":"geolocation=(), microphone=(), camera=()","referrer-policy":"strict-origin-when-cross-origin","server":"Apache","strict-transport-security":"max-age=31536000","vary":"Accept-Encoding","x-content-type-options":"nosniff","x-frame-options":"SAMEORIGIN"}
+resp-headers: {"cache-control":"no-cache, private","connection":"Keep-Alive","content-encoding":"gzip","content-length":"13770","content-security-policy":"frame-ancestors 'self';","content-type":"text/html; charset=UTF-8","date":"Fri, 18 Dec 2026 10:28:01 GMT","keep-alive":"timeout=5, max=100","permissions-policy":"geolocation=(), microphone=(), camera=()","referrer-policy":"strict-origin-when-cross-origin","server":"Apache","strict-transport-security":"max-age=31536000","vary":"Accept-Encoding","x-content-type-options":"nosniff","x-frame-options":"SAMEORIGIN"}
 length: 58737
 -----
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ length: 58737
     <meta name="keywords" content="Merchant Bankers In Hyderabad, registrar &amp; Share Transfer Agents, financial Services, open A Demat Account, mandatory Demat Of Shares For Unlisted Public Companies, share Registrars And Transfer Agent In India registrars &amp; Share Transfer Agents Under Nsdl &amp; Cdsl, investment Banking,ipo Listing">
     <meta name="description" content="CIL Securities is a medium size Financial Services Company and our Company Listed at Bombay Stock Exchange Ltd,when it comes to investment trust cil securities">
     <meta name="google-site-verification" content="google-site-verification: googlee67de3f72f3e613c.html" />
-    <meta name="csrf-token" content="0ZfBpaokkW5cyt7DkWYf6GZwhl1J2R0D9VnvM7xf" />
+    <meta name="csrf-token" content="cLORRCEIXtHPOlERmVTwzhfdeWmzTxG53GevrznJ" />
 
     <link rel="icon" href="/images/CILIco.png" type="image/x-icon" />
     <link rel="stylesheet" href="/css/bootstrap.min.css">
@@ -722,7 +722,7 @@ length: 58737
             <div class="request-callback-box">
 
                <form action="/Request-popup-post" method="POST" id="request-form" name="request-form"> 
-                  <input type="hidden" name="_token" value="0ZfBpaokkW5cyt7DkWYf6GZwhl1J2R0D9VnvM7xf"> 
+                  <input type="hidden" name="_token" value="cLORRCEIXtHPOlERmVTwzhfdeWmzTxG53GevrznJ"> 
 
                       <!-- Enter Mobile no -->
                       <div class="row row-box-pl back-height">
@@ -881,7 +881,7 @@ length: 58737
           <!-- <button type="button"><a href="/Open-An-Account">Open an Account</a></button> -->
           <div class="request-callback-box">
           <form action="/Request-popup-post" method="POST" id="request-form"> 
-                 <input type="hidden" name="_token" value="0ZfBpaokkW5cyt7DkWYf6GZwhl1J2R0D9VnvM7xf">
+                 <input type="hidden" name="_token" value="cLORRCEIXtHPOlERmVTwzhfdeWmzTxG53GevrznJ">
 
                       <!-- Enter Mobile no -->
                       <div class="row row-box-pl back-height2">
@@ -978,7 +978,7 @@ length: 58737
 
                       <form action="/Ekyc-signup-popup-post" method="POST" id="ekyc_signup_form"> 
 
-                        <input type="hidden" name="_token" value="0ZfBpaokkW5cyt7DkWYf6GZwhl1J2R0D9VnvM7xf">
+                        <input type="hidden" name="_token" value="cLORRCEIXtHPOlERmVTwzhfdeWmzTxG53GevrznJ">
 
                       <!-- Enter Mobile no -->
                       <div class="form-group">
