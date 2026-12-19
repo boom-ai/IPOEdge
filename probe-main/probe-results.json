@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T10:44:59.114Z",
+  "at": "2026-12-19T10:15:54.857Z",
   "pan": null,
   "rows": [
     {
@@ -54,7 +54,7 @@
     {
       "registrar": "CAMEO",
       "list": "PASS",
-      "issues": 26,
+      "issues": 27,
       "check": "-",
       "note": ""
     },

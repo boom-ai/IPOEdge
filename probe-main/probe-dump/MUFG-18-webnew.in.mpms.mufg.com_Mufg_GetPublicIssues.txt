@@ -1,7 +1,7 @@
 POST https://webnew.in.mpms.mufg.com/Mufg/GetPublicIssues
 req-body: -
 status: 403
-resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"409","content-type":"text/html","date":"Fri, 18 Dec 2026 10:44:11 GMT","expires":"Fri, 18 Dec 2026 10:44:11 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797590651102_399007434_573626084_82_5603_5_7_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
+resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"409","content-type":"text/html","date":"Sat, 19 Dec 2026 10:15:04 GMT","expires":"Sat, 19 Dec 2026 10:15:04 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=1, ak_p; desc=\"1797675304537_398676391_1427338542_72_4791_3_4_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
 length: 409
 -----
 <HTML><HEAD>
@@ -10,7 +10,7 @@ length: 409
 <H1>Access Denied</H1>
  
 You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Mufg&#47;GetPublicIssues" on this server.<P>
-Reference&#32;&#35;18&#46;ca5ec817&#46;1797590651&#46;2230d6e4
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;ca5ec817&#46;1797590651&#46;2230d6e4</P>
+Reference&#32;&#35;18&#46;a751c317&#46;1797675304&#46;5513752e
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;a751c317&#46;1797675304&#46;5513752e</P>
 </BODY>
 </HTML>
