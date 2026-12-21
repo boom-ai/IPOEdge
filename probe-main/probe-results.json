@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T10:21:21.033Z",
+  "at": "2026-12-21T12:14:19.188Z",
   "pan": null,
   "rows": [
     {
@@ -14,7 +14,7 @@
       "list": "FAIL",
       "issues": 0,
       "check": "-",
-      "note": "list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:HTTP 403"
+      "note": "list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:empty select"
     },
     {
       "registrar": "BIGSHARE",
@@ -74,10 +74,10 @@
     },
     {
       "registrar": "MAHESHWARI",
-      "list": "PASS",
-      "issues": 1,
+      "list": "FAIL",
+      "issues": 0,
       "check": "-",
-      "note": ""
+      "note": "list: UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "registrar": "CIL",

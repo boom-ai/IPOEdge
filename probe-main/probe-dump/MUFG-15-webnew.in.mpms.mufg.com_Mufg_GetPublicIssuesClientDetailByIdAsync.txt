@@ -1,16 +1,6 @@
 POST https://webnew.in.mpms.mufg.com/Mufg/GetPublicIssuesClientDetailByIdAsync
 req-body: ClientId=1
-status: 403
-resp-headers: {"alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"close","content-length":"430","content-type":"text/html","date":"Sun, 20 Dec 2026 10:20:30 GMT","expires":"Sun, 20 Dec 2026 10:20:30 GMT","mime-version":"1.0","pragma":"no-cache","server-timing":"cdn-cache; desc=HIT, edge; dur=2, ak_p; desc=\"1797762030226_3089012100_740628577_156_11245_8_14_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload"}
-length: 430
+status: 200
+resp-headers: {"access-control-allow-credentials":"true","access-control-allow-headers":"Origin, X-Requested-With, Content-Type, Accept","access-control-allow-methods":"GET,POST","alt-svc":"h3=\":443\"; ma=93600","cache-control":"max-age=0, no-cache, no-store","connection":"keep-alive","content-length":"0","content-security-policy":"nosniff","content-type":"application/json","date":"Mon, 21 Dec 2026 12:13:20 GMT","expires":"Mon, 21 Dec 2026 12:13:20 GMT","permissions-policy":"geolocation=(), microphone=(), camera=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server-timing":"edge; dur=7, origin; dur=267, cdn-cache; desc=MISS, ak_p; desc=\"1797855200155_386651600_2882858016_27679_12390_8_0_-\";dur=1","strict-transport-security":"max-age=31536000 ; includeSubDomains ; preload","x-content-type-options":"nosniff","x-frame-options":"DENY","x-xss-protection":"1; mode=block"}
+length: 0
 -----
-<HTML><HEAD>
-<TITLE>Access Denied</TITLE>
-</HEAD><BODY>
-<H1>Access Denied</H1>
- 
-You don't have permission to access "http&#58;&#47;&#47;webnew&#46;in&#46;mpms&#46;mufg&#46;com&#47;Mufg&#47;GetPublicIssuesClientDetailByIdAsync" on this server.<P>
-Reference&#32;&#35;18&#46;84951eb8&#46;1797762030&#46;2c251861
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;84951eb8&#46;1797762030&#46;2c251861</P>
-</BODY>
-</HTML>
