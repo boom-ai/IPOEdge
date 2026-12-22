@@ -1,5 +1,5 @@
   [ALANKIT] list keys: CompanyCode,CompanyName,Category
-IPOEdge registrar probe  2026-12-21T12:14:19.188Z  PAN=(none)
+IPOEdge registrar probe  2026-12-22T11:59:01.540Z  PAN=(none)
 registrar  | list | issues | check | note                                                                                  
 -----------+------+--------+-------+---------------------------------------------------------------------------------------
 KFINTECH   | FAIL | 0      | -     | list: bundle URL served index.html instead of JS (CloudFront error fallback, HTTP 200)
@@ -12,5 +12,5 @@ INTEGRATED | PASS | 7      | -     |
 CAMEO      | PASS | 27     | -     |                                                                                       
 ALANKIT    | PASS | 1      | -     |                                                                                       
 BEETAL     | PASS | 1      | -     |                                                                                       
-MAHESHWARI | FAIL | 0      | -     | list: UND_ERR_CONNECT_TIMEOUT                                                         
+MAHESHWARI | PASS | 1      | -     |                                                                                       
 CIL        | PASS | 1      | -     |                                                                                       
