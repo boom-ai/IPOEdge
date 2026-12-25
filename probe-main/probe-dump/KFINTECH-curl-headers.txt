@@ -2,15 +2,15 @@ HTTP/2 200
 content-type: text/html
 content-length: 1003
 accept-ranges: bytes
+date: Thu, 24 Dec 2026 14:12:36 GMT
 server: AmazonS3
 last-modified: Tue, 22 Dec 2026 15:29:10 GMT
-x-amz-server-side-encryption: AES256
-date: Thu, 24 Dec 2026 07:18:22 GMT
 etag: "30ae21a33e61741420faca1c80f1cfe3"
+x-amz-server-side-encryption: AES256
 x-cache: Error from cloudfront
-via: 1.1 50d543ccd342bc50b5f1439e7bdddcc8.cloudfront.net (CloudFront)
-x-amz-cf-pop: IAD55-P3
-x-amz-cf-id: H-wUjiW_zZ2G-iW8HI5JZmz8dCIn1PKMn_Mbj_XqT2AyoO6OEtAtHA==
-age: 16525
+via: 1.1 c792ae1ce34a9f3533ab0d18e5712c4a.cloudfront.net (CloudFront)
+x-amz-cf-pop: ORD58-P3
+x-amz-cf-id: n1nMsEz3bfmXxUHPnOmRcRqHCTN9NJEgpRpcIV70-z86ILdpsTYY5A==
+age: 77470
 
 

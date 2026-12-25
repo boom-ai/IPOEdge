@@ -1,15 +1,15 @@
 GET https://www.skylinerta.com/ipo.php
 req-body: -
 status: 200
-resp-headers: {"alt-svc":"h3=\":443\"; ma=86400","cache-control":"no-store, no-cache, must-revalidate","cf-cache-status":"DYNAMIC","cf-ray":"a6ef652e7f830606-IAD","connection":"keep-alive","content-encoding":"br","content-security-policy":"default-src 'self'; script-src 'self' 'nonce-/GZuyXJ03HURgkwXbpUTnw==' https://www.google.com https://www.gstatic.com https://code.jquery.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://oss.maxcdn.com https://ajax.googleapis.com; script-src-attr 'none'; style-src 'self' 'nonce-/GZuyXJ03HURgkwXbpUTnw==' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://recaptcha.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'","content-type":"text/html; charset=UTF-8","date":"Thu, 24 Dec 2026 11:51:38 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","permissions-policy":"geolocation=(), camera=(), microphone=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=DWCMGjyNsz4tOQLg0b%2BOFlXshFfrISM9Y7I4qSKzgIR8CVZH602bsK%2FzkazbSG1ucLuW2zsTCcUFjXljSErJdwnWsGCa3U1Y16cJptCG37EAE9TcYlIa%2BiQRaPRKtSyYhhHqVpw%3D\"}]}","server":"cloudflare","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"accept-encoding","x-content-type-options":"nosniff, nosniff","x-frame-options":"DENY, SAMEORIGIN","x-xss-protection":"1; mode=block"}
-length: 100977
+resp-headers: {"alt-svc":"h3=\":443\"; ma=86400","cache-control":"no-store, no-cache, must-revalidate","cf-cache-status":"DYNAMIC","cf-ray":"a6f7980a3f21ca19-ORD","connection":"keep-alive","content-encoding":"br","content-security-policy":"default-src 'self'; script-src 'self' 'nonce-NdxuU0EvddiEq87+/RI95Q==' https://www.google.com https://www.gstatic.com https://code.jquery.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://oss.maxcdn.com https://ajax.googleapis.com; script-src-attr 'none'; style-src 'self' 'nonce-NdxuU0EvddiEq87+/RI95Q==' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://recaptcha.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'","content-type":"text/html; charset=UTF-8","date":"Fri, 25 Dec 2026 11:44:27 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","permissions-policy":"geolocation=(), camera=(), microphone=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=pJ520dCXBhrPzK9YEl0RP1jj6wsMPYoB6ge7%2FXFNQokR5Rzuu9zsWjaF8Ge7XTTtmi5ufzhHO%2Frlrw0aNAnzgfehF42Py4fDhxi6ciqwly2WuEDGK0CkfzKV%2F4ZldPBMMgvAya8%3D\"}]}","server":"cloudflare","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"accept-encoding","x-content-type-options":"nosniff, nosniff","x-frame-options":"DENY, SAMEORIGIN","x-xss-protection":"1; mode=block"}
+length: 101039
 -----
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<script nonce="/GZuyXJ03HURgkwXbpUTnw==" src="/js/csp-events.js" defer></script><meta charset="UTF-8">
+<script nonce="NdxuU0EvddiEq87+/RI95Q==" src="/js/csp-events.js" defer></script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IPO Information | Skyline Financial Services Pvt Ltd</title>
-<style nonce="/GZuyXJ03HURgkwXbpUTnw==">
+<style nonce="NdxuU0EvddiEq87+/RI95Q==">
 html {font-size: 16px;}
 
 /* global */
@@ -193,7 +193,7 @@ position: relative;  -webkit-box-sizing: border-box;  -moz-box-sizing: border-bo
 
 
 
-<script nonce="/GZuyXJ03HURgkwXbpUTnw==" type="text/javascript">
+<script nonce="NdxuU0EvddiEq87+/RI95Q==" type="text/javascript">
 function autocompany(selVal)
 {
 	if (selVal.value !== "" && selVal.value !== 0) {
@@ -280,7 +280,7 @@ function displayapplication(disval)
                     <label for="company">Select Company :</label>
                     <select name="company" id="company"  class="create_account_txt selectdrop" data-skyline-change="autocompany" >
                         <option value="">Select Company</option>
-                        <OPTION value="3418" >ACETECH E-COMMERCE LIMITED</OPTION><OPTION value="4175" >AEGEUS TECHNOLOGIES LIMITED</OPTION><OPTION value="2640" >ARMOUR SECURITY INDIA LIMITED</OPTION><OPTION value="2832" >ATEN PAPERS & FOAM LIMITED</OPTION><OPTION value="3075" >AUTOFURNISH  LIMITED</OPTION><OPTION value="2711" >AVIENCE BIOMEDICALS  LIMITED</OPTION><OPTION value="2" >BIO MEDICA LABORATORIES LIMITED</OPTION><OPTION value="4573" >BLACK OPAL CONSULTANTS LIMITED</OPTION><OPTION value="450" >CEDAAR TEXTILE LIMITED</OPTION><OPTION value="3117" >EARKART LIMITED</OPTION><OPTION value="3394" >ESSEX MARINE LIMITED</OPTION><OPTION value="2891" >FINBUD FINANCIAL SERVICES LIMITED</OPTION><OPTION value="3373" >GAME CHANGERS TEXFAB LIMITED</OPTION><OPTION value="2911" >GLOBTIER INFOTECH LIMITED</OPTION><OPTION value="3460" >HIGHNESS MICROELECTRONICS LIMITED</OPTION><OPTION value="3635" >IC ELECTRICALS COMPANY LIMITED</OPTION><OPTION value="2924" >KEN ENTERPRISES LIMITED</OPTION><OPTION value="3509" >KRM AYURVEDA LIMITED</OPTION><OPTION value="2996" >KVS CASTINGS LIMITED</OPTION><OPTION value="3093" >LGT GLOBAL HOSPITALITY LIMITED</OPTION><OPTION value="3510" >MADHUR KNIT CRAFTS LIMITED</OPTION><OPTION value="4249" >MARUSHIKA TECHNOLOGY LIMITED</OPTION><OPTION value="3435" >MUNISH FORGE LIMITED</OPTION><OPTION value="150" >NEETU YOSHI LIMITED</OPTION><OPTION value="194" >Nikita Greentech Recycling Limited</OPTION><OPTION value="1691" >PRIME CABLE INDUSTRIES LIMITED</OPTION><OPTION value="2917" >QT FOODS LIMITED</OPTION><OPTION value="274" >RENOL POLYCHEM LIMITED</OPTION><OPTION value="5646" >RIYAASAT LIFESTYLE LIMITED</OPTION><OPTION value="2858" >SAWALIYA FOOD PRODUCTS LIMITED</OPTION><OPTION value="3267" >SHAKTI POLYTARP LIMITED</OPTION><OPTION value="448" >SHEEL BIOTECH LIMITED</OPTION><OPTION value="389" >SILKY OVERSEAS LIMITED (Inactive)</OPTION><OPTION value="3558" >SNEHAA ORGANICS LIMITED</OPTION><OPTION value="2514" >SPECIALITY MEDICINES PRIVATE LIMITED</OPTION><OPTION value="3505" >WESTERN OVERSEAS STUDY ABROAD LIMITED</OPTION>                    </select>
+                        <OPTION value="3418" >ACETECH E-COMMERCE LIMITED</OPTION><OPTION value="4175" >AEGEUS TECHNOLOGIES LIMITED</OPTION><OPTION value="2640" >ARMOUR SECURITY INDIA LIMITED</OPTION><OPTION value="2832" >ATEN PAPERS & FOAM LIMITED</OPTION><OPTION value="3075" >AUTOFURNISH  LIMITED</OPTION><OPTION value="2711" >AVIENCE BIOMEDICALS  LIMITED</OPTION><OPTION value="2" >BIO MEDICA LABORATORIES LIMITED</OPTION><OPTION value="4573" >BLACK OPAL CONSULTANTS LIMITED</OPTION><OPTION value="450" >CEDAAR TEXTILE LIMITED</OPTION><OPTION value="3117" >EARKART LIMITED</OPTION><OPTION value="3218" >ECO FUEL SYSTEMS INDIA  LIMITED</OPTION><OPTION value="3394" >ESSEX MARINE LIMITED</OPTION><OPTION value="2891" >FINBUD FINANCIAL SERVICES LIMITED</OPTION><OPTION value="3373" >GAME CHANGERS TEXFAB LIMITED</OPTION><OPTION value="2911" >GLOBTIER INFOTECH LIMITED</OPTION><OPTION value="3460" >HIGHNESS MICROELECTRONICS LIMITED</OPTION><OPTION value="3635" >IC ELECTRICALS COMPANY LIMITED</OPTION><OPTION value="2924" >KEN ENTERPRISES LIMITED</OPTION><OPTION value="3509" >KRM AYURVEDA LIMITED</OPTION><OPTION value="2996" >KVS CASTINGS LIMITED</OPTION><OPTION value="3093" >LGT GLOBAL HOSPITALITY LIMITED</OPTION><OPTION value="3510" >MADHUR KNIT CRAFTS LIMITED</OPTION><OPTION value="4249" >MARUSHIKA TECHNOLOGY LIMITED</OPTION><OPTION value="3435" >MUNISH FORGE LIMITED</OPTION><OPTION value="150" >NEETU YOSHI LIMITED</OPTION><OPTION value="194" >Nikita Greentech Recycling Limited</OPTION><OPTION value="1691" >PRIME CABLE INDUSTRIES LIMITED</OPTION><OPTION value="2917" >QT FOODS LIMITED</OPTION><OPTION value="274" >RENOL POLYCHEM LIMITED</OPTION><OPTION value="5646" >RIYAASAT LIFESTYLE LIMITED</OPTION><OPTION value="2858" >SAWALIYA FOOD PRODUCTS LIMITED</OPTION><OPTION value="3267" >SHAKTI POLYTARP LIMITED</OPTION><OPTION value="448" >SHEEL BIOTECH LIMITED</OPTION><OPTION value="389" >SILKY OVERSEAS LIMITED (Inactive)</OPTION><OPTION value="3558" >SNEHAA ORGANICS LIMITED</OPTION><OPTION value="2514" >SPECIALITY MEDICINES PRIVATE LIMITED</OPTION><OPTION value="3505" >WESTERN OVERSEAS STUDY ABROAD LIMITED</OPTION>                    </select>
                     <div class="text-center theme_inner mt-5">
                         <button class="theme-btn" role="button">Search <span class="arrow-icon"><svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#0e367b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
                     </div>
@@ -374,8 +374,8 @@ function displayapplication(disval)
                     <path
                         d="M13.3333 2.6665H2.66659C1.93021 2.6665 1.33325 3.26346 1.33325 3.99984V11.9998C1.33325 12.7362 1.93021 13.3332 2.66659 13.3332H13.3333C14.0696 13.3332 14.6666 12.7362 14.6666 11.9998V3.99984C14.6666 3.26346 14.0696 2.6665 13.3333 2.6665Z"
                         stroke="#1D1D1D" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
-                </svg> <a href="/cdn-cgi/l/email-protection#0667626b6f6846756d7f6a6f68637472672865696b">
-                    <span class="__cf_email__" data-cfemail="9dfcf9f0f4f3ddeef6e4f1f4f3f8efe9fcb3fef2f0">[email&#160;protected]</span></a></p>
+                </svg> <a href="/cdn-cgi/l/email-protection#b6d7d2dbdfd8f6c5ddcfdadfd8d3c4c2d798d5d9db">
+                    <span class="__cf_email__" data-cfemail="2e4f4a4347406e5d45574247404b5c5a4f004d4143">[email&#160;protected]</span></a></p>
             <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M6 4.66699H7.33333V8.00033H10.6667V9.33366H6V4.66699Z" fill="black" />
                     <path fill-rule="evenodd" clip-rule="evenodd"
@@ -409,7 +409,7 @@ function displayapplication(disval)
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
 
-<script nonce="/GZuyXJ03HURgkwXbpUTnw==" type="text/javascript">
+<script nonce="NdxuU0EvddiEq87+/RI95Q==" type="text/javascript">
     const buttons = document.querySelectorAll('.font-btn');
     let baseSize = 16; // default font size
     let step = 2; // step size
@@ -436,7 +436,7 @@ function displayapplication(disval)
     });
 </script>
 
-<script nonce="/GZuyXJ03HURgkwXbpUTnw==">
+<script nonce="NdxuU0EvddiEq87+/RI95Q==">
 document.getElementById("mobileMenuBtn").addEventListener("click", function () {
     document.getElementById("mainMenu").classList.toggle("show");
 });
