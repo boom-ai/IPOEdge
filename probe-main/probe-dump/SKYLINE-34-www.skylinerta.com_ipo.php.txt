@@ -1,15 +1,15 @@
 GET https://www.skylinerta.com/ipo.php
 req-body: -
 status: 200
-resp-headers: {"alt-svc":"h3=\":443\"; ma=86400","cache-control":"no-store, no-cache, must-revalidate","cf-cache-status":"DYNAMIC","cf-ray":"a6f7980a3f21ca19-ORD","connection":"keep-alive","content-encoding":"br","content-security-policy":"default-src 'self'; script-src 'self' 'nonce-NdxuU0EvddiEq87+/RI95Q==' https://www.google.com https://www.gstatic.com https://code.jquery.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://oss.maxcdn.com https://ajax.googleapis.com; script-src-attr 'none'; style-src 'self' 'nonce-NdxuU0EvddiEq87+/RI95Q==' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://recaptcha.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'","content-type":"text/html; charset=UTF-8","date":"Fri, 25 Dec 2026 11:44:27 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","permissions-policy":"geolocation=(), camera=(), microphone=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=pJ520dCXBhrPzK9YEl0RP1jj6wsMPYoB6ge7%2FXFNQokR5Rzuu9zsWjaF8Ge7XTTtmi5ufzhHO%2Frlrw0aNAnzgfehF42Py4fDhxi6ciqwly2WuEDGK0CkfzKV%2F4ZldPBMMgvAya8%3D\"}]}","server":"cloudflare","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"accept-encoding","x-content-type-options":"nosniff, nosniff","x-frame-options":"DENY, SAMEORIGIN","x-xss-protection":"1; mode=block"}
+resp-headers: {"alt-svc":"h3=\":443\"; ma=86400","cache-control":"no-store, no-cache, must-revalidate","cf-cache-status":"DYNAMIC","cf-ray":"a6ffa8f40bfba1fb-MSP","connection":"keep-alive","content-encoding":"br","content-security-policy":"default-src 'self'; script-src 'self' 'nonce-8dpX1rhNjmrLfJeDy+uC7w==' https://www.google.com https://www.gstatic.com https://code.jquery.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://oss.maxcdn.com https://ajax.googleapis.com; script-src-attr 'none'; style-src 'self' 'nonce-8dpX1rhNjmrLfJeDy+uC7w==' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://recaptcha.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'","content-type":"text/html; charset=UTF-8","date":"Sat, 26 Dec 2026 11:14:06 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","permissions-policy":"geolocation=(), camera=(), microphone=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=vipepno3H6UwoutKeqySd7h2Uks%2FN80OYP%2FwpP2m%2FACgKS1eak2GX4mrWpcSOG%2F2vtt3BgSjLkud9Qdp7RHIQqRbYWpdSwkbvSW4FzYNhSQvItfAvIQo4DdyUFN2JQgYfQz0P9s%3D\"}]}","server":"cloudflare","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"accept-encoding","x-content-type-options":"nosniff, nosniff","x-frame-options":"DENY, SAMEORIGIN","x-xss-protection":"1; mode=block"}
 length: 101039
 -----
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<script nonce="NdxuU0EvddiEq87+/RI95Q==" src="/js/csp-events.js" defer></script><meta charset="UTF-8">
+<script nonce="8dpX1rhNjmrLfJeDy+uC7w==" src="/js/csp-events.js" defer></script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IPO Information | Skyline Financial Services Pvt Ltd</title>
-<style nonce="NdxuU0EvddiEq87+/RI95Q==">
+<style nonce="8dpX1rhNjmrLfJeDy+uC7w==">
 html {font-size: 16px;}
 
 /* global */
@@ -193,7 +193,7 @@ position: relative;  -webkit-box-sizing: border-box;  -moz-box-sizing: border-bo
 
 
 
-<script nonce="NdxuU0EvddiEq87+/RI95Q==" type="text/javascript">
+<script nonce="8dpX1rhNjmrLfJeDy+uC7w==" type="text/javascript">
 function autocompany(selVal)
 {
 	if (selVal.value !== "" && selVal.value !== 0) {
@@ -374,8 +374,8 @@ function displayapplication(disval)
                     <path
                         d="M13.3333 2.6665H2.66659C1.93021 2.6665 1.33325 3.26346 1.33325 3.99984V11.9998C1.33325 12.7362 1.93021 13.3332 2.66659 13.3332H13.3333C14.0696 13.3332 14.6666 12.7362 14.6666 11.9998V3.99984C14.6666 3.26346 14.0696 2.6665 13.3333 2.6665Z"
                         stroke="#1D1D1D" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
-                </svg> <a href="/cdn-cgi/l/email-protection#b6d7d2dbdfd8f6c5ddcfdadfd8d3c4c2d798d5d9db">
-                    <span class="__cf_email__" data-cfemail="2e4f4a4347406e5d45574247404b5c5a4f004d4143">[email&#160;protected]</span></a></p>
+                </svg> <a href="/cdn-cgi/l/email-protection#a4c5c0c9cdcae4d7cfddc8cdcac1d6d0c58ac7cbc9">
+                    <span class="__cf_email__" data-cfemail="452421282c2b05362e3c292c2b203731246b262a28">[email&#160;protected]</span></a></p>
             <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M6 4.66699H7.33333V8.00033H10.6667V9.33366H6V4.66699Z" fill="black" />
                     <path fill-rule="evenodd" clip-rule="evenodd"
@@ -409,7 +409,7 @@ function displayapplication(disval)
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
 
-<script nonce="NdxuU0EvddiEq87+/RI95Q==" type="text/javascript">
+<script nonce="8dpX1rhNjmrLfJeDy+uC7w==" type="text/javascript">
     const buttons = document.querySelectorAll('.font-btn');
     let baseSize = 16; // default font size
     let step = 2; // step size
@@ -436,7 +436,7 @@ function displayapplication(disval)
     });
 </script>
 
-<script nonce="NdxuU0EvddiEq87+/RI95Q==">
+<script nonce="8dpX1rhNjmrLfJeDy+uC7w==">
 document.getElementById("mobileMenuBtn").addEventListener("click", function () {
     document.getElementById("mainMenu").classList.toggle("show");
 });
