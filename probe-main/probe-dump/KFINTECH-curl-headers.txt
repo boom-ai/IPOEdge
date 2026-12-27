@@ -5,12 +5,12 @@ accept-ranges: bytes
 server: AmazonS3
 last-modified: Tue, 22 Dec 2026 15:29:10 GMT
 x-amz-server-side-encryption: AES256
-date: Fri, 25 Dec 2026 14:16:54 GMT
+date: Sun, 27 Dec 2026 11:22:15 GMT
 etag: "30ae21a33e61741420faca1c80f1cfe3"
 x-cache: Error from cloudfront
-via: 1.1 0f3132031dd05e0319d8c6588e395eec.cloudfront.net (CloudFront)
-x-amz-cf-pop: ORD58-P3
-x-amz-cf-id: TbAkBYTltxTwT1WqKlzxkf4_CuR1_HSuNTDVvmhEHogplhBe0AXxMg==
-age: 75390
+via: 1.1 eed85a37ae50b504f09fc48c1ab26748.cloudfront.net (CloudFront)
+x-amz-cf-pop: SFO53-P12
+x-amz-cf-id: 4JwPiLz3EV5KTds5c9s2bCSSoHpGDicqhYz3z58Pz9oWp1shhFSAeQ==
+age: 12192
 
 
