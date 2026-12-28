@@ -22,3 +22,17 @@ for (const h of ["https://in.mpms.mufg.com", "https://linkintime.co.in", "https:
     await hit("POST", `${h}/${d}/IPO.aspx/generateToken`, "{}", { ...js, Referer: `${h}/${d}/public-issues.html` });
   }
 }
+// Full check exactly as the page does it, with a PAN that cannot exist (serial 0000 is never issued).
+import { createCipheriv } from "node:crypto";
+{
+  const h = "https://in.mpms.mufg.com", b = h + "/Initial_Offer";
+  const js = { "Content-Type": "application/json; charset=utf-8", Accept: "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest", Origin: h, Referer: b + "/public-issues.html" };
+  const enc = (t) => { const c = createCipheriv("aes-128-cbc", "8080808080808080", "8080808080808080"); return c.update(t, "utf8", "base64") + c.final("base64"); };
+  const ids = [...(await hit("POST", b + "/IPO.aspx/GetDetails", "{}", js)).matchAll(/company_id\\u003e(\d+)/g)].map((m) => m[1]);
+  for (const mode of ["encrypted", "raw", "none"]) {
+    const t = JSON.parse(await hit("POST", b + "/IPO.aspx/generateToken", "{}", js)).d;
+    const token = mode === "encrypted" ? enc(t) : mode === "raw" ? t : "";
+    console.log("check mode", mode);
+    console.log(await hit("POST", b + "/IPO.aspx/SearchOnPan", JSON.stringify({ clientid: ids[1], PAN: "AAAPA0000A", IFSC: "", CHKVAL: "1", token }), js));
+  }
+}

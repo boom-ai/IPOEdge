@@ -12,7 +12,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: node tools/diag/mufg.mjs | tee diag.txt; cp diag.txt diag-out/00-summary.txt
+      - run: |
+          node tools/diag/mufg.mjs | tee diag.txt; cp diag.txt diag-out/00-summary.txt
+          PROBE_PAN=AAAPA0000A node tools/probe/probe.mjs > diag-out/00-probe.txt 2>&1 || true
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: .github/scripts/publish-results.sh diag-out diag
