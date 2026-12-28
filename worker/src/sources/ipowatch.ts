@@ -20,7 +20,8 @@ export function parseIpowatch(html: string, now: Date, fetchedAt: string): Sourc
   const out: SourceRecord[] = [];
   for (const rows of parseTables(html)) {
     const { headers, records } = tableToRecords(rows);
-    if (headers.some((h) => /ipo name/.test(h)) && headers.some((h) => /gmp/.test(h))) {
+    // (the GMP column disappeared in Dec 2026; the table still lists upcoming issues)
+    if (headers.some((h) => /ipo name/.test(h)) && headers.some((h) => /price band/.test(h))) {
       for (const r of records) {
         const raw = cellText(r, /ipo name/);
         if (!raw) continue;
@@ -59,6 +60,7 @@ export function parseIpowatch(html: string, now: Date, fetchedAt: string): Sourc
         out.push({
           source: "ipowatch", name, fetchedAt,
           fields: {
+            logoUrl: r.company?.html.match(/<img\b[^>]*\ssrc="(https:\/\/[^"]+)"/i)?.[1] ?? null,
             type: sme ? "SME" : null, exchanges: exchange ? [exchange] : null,
             listingDate, priceBandHigh: issue, listingPrice: listPrice,
           },
@@ -73,6 +75,6 @@ export function parseIpowatch(html: string, now: Date, fetchedAt: string): Sourc
 export async function runIpowatch(ctx: SourceCtx): Promise<SourceResult> {
   const html = await getText(ctx.fetch, IPOWATCH_URL, { headers: { "User-Agent": BROWSER_UA, Accept: "text/html,*/*" } });
   const records = parseIpowatch(html, ctx.now, ctx.now.toISOString());
-  if (!records.length) throw new Error("ipowatch: no GMP rows parsed (layout changed?)");
+  if (!records.length) throw new Error("ipowatch: no IPO rows parsed (layout changed?)");
   return { records, warnings: [] };
 }

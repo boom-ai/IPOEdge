@@ -24,6 +24,9 @@ export interface IpoSummary {
   issueSizeCr: number | null;
   gmp: number | null;
   gmpUpdatedAt: string | null;
+  /** Lowest / highest current quote across GMP sources (equal when they agree). */
+  gmpLow: number | null;
+  gmpHigh: number | null;
   estListingPrice: number | null;
   gmpPercent: number | null;
   subscriptionTotal: number | null;
@@ -105,7 +108,7 @@ export interface Health { ok: true; sources: HealthSource[] }
 // ---------------------------------------------------------------------------
 // Internal (not part of the HTTP contract)
 // ---------------------------------------------------------------------------
-export type SourceName = "nse" | "nsedetail" | "bse" | "investorgain" | "ipowatch" | "chittorgarh" | "chsub" | "nsequote";
+export type SourceName = "nse" | "nsedetail" | "bse" | "investorgain" | "ipowatch" | "chittorgarh" | "chsub" | "nsequote" | "gmpwala" | "ipomaster";
 
 /** Partial, source-level facts about one IPO. Absent / null = this source does not know. */
 export interface Fields {

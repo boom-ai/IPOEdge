@@ -35,6 +35,13 @@ class GmpAndDataTest {
     }
 
     @Test
+    fun quoteRangeOnlyWhenSitesDisagree() {
+        assertEquals("₹45 to ₹50", GmpLogic.quoteRange(ipo("a", 45.0, 55.0, 1).copy(gmpLow = 45.0, gmpHigh = 50.0)))
+        assertNull(GmpLogic.quoteRange(ipo("a", 45.0, 55.0, 1).copy(gmpLow = 45.0, gmpHigh = 45.0)))
+        assertNull(GmpLogic.quoteRange(ipo("a", null, null, 1)))
+    }
+
+    @Test
     fun blockPagesAreNotData() {
         assertFalse(IpoApi.looksLikeJson("<html>blocked</html>"))
         assertTrue(IpoApi.looksLikeJson("  {\"ipos\":[]}"))

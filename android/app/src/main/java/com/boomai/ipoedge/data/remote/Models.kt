@@ -37,6 +37,9 @@ data class IpoSummary(
     val issueSizeCr: Double? = null,
     val gmp: Double? = null,
     val gmpUpdatedAt: String? = null,
+    /** Lowest / highest current quote across the GMP sites (equal when they agree). */
+    val gmpLow: Double? = null,
+    val gmpHigh: Double? = null,
     val estListingPrice: Double? = null,
     val gmpPercent: Double? = null,
     val subscriptionTotal: Double? = null,

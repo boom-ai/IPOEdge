@@ -168,6 +168,14 @@ private fun GmpRow(ipo: IpoSummary, onClick: () -> Unit) {
                 val profit = GmpLogic.profitPerLot(ipo)
                 StatBlock("Est. profit/lot", Fmt.rupeeSigned(profit), Modifier.weight(1.2f), signColor(profit))
             }
+            GmpLogic.quoteRange(ipo)?.let { range ->
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Sites quote $range",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             val points = ipo.gmpTrend.mapNotNull { it.gmp }
             if (ipo.gmpChange != null || ipo.gmpUpdatedAt != null) {
                 Spacer(Modifier.height(10.dp))

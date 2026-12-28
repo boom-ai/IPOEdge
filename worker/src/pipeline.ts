@@ -9,6 +9,7 @@ import { runBse } from "./sources/bse";
 import { runChittorgarh } from "./sources/chittorgarh";
 import { runInvestorgain } from "./sources/investorgain";
 import { runIpowatch } from "./sources/ipowatch";
+import { runGmpwala, runIpomaster } from "./sources/gmpOpen";
 import { runNseDetails, runNseLists } from "./sources/nse";
 import { runNseQuote } from "./sources/nsequote";
 import { runChsub } from "./sources/chsub";
@@ -31,6 +32,8 @@ export const ADAPTERS: SourceAdapter[] = [
   { name: "bse", stage: "A", run: runBse },
   { name: "investorgain", stage: "A", run: runInvestorgain },
   { name: "ipowatch", stage: "A", run: runIpowatch },
+  { name: "gmpwala", stage: "A", run: runGmpwala },
+  { name: "ipomaster", stage: "A", run: runIpomaster },
   { name: "chittorgarh", stage: "B", run: runChittorgarh },
   { name: "nsedetail", stage: "C", run: runNseDetails },
   { name: "nsequote", stage: "C", run: runNseQuote },

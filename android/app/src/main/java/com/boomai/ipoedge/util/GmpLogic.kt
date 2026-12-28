@@ -20,6 +20,13 @@ object GmpLogic {
         return if (lot > 0) gmp * lot else null
     }
 
+    /** "₹45 to ₹50" when the GMP sites disagree, otherwise null. */
+    fun quoteRange(ipo: IpoSummary): String? {
+        val low = ipo.gmpLow ?: return null
+        val high = ipo.gmpHigh ?: return null
+        return if (low < high) "${Fmt.rupee(low)} to ${Fmt.rupee(high)}" else null
+    }
+
     /** Live IPOs, with every IPO that has no quoted GMP after the ones that do. */
     fun rows(ipos: List<IpoSummary>, type: TypeFilter, sort: GmpSort): List<IpoSummary> {
         val (quoted, unquoted) = ipos.filter { isLive(it) && type.matches(it.type) }.partition { it.gmp != null }

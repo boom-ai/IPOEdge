@@ -49,8 +49,8 @@ export function parseBseIssues(html: string, now: Date, fetchedAt: string): Sour
 
 /**
  * BSE's own Angular app reads https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1 (path mined from the
- * site bundle). Akamai answers 403 to datacenter IPs, so the response shape could NOT be observed; this parser therefore sniffs
- * keys by name and only emits what it can read. Treat BSE as unverified until a capture shows rows (see docs/DATA_SOURCES.md).
+ * site bundle). It is refused from some cloud IPs and answers from others. Shape observed 2026-12-28: { Table: [{ Scrip_Name, Start_Dt,
+ * End_Dt, Price_Band "100.00 - 106.00", IR_flag, eXCHANGE_PLATFORM }] }.
  */
 export const BSE_API = "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1";
 
@@ -64,7 +64,9 @@ export function parseBseJson(json: unknown, now: Date, fetchedAt: string): Sourc
     : (Object.values(root ?? {}).find((v) => Array.isArray(v) && v.length && typeof v[0] === "object") as Record<string, unknown>[] | undefined) ?? [];
   const out: SourceRecord[] = [];
   for (const r of rows) {
-    const raw = keyed(r, /^(security_?name|issue_?name|company|name)/i);
+    // The feed mixes in rights issues, buybacks, takeovers and debt: IR_flag tells them apart.
+    if (typeof r.IR_flag === "string" && r.IR_flag !== "IPO") continue;
+    const raw = keyed(r, /^(security_?name|scrip_?name|issue_?name|company|name)/i);
     if (typeof raw !== "string") continue;
     const { name } = cleanDisplayName(raw);
     const plat = String(keyed(r, /platform|exchange/i) ?? "") + " " + String(keyed(r, /type|category/i) ?? "") + " " + raw;

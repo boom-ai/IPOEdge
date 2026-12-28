@@ -9,13 +9,16 @@ import { normalizeRegistrar } from "./util/registrar";
 import { round2 } from "./util/num";
 
 /** Official exchange data first, then aggregators. */
-const DEFAULT_ORDER: SourceName[] = ["nse", "nsedetail", "bse", "nsequote", "chittorgarh", "chsub", "investorgain", "ipowatch"];
+const DEFAULT_ORDER: SourceName[] = ["nse", "nsedetail", "bse", "nsequote", "chittorgarh", "chsub", "investorgain", "ipowatch", "gmpwala", "ipomaster"];
+/** Sources that only know a GMP; they enrich an IPO but never create one. */
+const GMP_ONLY: SourceName[] = ["gmpwala", "ipomaster"];
+const GMP_MAX_AGE_MS = 3 * 86_400_000;
 const FIELD_ORDER: Partial<Record<FieldKey, SourceName[]>> = {
-  gmp: ["investorgain", "ipowatch"],
-  gmpUpdatedAt: ["investorgain", "ipowatch"],
+  gmp: ["gmpwala", "ipomaster", "investorgain", "ipowatch"],
+  gmpUpdatedAt: ["gmpwala", "ipomaster", "investorgain", "ipowatch"],
   listingPrice: ["nsequote", "nse", "investorgain", "ipowatch", "chittorgarh"],
   currentPrice: ["nsequote", "nse"],
-  logoUrl: ["chittorgarh"],
+  logoUrl: ["chittorgarh", "ipowatch"],
   registrarName: ["chittorgarh", "nse", "bse"],
   type: ["nse", "nsedetail", "bse", "chittorgarh", "investorgain", "ipowatch"],
 };
@@ -62,7 +65,7 @@ export function emptyDetail(): Omit<IpoDetail, "id" | "name" | "status"> {
     symbol: null, logoUrl: null, type: "MAINBOARD", exchanges: [],
     openDate: null, closeDate: null, allotmentDate: null, refundDate: null, creditDate: null, listingDate: null,
     priceBandLow: null, priceBandHigh: null, lotSize: null, issueSizeCr: null,
-    gmp: null, gmpUpdatedAt: null, estListingPrice: null, gmpPercent: null,
+    gmp: null, gmpUpdatedAt: null, gmpLow: null, gmpHigh: null, estListingPrice: null, gmpPercent: null,
     subscriptionTotal: null, subscriptionUpdatedAt: null,
     listingPrice: null, currentPrice: null, listingGainPercent: null, registrar: null,
     about: null, faceValue: null, freshIssueCr: null, ofsCr: null, marketCapCr: null,
@@ -112,7 +115,12 @@ export function mergeCluster(cluster: SourceRecord[], opts: MergeOptions): IpoDe
     if (p) { (d as unknown as Record<string, unknown>)[k] = p.value; note(k, p.rec); }
   }
   // GMP value and its timestamp must come from the same record.
-  const g = pick(cluster, "gmp");
+  // A source that has been failing for days must not keep showing its last number.
+  const quoted = cluster.filter((r) => r.fields.gmp != null && !(now.getTime() - Date.parse(r.fetchedAt) > GMP_MAX_AGE_MS));
+  const g = pick(quoted, "gmp");
+  const quotes = quoted.map((r) => r.fields.gmp as number);
+  d.gmpLow = quotes.length ? Math.min(...quotes) : null;
+  d.gmpHigh = quotes.length ? Math.max(...quotes) : null;
   if (g) { d.gmp = g.value as number; d.gmpUpdatedAt = g.rec.fields.gmpUpdatedAt ?? null; }
   else { d.gmp = null; d.gmpUpdatedAt = null; }
   // Price band low/high are a pair: take both from the record that has high.
@@ -221,7 +229,8 @@ export function mergeAll(records: SourceRecord[], opts: MergeOptions): IpoDetail
   for (const c of clusters) {
     const d = mergeCluster(c, opts);
     // a record without any date/price/gmp is noise
-    if (!c.some((r) => r.source !== "nsequote")) continue;
+    if (!c.some((r) => r.source !== "nsequote" && !GMP_ONLY.includes(r.source))) continue;
+    if (/\b(invit|reit)\b/i.test(d.name)) continue;   // trusts are not IPOs in the contract sense
     if (!withinRetention(d, opts.now)) continue;
     let id = d.id, n = 2;
     while (used.has(id)) id = `${d.id}-${n++}`;
@@ -236,7 +245,7 @@ export function mergeAll(records: SourceRecord[], opts: MergeOptions): IpoDetail
 
 const SUMMARY_KEYS: (keyof IpoSummary)[] = [
   "id", "name", "symbol", "logoUrl", "type", "exchanges", "status", "openDate", "closeDate", "allotmentDate", "refundDate",
-  "creditDate", "listingDate", "priceBandLow", "priceBandHigh", "lotSize", "issueSizeCr", "gmp", "gmpUpdatedAt",
+  "creditDate", "listingDate", "priceBandLow", "priceBandHigh", "lotSize", "issueSizeCr", "gmp", "gmpUpdatedAt", "gmpLow", "gmpHigh",
   "estListingPrice", "gmpPercent", "subscriptionTotal", "subscriptionUpdatedAt", "listingPrice", "currentPrice",
   "listingGainPercent", "registrar",
 ];
@@ -264,7 +273,7 @@ export function carryHistory(prev: IpoDetail | null, next: IpoDetail, now: Date)
     });
   }
   const gmpHistory = [...(prev?.gmpHistory ?? [])];
-  if (next.gmp !== null) {
+  if (next.gmp !== null && next.status !== "LISTED") {
     const i = gmpHistory.findIndex((x) => x.date === today);
     if (i >= 0) gmpHistory[i] = { date: today, gmp: next.gmp }; else gmpHistory.push({ date: today, gmp: next.gmp });
   }

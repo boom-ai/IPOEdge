@@ -56,7 +56,7 @@ describe("other adapters + timeout", () => {
   });
   it("ipowatch layout change -> error (so stale data is kept)", async () => {
     const f = fakeFetch({ "ipowatch.in": () => new Response("<html>redesign</html>") });
-    await expect(runIpowatch({ fetch: f, now: NOW, previous: [], known: [] })).rejects.toThrow(/no GMP rows/);
+    await expect(runIpowatch({ fetch: f, now: NOW, previous: [], known: [] })).rejects.toThrow(/no IPO rows/);
   });
   it("fetchWithTimeout aborts", async () => {
     const hang: FetchFn = (_u, init) => new Promise((_res, rej) => init?.signal?.addEventListener("abort", () => rej(new Error("aborted"))));

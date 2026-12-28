@@ -56,15 +56,24 @@ rmSync(join(out, "ipos"), { recursive: true, force: true });
 mkdirSync(join(out, "ipos"), { recursive: true });
 mkdirSync(join(out, "history"), { recursive: true });
 
+const docs = await readDocs(kv, now);
+const hist = new Map([...docs.values()].flatMap((d) => d.ipos.map((h) => [h.id, h] as const)));
 const summaries = [];
-for (const s of list) {
-  const d = await store.readIpo(kv, s.id);
-  if (d) write(`ipos/${s.id}.json`, d);
-  summaries.push({ ...s, ...gmpTrend(d?.gmpHistory ?? []) });
+for (const s0 of list) {
+  // Listed prices of issues without a live NSE symbol are known only to the history (bhavcopy + performance tracker).
+  const h = s0.status === "LISTED" ? hist.get(s0.id) : undefined;
+  const fill = h ? {
+    symbol: s0.symbol ?? h.symbol,
+    listingPrice: s0.listingPrice ?? h.listingOpen,
+    currentPrice: s0.currentPrice ?? h.currentPrice,
+    listingGainPercent: s0.listingGainPercent ?? h.listingGainPercent,
+  } : {};
+  const d = await store.readIpo(kv, s0.id);
+  if (d) write(`ipos/${s0.id}.json`, { ...d, ...fill });
+  summaries.push({ ...s0, ...fill, ...gmpTrend(d?.gmpHistory ?? []) });
 }
 write("ipos.json", { updatedAt: now.toISOString(), ipos: summaries });
 
-const docs = await readDocs(kv, now);
 const live = new Set(list.map((i) => i.id));
 for (const [year, doc] of docs) {
   write(`history/${year}.json`, historyView(new Map([[year, doc]]), now, { year }));
@@ -75,5 +84,5 @@ const health = await store.readHealth(kv);
 write("health.json", { ...store.toHealth(health), updatedAt: now.toISOString() });
 
 const has = (f: (i: (typeof list)[number]) => unknown) => list.filter((i) => f(i) !== null).length;
-console.log(`published ${list.length} IPOs (gmp ${has((i) => i.gmp)}, subscription ${has((i) => i.subscriptionTotal)}, logo ${has((i) => i.logoUrl)}), history ${[...docs.values()].reduce((n, d) => n + d.ipos.length, 0)}, files ${readdirSync(join(out, "ipos")).length}`);
+console.log(`published ${list.length} IPOs (gmp ${has((i) => i.gmp)}, upcoming ${list.filter((i) => i.status === "UPCOMING").length}, subscription ${has((i) => i.subscriptionTotal)}, logo ${has((i) => i.logoUrl)}), history ${[...docs.values()].reduce((n, d) => n + d.ipos.length, 0)}, files ${readdirSync(join(out, "ipos")).length}`);
 for (const h of health) console.log(`  ${h.name}: ok=${h.lastSuccessAt ?? "never"}${h.lastError ? ` err=${h.lastError}` : ""}`);
