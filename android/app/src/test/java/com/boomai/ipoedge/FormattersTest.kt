@@ -62,6 +62,8 @@ class FormattersTest {
         assertEquals("2.13 Cr", Fmt.countCompact(21315200.0))
         assertEquals("4,800", Fmt.countCompact(4800.0))
         assertEquals("—", Fmt.countCompact(null))
+        assertEquals("6.0", Fmt.fixed1(6.0))
+        assertEquals("1,234.6", Fmt.fixed1(1234.56))
         assertEquals("Oswal Cables", Fmt.shortName("Oswal Cables Limited"))
         assertEquals("Limited Editions", Fmt.shortName("Limited Editions Ltd."))
         assertEquals("Sep '26", Fmt.periodShort("30 Sep 2026"))

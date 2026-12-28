@@ -146,9 +146,12 @@ export function mergeCluster(cluster: SourceRecord[], opts: MergeOptions): IpoDe
 
   // subscription: official sources first (the freshest NSE snapshot wins), aggregators only fill what is missing
   const sub = { ...d.subscription } as Subscription;
+  // NSE's SME feed has no category ratios and its "total" bids omit individual investors, so for SME issues the complete
+  // chittorgarh table goes first. Mixing the two gave totals smaller than one of their own parts.
+  const smeTable = (r: SourceRecord) => d.type === "SME" && r.source === "chsub" && !!r.fields.subscription?.categories?.some((c) => c.category === "TOTAL" && c.times !== null);
   const grp = (r: SourceRecord) => (r.source === "nse" || r.source === "nsedetail" ? 0 : r.source === "bse" ? 1 : 2);
   const subOrder = cluster.filter((r) => r.fields.subscription).sort((a, b) =>
-    grp(a) - grp(b) || (grp(a) <= 1 ? b.fetchedAt.localeCompare(a.fetchedAt) : 0) || DEFAULT_ORDER.indexOf(a.source) - DEFAULT_ORDER.indexOf(b.source));
+    Number(smeTable(b)) - Number(smeTable(a)) || grp(a) - grp(b) || (grp(a) <= 1 ? b.fetchedAt.localeCompare(a.fetchedAt) : 0) || DEFAULT_ORDER.indexOf(a.source) - DEFAULT_ORDER.indexOf(b.source));
   for (const key of SUB_KEYS) {
     for (const r of subOrder) {
       const v = r.fields.subscription?.[key];

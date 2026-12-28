@@ -213,7 +213,7 @@ private fun EventRow(e: CalendarEvent, onClick: () -> Unit) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(10.dp).clip(CircleShape).background(kindColor(e.kind)))
             Spacer(Modifier.size(10.dp))
-            Text(e.ipoName, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            Text(Fmt.shortName(e.ipoName), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             Text(e.kind.label, style = MaterialTheme.typography.labelMedium, color = kindColor(e.kind))
         }
     }

@@ -477,7 +477,7 @@ private fun FinancialsCard(extras: IpoExtras) {
             // Newest four periods as columns, so nothing is cut off on a phone.
             val f = extras.financials.take(4)
             fun row(label: String, pick: (com.boomai.ipoedge.data.remote.FinancialRow) -> Double?) =
-                if (f.any { pick(it) != null }) listOf(label) + f.map { Fmt.number(pick(it), 1, padDecimals = true) } else null
+                if (f.any { pick(it) != null }) listOf(label) + f.map { Fmt.fixed1(pick(it)) } else null
             DataTable(
                 headers = listOf("") + f.map { Fmt.periodShort(it.period) },
                 rows = listOfNotNull(
@@ -631,7 +631,7 @@ private fun CalculatorCard(summary: IpoSummary) {
             )
         }
         Spacer(Modifier.height(12.dp))
-        KeyValueRow("Issue price (upper band)", Fmt.rupee(summary.priceBandHigh))
+        KeyValueRow("Issue price", Fmt.rupee(summary.priceBandHigh))
         KeyValueRow("Lot size", Fmt.count(summary.lotSize))
         KeyValueRow("Quantity", if (lots != null && summary.lotSize != null) Fmt.count(lots * summary.lotSize) else Fmt.DASH)
         KeyValueRow("Investment", Fmt.rupee(result?.invested))

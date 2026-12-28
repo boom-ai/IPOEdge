@@ -137,6 +137,13 @@ object Fmt {
         else -> count(v)
     }
 
+    /** Exactly one decimal, for columns of figures: 6.0 -> "6.0". */
+    fun fixed1(v: Double?): String {
+        if (!v.isUsable()) return DASH
+        val body = number(v, 1, padDecimals = true)
+        return if ('.' in body) body else "$body.0"
+    }
+
     /** Company name without the legal suffix, for tight spaces: "Oswal Cables Limited" -> "Oswal Cables". */
     fun shortName(name: String): String =
         name.trim().replace(Regex("\\s+(private\\s+)?(limited|ltd\\.?)$", RegexOption.IGNORE_CASE), "").ifEmpty { name }

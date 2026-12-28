@@ -57,7 +57,7 @@ private fun sourceLabel(src: String?): String? = when (src) {
     "NSE" -> "NSE"
     "BSE" -> "BSE"
     "COMBINED" -> "NSE + BSE combined"
-    "AGGREGATOR" -> "Aggregator (not exchange data)"
+    "AGGREGATOR" -> "Chittorgarh"
     else -> null
 }
 
@@ -188,11 +188,18 @@ private fun CategoryTable(summary: IpoSummary, sub: Subscription?) {
         Text("Offered and bid are in shares. L = lakh, Cr = crore.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val more = rows.filter { it.data.applications != null || it.data.amountCr != null }
         if (more.isNotEmpty()) {
+            val hasApps = more.any { it.data.applications != null }
+            val hasAmount = more.any { it.data.amountCr != null }
             Spacer(Modifier.height(12.dp))
             DataTable(
-                headers = listOf("Category", "Applications", "Amount (₹ Cr)"),
-                rows = more.map { listOf(it.label, Fmt.count(it.data.applications), Fmt.number(it.data.amountCr, 2, padDecimals = true)) },
-                weights = listOf(1.4f, 1f, 1.1f),
+                headers = listOfNotNull("Category", "Applications".takeIf { hasApps }, "Amount (₹ Cr)".takeIf { hasAmount }),
+                rows = more.map {
+                    listOfNotNull(
+                        it.label,
+                        Fmt.count(it.data.applications).takeIf { _ -> hasApps },
+                        Fmt.number(it.data.amountCr, 2, padDecimals = true).takeIf { _ -> hasAmount },
+                    )
+                },
                 boldLastRow = more.last().key == "TOTAL",
             )
         }

@@ -76,7 +76,7 @@ fun GmpScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            ScreenHeader("GMP", "Grey market premium. Unofficial, can change quickly.", onBack) {
+            ScreenHeader("GMP", "Grey market premium (unofficial)", onBack) {
                 SortMenu(GmpSort.entries, sort, { it.label }) { sort = it }
             }
             Row(
