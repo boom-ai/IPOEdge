@@ -1,0 +1,11 @@
+User-agent: *
+
+Disallow: /api/
+Disallow: /includes/
+Disallow: /vendor/
+Disallow: /cache/
+Disallow: /cron/
+
+Allow: /
+
+Sitemap: https://mainboardgmp.com/sitemap.xml
