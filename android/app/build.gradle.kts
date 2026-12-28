@@ -14,8 +14,8 @@ android {
         applicationId = "com.boomai.ipoedge"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.1.0"
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0) + 100
+        versionName = "2.2.0"
     }
 
     buildFeatures {
@@ -24,8 +24,17 @@ android {
     }
 
     signingConfigs {
-        // Release is signed with the debug key so CI APKs are installable.
-        getByName("debug")
+        // CI provides the permanent key through these variables (see .github/workflows/android.yml); without it the debug key is used.
+        val storePath = System.getenv("SIGNING_STORE_FILE")
+        if (!storePath.isNullOrBlank()) {
+            create("permanent") {
+                storeFile = file(storePath)
+                storeType = "PKCS12"
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = "ipoedge"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -35,7 +44,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("permanent") ?: signingConfigs.getByName("debug")
         }
     }
 
