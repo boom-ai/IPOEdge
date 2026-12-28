@@ -3,45 +3,52 @@ Updated 1 h ago
 Sort
 Calendar
 Watchlist
-Open now 4
-Closing today 0
-Allotment today 4
 Search IPOs
-Open 4
-Upcoming 5
-Allotment 6
-Listed 29
+Open
+4
+Upcoming
+5
+Allotment
+6
+Listed
+29
 All
 Mainboard
 SME
+Allotment today · 4
 Anjali Labtech
 Mainboard
 Listed
-Price band
+Issue price
 ₹539
-Listing open
+Listed at
 ₹807.40
-Current
+Now
 ₹837.35
+Listed
+Today
 Listing gain
 +49.8%
-Current gain
-+55.35%
-Listed today
+Gain now
++55.4%
 Apar Advertisers
 SME
 Listed
-Price band
+Issue price
 ₹75
-Listing open
+Listed at
 ₹80
-Current
+Now
 —
+Listed
+Today
 Listing gain
-+6.67%
-Current gain
++6.7%
+Gain now
 —
-Listed today
+Carlsberg India
+Mainboard
+Listed
 IPOs
 GMP
 History

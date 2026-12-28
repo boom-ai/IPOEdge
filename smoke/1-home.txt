@@ -3,45 +3,52 @@ Updated 1 h ago
 Sort
 Calendar
 Watchlist
-Open now 4
-Closing today 0
-Allotment today 4
 Search IPOs
-Open 4
-Upcoming 5
-Allotment 6
-Listed 29
+Open
+4
+Upcoming
+5
+Allotment
+6
+Listed
+29
 All
 Mainboard
 SME
-Oswal Cables Limited
+Allotment today · 4
+Oswal Cables
 Mainboard
 Open
-Price band
-₹100 – ₹106
+Price
+₹100–106
 GMP
 +₹3 (+2.8%)
 Est. listing
 ₹109
-Subscription
-0.42x
 Lot size
 141
-Closes 30 Dec
-Shriram Food Industry Limited
+Subscribed
+0.42x
+Closes
+30 Dec
+Shriram Food Industry
 Mainboard
 Open
-Price band
-₹52 – ₹57
+Price
+₹52–57
 GMP
 +₹5 (+8.8%)
 Est. listing
 ₹62
-Subscription
-2.82x
 Lot size
 260
-Closes 30 Dec
+Subscribed
+2.82x
+Closes
+30 Dec
+Transline Technologies
+Mainboard
+Open
 IPOs
 GMP
 History

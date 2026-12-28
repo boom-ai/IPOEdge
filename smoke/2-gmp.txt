@@ -1,13 +1,11 @@
+Back
 GMP
-Grey market premium. Unofficial, and can change quickly.
+Grey market premium. Unofficial, can change quickly.
+Sort
 All
 Mainboard
 SME
-Sort
-GMP %
-Profit per lot
-Listing soon
-Conceptia Technologies Limited
+Conceptia Technologies
 SME
 Open
 +₹45
@@ -18,9 +16,8 @@ Est. listing
 ₹126
 Est. profit/lot
 +₹72,000
-Sites quote ₹45 to ₹50
-GMP as of 28 Dec, 6:02 pm
-Shriram Food Industry Limited
+Sites quote ₹45 to ₹50 · as of 28 Dec, 6:02 pm
+Shriram Food Industry
 Mainboard
 Open
 +₹5
@@ -31,7 +28,7 @@ Est. listing
 ₹62
 Est. profit/lot
 +₹1,300
-GMP as of 28 Dec, 6:02 pm
+As of 28 Dec, 6:02 pm
 SC
 Supreet Chemicals
 Mainboard
@@ -44,8 +41,12 @@ Est. listing
 ₹150
 Est. profit/lot
 +₹840
-Sites quote ₹6 to ₹8
-GMP as of 28 Dec, 6:02 pm
+Sites quote ₹6 to ₹8 · as of 28 Dec, 6:02 pm
+Oswal Cables
+Mainboard
+Open
++₹3
++2.8%
 IPOs
 GMP
 History

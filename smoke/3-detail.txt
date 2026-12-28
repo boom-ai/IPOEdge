@@ -1,9 +1,9 @@
-Conceptia Technologies Limited
+Conceptia Technologies
 CONCEPTIA · NSE EMERGE
 SME
 Open
-Price band
-₹77 – ₹81
+Price
+₹77–81
 Lot size
 1,600
 Issue size
@@ -23,10 +23,12 @@ Issue size
 ₹21.07 Cr
 Fresh issue
 ₹21.07 Cr
-Offer for sale
-—
+Face value
+₹10
+Registrar
+Integrated Registry Management Services Pvt.Ltd.
 Back
-Conceptia Technologies Limited
+Conceptia Technologies
 Add to watchlist
 Share
 Check allotment

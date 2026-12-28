@@ -1,49 +1,51 @@
-Category
-Lots
-Shares
-Amount
-Retail
-2
-3,200
-₹2,59,200
-S-HNI
-3–7
-4,800
-₹3,88,800
-B-HNI
-8
-12,800
-₹10,36,800
-Subscription
-as of 28 Dec, 5:00 pm
-Full subscription breakdown
-Category
-Subscribed
-QIB (ex-anchor)
-0.01x
-NII (HNI)
-57.12x
-bNII (above ₹10L)
-62.69x
-sNII (₹2–10L)
-46x
-Retail
-50.42x
-Total
-34.46x
-Day-wise
-Date
-QIB
-NII
-Retail
-Total
-28 Dec
-0.01x
-57.12x
-50.42x
-34.46x
+Only one GMP data point so far (+₹45 on 28 Dec).
+Financials
+₹ crore
+Jun '26
+Mar '26
+Mar '25
+Mar '24
+Revenue
+16.3
+92.3
+63.4
+68.8
+Profit
+1.1
+6
+1.8
+3.1
+Assets
+42.9
+39.6
+35.5
+26.8
+Net worth
+22.4
+21.2
+15.4
+13.6
+Borrowing
+7
+4.3
+5.3
+2.5
+Key metrics
+ROE
+5%
+ROCE
+5.9%
+PAT margin
+6.8%
+Debt / equity
+0.31
+P/E (post issue)
+17.88
+Anchor investors
+Anchor date
+24 Dec 2026
 Back
-Conceptia Technologies Limited
+Conceptia Technologies
 Add to watchlist
 Share
 Check allotment

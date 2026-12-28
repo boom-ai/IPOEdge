@@ -1,5 +1,7 @@
+Back
 History
 Past IPOs and how they listed
+Sort
 Search past IPOs
 All years
 2026
@@ -9,20 +11,18 @@ All years
 All
 Mainboard
 SME
-Sort
-Listing date
 IPOs
 356
-Avg listing gain
+Avg gain
 +11.6%
 Median
 +2.8%
 Positive
 61%
-Gain stats use the 218 IPOs with a known listing price.
+Listing gains, from the 218 IPOs with a known listing price.
 Anjali Labtech
 Mainboard
-Listed 28 Dec 2026
+28 Dec 2026
 +49.8%
 listing gain
 Issue price
@@ -33,7 +33,7 @@ Current gain
 +55.4%
 Apar Advertisers
 SME
-Listed 28 Dec 2026
+28 Dec 2026
 +6.7%
 listing gain
 Issue price
@@ -44,7 +44,7 @@ Current gain
 —
 Appl Containers
 Mainboard
-Listed 24 Dec 2026
+24 Dec 2026
 +3.8%
 listing gain
 IPOs
