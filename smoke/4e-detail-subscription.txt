@@ -1,8 +1,3 @@
-Lot size
-Category
-Lots
-Shares
-Amount
 Retail
 2
 3,200
@@ -32,6 +27,13 @@ Retail
 Total
 37.55x
 Full breakdown and day by day
+Grey market premium
+as of 28 Dec, 7:37 pm
+GMP
++₹45 (+55.6%)
+Est. listing
+₹126
+Only one GMP data point so far (+₹45 on 28 Dec).
 Back
 Conceptia Technologies
 Add to watchlist
