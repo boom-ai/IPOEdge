@@ -26,7 +26,7 @@ class AppContainer(context: Context) {
     }
 
     private val httpClient = IpoApi.buildClient()
-    val api = IpoApi(BuildConfig.API_BASE, httpClient, json)
+    val api = IpoApi(httpClient, json)
 
     private val database: AppDatabase =
         Room.databaseBuilder(appContext, AppDatabase::class.java, "ipoedge.db")

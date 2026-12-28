@@ -6,9 +6,6 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-val apiBase: String = (project.findProperty("ipoedge.apiBase") as String?)
-    ?: "https://ipoedge-worker.YOUR-SUBDOMAIN.workers.dev"
-
 android {
     namespace = "com.boomai.ipoedge"
     compileSdk = 35
@@ -17,9 +14,8 @@ android {
         applicationId = "com.boomai.ipoedge"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
-        buildConfigField("String", "API_BASE", "\"${apiBase.trimEnd('/')}\"")
+        versionCode = 2
+        versionName = "2.0.0"
     }
 
     buildFeatures {

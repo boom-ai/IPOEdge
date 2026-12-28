@@ -5,19 +5,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import okhttp3.HttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-/** Typed errors for the Worker API (contract rule 5). */
+/** Typed errors for the data source (contract rule 5). */
 sealed class ApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {
     class Network(cause: Throwable) : ApiException("Network error", cause)
-    class Http(val code: Int, val serverMessage: String?) : ApiException("HTTP $code")
+    class Http(val code: Int) : ApiException("HTTP $code")
     class Parse(cause: Throwable) : ApiException("Unexpected response", cause)
 
     /** Short text safe to show in the UI. */
@@ -30,34 +26,37 @@ sealed class ApiException(message: String, cause: Throwable? = null) : Exception
 
 fun Throwable.toUserMessage(): String = (this as? ApiException)?.userMessage() ?: "Something went wrong"
 
+/** One place the published JSON files can be read from. */
+data class DataMirror(val prefix: String, val suffix: String = "", val accept: String = "application/json") {
+    fun url(path: String): String = prefix + path + suffix
+}
+
+/**
+ * Reads the static JSON that the repo's "IPO data" GitHub workflow publishes to the `data` branch.
+ * Several mirrors serve the same files because some Indian networks block raw.githubusercontent.com.
+ */
 class IpoApi(
-    baseUrl: String,
     private val client: OkHttpClient,
     private val json: Json,
+    private val mirrors: List<DataMirror> = DEFAULT_MIRRORS,
 ) {
-    private val base: HttpUrl = baseUrl.toHttpUrl()
+    /** Index of the mirror that answered last, tried first next time. */
+    @Volatile
+    private var preferred = 0
 
-    suspend fun listIpos(): IpoListResponse {
-        val url = base.newBuilder().addPathSegments("v1/ipos").build()
-        val body = fetchBody(url)
-        return decode(body) { json.decodeFromString(IpoListResponse.serializer(), it) }
-    }
+    suspend fun listIpos(): IpoListResponse =
+        decode(fetchBody("v1/ipos.json")) { json.decodeFromString(IpoListResponse.serializer(), it) }
 
-    /** GET /v1/history?year=&type=&q= (all parameters optional). */
+    /** Past IPOs of one year (null = all years), filtered on the device. */
     suspend fun history(year: Int?, type: String?, query: String?): HistoryResponse {
-        val url = base.newBuilder().addPathSegments("v1/history").apply {
-            if (year != null) addQueryParameter("year", year.toString())
-            if (!type.isNullOrBlank()) addQueryParameter("type", type)
-            if (!query.isNullOrBlank()) addQueryParameter("q", query.trim())
-        }.build()
-        val body = fetchBody(url)
-        return decode(body) { json.decodeFromString(HistoryResponse.serializer(), it) }
+        val all = decode(fetchBody("v1/history/${year ?: "all"}.json")) { json.decodeFromString(HistoryResponse.serializer(), it) }
+        return all.copy(ipos = filterHistory(all.ipos, type, query))
     }
 
-    /** Raw JSON body of /v1/ipos/{id} (stored verbatim in the cache after validation by [parseDetail]). */
+    /** Raw JSON body of one IPO (stored verbatim in the cache after validation by [parseDetail]). */
     suspend fun fetchDetailBody(id: String): String {
-        val url = base.newBuilder().addPathSegments("v1/ipos").addPathSegment(id).build()
-        return fetchBody(url)
+        if (!SAFE_ID.matches(id)) throw ApiException.Http(404)
+        return fetchBody("v1/ipos/$id.json")
     }
 
     fun parseDetail(body: String): IpoDetail = decode(body) {
@@ -75,41 +74,62 @@ class IpoApi(
         throw ApiException.Parse(e)
     }
 
-    /** Connect 10s / read 20s come from the shared client; 2 retries with exponential backoff on IO errors and 5xx. */
-    private suspend fun fetchBody(url: HttpUrl): String = withContext(Dispatchers.IO) {
-        var attempt = 0
+    /** Tries every mirror, starting with the last good one, and goes round once more after a short pause. */
+    private suspend fun fetchBody(path: String): String = withContext(Dispatchers.IO) {
         var last: ApiException? = null
-        while (attempt <= MAX_RETRIES) {
-            val request = Request.Builder().url(url).header("Accept", "application/json").build()
-            try {
-                client.newCall(request).execute().use { resp ->
-                    val text = resp.body?.string().orEmpty()
-                    if (resp.isSuccessful) return@withContext text
-                    val err = ApiException.Http(resp.code, errorMessage(text))
-                    if (resp.code < 500) throw err // 4xx: retrying will not help
-                    last = err
+        for (round in 0 until ROUNDS) {
+            if (round > 0) delay(BACKOFF_MS)
+            var notFound = 0
+            val start = preferred
+            for (k in mirrors.indices) {
+                val index = (start + k) % mirrors.size
+                val mirror = mirrors[index]
+                try {
+                    val request = Request.Builder().url(mirror.url(path)).header("Accept", mirror.accept).build()
+                    client.newCall(request).execute().use { resp ->
+                        val text = resp.body?.string().orEmpty()
+                        // A blocked network can answer 200 with its own HTML page, so the body must look like our JSON.
+                        if (resp.isSuccessful && looksLikeJson(text)) {
+                            preferred = index
+                            return@withContext text
+                        }
+                        if (resp.code == 404) notFound++
+                        last = if (resp.isSuccessful) ApiException.Parse(IOException("not JSON")) else ApiException.Http(resp.code)
+                    }
+                } catch (e: IOException) {
+                    last = ApiException.Network(e)
                 }
-            } catch (e: IOException) {
-                last = ApiException.Network(e)
             }
-            attempt++
-            if (attempt <= MAX_RETRIES) delay(BACKOFF_MS * (1L shl (attempt - 1)))
+            if (notFound == mirrors.size) throw ApiException.Http(404)
         }
         throw last ?: ApiException.Network(IOException("request failed"))
     }
 
-    private fun errorMessage(body: String): String? = try {
-        ((json.parseToJsonElement(body) as? JsonObject)?.get("error") as? JsonPrimitive)?.content
-    } catch (e: Exception) {
-        null
-    }
-
     companion object {
-        const val MAX_RETRIES = 2
-        const val BACKOFF_MS = 500L
+        private const val ROUNDS = 2
+        private const val BACKOFF_MS = 700L
+        private const val REPO = "boom-ai/IPOEdge"
+        private const val BRANCH = "data"
+        private val SAFE_ID = Regex("[A-Za-z0-9._-]+")
+
+        val DEFAULT_MIRRORS = listOf(
+            DataMirror("https://raw.githubusercontent.com/$REPO/$BRANCH/"),
+            DataMirror("https://api.github.com/repos/$REPO/contents/", "?ref=$BRANCH", "application/vnd.github.raw+json"),
+            DataMirror("https://cdn.jsdelivr.net/gh/$REPO@$BRANCH/"),
+        )
+
+        fun looksLikeJson(body: String): Boolean = body.trimStart().startsWith("{")
+
+        fun filterHistory(ipos: List<HistoryIpo>, type: String?, query: String?): List<HistoryIpo> {
+            val q = query?.trim().orEmpty()
+            return ipos.filter { i ->
+                (type.isNullOrBlank() || i.type.name == type) &&
+                    (q.isEmpty() || i.name.contains(q, ignoreCase = true) || i.symbol.equals(q, ignoreCase = true))
+            }
+        }
 
         fun buildClient(): OkHttpClient = OkHttpClient.Builder()
-            .connectTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .build()
     }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -68,6 +69,7 @@ import com.boomai.ipoedge.util.TypeFilter
 fun HomeScreen(
     onOpenIpo: (String) -> Unit,
     onOpenWatchlist: () -> Unit,
+    onOpenCalendar: () -> Unit,
     onCompare: (List<String>) -> Unit,
 ) {
     val container = LocalAppContainer.current
@@ -106,6 +108,9 @@ fun HomeScreen(
                             )
                         }
                     }
+                }
+                IconButton(onClick = onOpenCalendar) {
+                    Icon(Icons.Filled.CalendarMonth, contentDescription = "Calendar", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 IconButton(onClick = onOpenWatchlist) {
                     Icon(Icons.Filled.StarBorder, contentDescription = "Watchlist", tint = MaterialTheme.colorScheme.onSurfaceVariant)

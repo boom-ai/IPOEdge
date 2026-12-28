@@ -58,14 +58,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Test and build release APK
-        env:
-          API_BASE: ${{ vars.API_BASE }}
-        run: |
-          ARGS=(testDebugUnitTest assembleRelease --stacktrace)
-          if [ -n "$API_BASE" ]; then
-            ARGS+=("-Pipoedge.apiBase=$API_BASE")
-          fi
-          ./gradlew "${ARGS[@]}"
+        run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

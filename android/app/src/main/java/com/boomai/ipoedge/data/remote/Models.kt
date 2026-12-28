@@ -45,6 +45,10 @@ data class IpoSummary(
     val currentPrice: Double? = null,
     val listingGainPercent: Double? = null,
     val registrar: RegistrarRef? = null,
+    /** Change against the previous recorded day, null until two days are recorded. */
+    val gmpChange: Double? = null,
+    /** Recent recorded GMPs, oldest first. */
+    val gmpTrend: List<GmpPoint> = emptyList(),
 )
 
 @Serializable

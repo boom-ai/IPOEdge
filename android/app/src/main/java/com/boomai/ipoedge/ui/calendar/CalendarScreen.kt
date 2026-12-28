@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -64,7 +65,7 @@ private fun kindColor(kind: CalendarEventKind): Color = when (kind) {
 }
 
 @Composable
-fun CalendarScreen(onOpenIpo: (String) -> Unit) {
+fun CalendarScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val ipos by container.repository.ipos.collectAsStateWithLifecycle(initialValue = emptyList())
     val today = Fmt.todayIst()
@@ -84,7 +85,12 @@ fun CalendarScreen(onOpenIpo: (String) -> Unit) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item("title") { Text("Calendar", style = MaterialTheme.typography.headlineSmall) }
+            item("title") {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    Text("Calendar", style = MaterialTheme.typography.headlineSmall)
+                }
+            }
             item("nav") {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { goto(month.minusMonths(1)) }) {

@@ -6,9 +6,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.CreditCard
@@ -37,6 +36,7 @@ import com.boomai.ipoedge.ui.compare.CompareScreen
 import com.boomai.ipoedge.ui.history.HistoryScreen
 import com.boomai.ipoedge.ui.subscription.SubscriptionScreen
 import com.boomai.ipoedge.ui.detail.DetailScreen
+import com.boomai.ipoedge.ui.gmp.GmpScreen
 import com.boomai.ipoedge.ui.home.HomeScreen
 import com.boomai.ipoedge.ui.pans.PansScreen
 import com.boomai.ipoedge.ui.watchlist.WatchlistScreen
@@ -51,6 +51,7 @@ private object Routes {
     const val DETAIL_PATTERN = "detail/{id}"
     const val HISTORY = "history"
     const val CALENDAR = "calendar"
+    const val GMP = "gmp"
     const val SUBSCRIPTION = "subscription"
     const val SUBSCRIPTION_PATTERN = "subscription/{id}"
     const val COMPARE = "compare"
@@ -66,7 +67,7 @@ private data class TopLevel(
 
 private val TOP_LEVEL = listOf(
     TopLevel(Routes.IPOS, "IPOs", Icons.Outlined.Home, Icons.Filled.Home),
-    TopLevel(Routes.CALENDAR, "Calendar", Icons.Outlined.CalendarMonth, Icons.Filled.CalendarMonth),
+    TopLevel(Routes.GMP, "GMP", Icons.AutoMirrored.Filled.TrendingUp, Icons.AutoMirrored.Filled.TrendingUp),
     TopLevel(Routes.HISTORY, "History", Icons.Outlined.History, Icons.Filled.History),
     TopLevel(Routes.ALLOTMENT, "Allotment", Icons.Outlined.CheckCircle, Icons.Filled.CheckCircle),
     TopLevel(Routes.PANS, "My PANs", Icons.Outlined.CreditCard, Icons.Filled.CreditCard),
@@ -120,13 +121,20 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
                 HomeScreen(
                     onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") },
                     onOpenWatchlist = { navController.navigate(Routes.WATCHLIST) { launchSingleTop = true } },
+                    onOpenCalendar = { navController.navigate(Routes.CALENDAR) { launchSingleTop = true } },
                     onCompare = { ids ->
                         navController.navigate("${Routes.COMPARE}/${android.net.Uri.encode(ids.joinToString(","))}")
                     },
                 )
             }
             composable(Routes.CALENDAR) {
-                CalendarScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+                CalendarScreen(
+                    onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.GMP) {
+                GmpScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
             }
             composable(Routes.HISTORY) {
                 HistoryScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
