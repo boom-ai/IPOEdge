@@ -1,0 +1,7 @@
+POST https://webnew.in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+body: {}
+status: 401 -> https://webnew.in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+type: application/json; charset=utf-8
+cookies: ak_bmsc
+-----
+{"Message":"There was an error processing the request.","StackTrace":"","ExceptionType":""}

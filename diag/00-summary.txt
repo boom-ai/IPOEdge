@@ -1,0 +1,41 @@
+01 200 26293 GET https://in.mpms.mufg.com/
+02 200 37480 GET https://in.mpms.mufg.com/Initial_Offer/public-issues.html
+03 200 5524 GET https://in.mpms.mufg.com/Initial_Offer/js/custom.js
+04 200 84265 GET https://in.mpms.mufg.com/Initial_Offer/js/slick.js
+05 200 13393 GET https://in.mpms.mufg.com/Initial_Offer/js/aes.js
+06 200 626 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+07 200 626 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+08 200 17 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+09 200 37481 GET https://in.mpms.mufg.com/initial_offer/public-issues.html
+10 200 5524 GET https://in.mpms.mufg.com/initial_offer/js/custom.js
+11 200 84265 GET https://in.mpms.mufg.com/initial_offer/js/slick.js
+12 200 13393 GET https://in.mpms.mufg.com/initial_offer/js/aes.js
+13 200 626 POST https://in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
+14 200 626 POST https://in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
+15 200 17 POST https://in.mpms.mufg.com/initial_offer/IPO.aspx/generateToken
+16 ERR GET https://linkintime.co.in/ fetch failed
+17 ERR GET https://linkintime.co.in/Initial_Offer/public-issues.html fetch failed
+18 ERR POST https://linkintime.co.in/Initial_Offer/IPO.aspx/GetDetails fetch failed
+19 ERR POST https://linkintime.co.in/Initial_Offer/IPO.aspx/GetDetails fetch failed
+20 ERR POST https://linkintime.co.in/Initial_Offer/IPO.aspx/generateToken fetch failed
+21 ERR GET https://linkintime.co.in/initial_offer/public-issues.html fetch failed
+22 ERR POST https://linkintime.co.in/initial_offer/IPO.aspx/GetDetails fetch failed
+23 ERR POST https://linkintime.co.in/initial_offer/IPO.aspx/GetDetails fetch failed
+24 ERR POST https://linkintime.co.in/initial_offer/IPO.aspx/generateToken fetch failed
+25 ERR GET https://www.linkintime.co.in/ fetch failed
+26 ERR GET https://www.linkintime.co.in/Initial_Offer/public-issues.html fetch failed
+27 ERR POST https://www.linkintime.co.in/Initial_Offer/IPO.aspx/GetDetails fetch failed
+28 ERR POST https://www.linkintime.co.in/Initial_Offer/IPO.aspx/GetDetails fetch failed
+29 ERR POST https://www.linkintime.co.in/Initial_Offer/IPO.aspx/generateToken fetch failed
+30 ERR GET https://www.linkintime.co.in/initial_offer/public-issues.html fetch failed
+31 ERR POST https://www.linkintime.co.in/initial_offer/IPO.aspx/GetDetails fetch failed
+32 ERR POST https://www.linkintime.co.in/initial_offer/IPO.aspx/GetDetails fetch failed
+33 ERR POST https://www.linkintime.co.in/initial_offer/IPO.aspx/generateToken fetch failed
+34 404 0 GET https://webnew.in.mpms.mufg.com/Initial_Offer/public-issues.html
+35 401 91 POST https://webnew.in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+36 401 91 POST https://webnew.in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+37 401 91 POST https://webnew.in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+38 404 0 GET https://webnew.in.mpms.mufg.com/initial_offer/public-issues.html
+39 401 91 POST https://webnew.in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
+40 401 91 POST https://webnew.in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
+41 401 91 POST https://webnew.in.mpms.mufg.com/initial_offer/IPO.aspx/generateToken

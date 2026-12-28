@@ -1,0 +1,6 @@
+GET https://webnew.in.mpms.mufg.com/Initial_Offer/public-issues.html
+body: -
+status: 404 -> https://webnew.in.mpms.mufg.com/Initial_Offer/public-issues.html
+type: null
+cookies: 
+-----

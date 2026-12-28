@@ -1,0 +1,2 @@
+POST https://www.linkintime.co.in/Initial_Offer/IPO.aspx/GetDetails
+ERR fetch failed

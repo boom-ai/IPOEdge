@@ -1,0 +1,183 @@
+GET https://in.mpms.mufg.com/Initial_Offer/js/custom.js
+body: -
+status: 200 -> https://in.mpms.mufg.com/Initial_Offer/js/custom.js
+type: application/javascript
+cookies: 
+-----
+$(document).ready(function () {
+
+    // Mobile menu
+    $('#menu').click(function () {
+        $(this).toggleClass('menu-open');
+        if ($(this).hasClass('menu-open')) {
+            $('.main-nav').slideDown(200);
+
+        } else {
+            $('.main-nav').slideUp(200);
+        }
+    });
+
+    // Scroll to top
+    $('a#scroll_top').click(function () {
+        $(this).hide();
+        $('html, body').animate({
+            scrollTop: 0
+        });
+    });
+
+    // Get current url
+    var url = window.location.href;
+
+    $('.top-nav li a').filter(function () {
+        return this.href == url;
+    }).addClass('active');
+
+    $('.main-nav li a').filter(function () {
+        return this.href == url;
+    }).addClass('active');
+
+    $('.inner-nav li a').filter(function () {
+        return this.href == url;
+    }).addClass('active');
+
+    $('.sub a').filter(function () {
+        return this.href == url;
+    }).parent().parent().parent().children().addClass('active');
+
+    // Accordion
+    $(function () {
+        $("#accordion, #faqaccordion1, #faqaccordion2, #faqaccordion3, #faqaccordion4, #faqaccordion5, #faqaccordion6, #faqaccordion7").accordion({
+            active: false,
+            collapsible: true,
+            heightStyle: "content"
+        });
+    });
+
+    var $con = $('.content-block');
+    var $tab = $('.inner-nav li');
+    var indexNum;
+
+    // Tab group
+    $con.hide(); //hide all content modules
+    $con.first().show(); //show latest content module at the start
+
+    $tab.click(function () {
+        showcontentblock($(this), $con, $tab);
+    });
+
+    //On Click Event
+    $("ul.glossaryTabs li").click(function () {
+
+        $("ul.glossaryTabs li").removeClass("active"); //Remove any "active" class
+        $(this).addClass("active"); //Add "active" class to selected tab
+        $(".tab_glossaryContent").hide(); //Hide all tab content
+
+        var activeTab = $(this).find("a").attr("href"); //Find the href attribute value to identify the active tab + content
+        $(activeTab).fadeIn(); //Fade in the active ID content
+        return false;
+    });
+});
+
+// Scroll button
+$(window).scroll(function () {
+    var scrolling_height = $(window).scrollTop();
+
+    var height_limit = 500;
+    if (scrolling_height > height_limit) {
+        $('a#scroll_top').css({
+            'display': 'block'
+        });
+    } else {
+        $('a#scroll_top').css({
+            'display': 'none'
+        });
+    }
+
+});
+
+jQuery(document).ready(function ($) {
+    var timelineBlocks = $('.cd-timeline-block'),
+        offset = 0.8; // how many callouts show on page load 
+
+    // hide timeline blocks which are outside the viewport
+    hideBlocks(timelineBlocks, offset);
+
+    // on scolling, show/animate timeline blocks when enter the viewport
+    $(window).on('scroll', function () {
+        (!window.requestAnimationFrame) ? setTimeout(function () {
+            showBlocks(timelineBlocks, offset);
+        }, 100) : window.requestAnimationFrame(function () {
+            showBlocks(timelineBlocks, offset);
+        });
+    });
+
+    function hideBlocks(blocks, offset) {
+        blocks.each(function () {
+            ($(this).offset().top > $(window).scrollTop() + $(window).height() * offset) && $(this).find('.cd-timeline-img, .cd-timeline-content').addClass('is-hidden');
+        });
+    }
+
+    function showBlocks(blocks, offset) {
+        blocks.each(function () {
+            ($(this).offset().top <= $(window).scrollTop() + $(window).height() * offset && $(this).find('.cd-timeline-img').hasClass('is-hidden')) && $(this).find('.cd-timeline-img, .cd-timeline-content').removeClass('is-hidden').addClass('bounce-in');
+        });
+    }
+	
+			
+      
+});
+jQuery(document).ready(function ($) {
+	
+			$('ul.tabs li,#abc').click(function(){
+			
+			var tab_id = $(this).attr('data-tab');
+			 $('ul.tabs li').removeClass('current');
+			 $('.tab-content').removeClass('current');
+			 $(this).addClass('current');
+			 $("#"+tab_id).addClass('current');
+			});
+			
+});
+jQuery(document).ready(function($){
+	$(window).scroll(function () {
+    var scrolling_height1 = $(window).scrollTop();
+
+    var height_limit1 = 50;
+    if (scrolling_height1 > height_limit1) {
+		 // $('.header-section').animate({
+            // 'padding': '15px 0'
+        // },300,'linear');
+		 $('.header-section').css({'padding':'12px 0','transition':'all 0.6s'});
+		 $('.main-nav').css({'top':'12%px'});
+    } else {
+		 	 $('.header-section').css({'padding':'12px 0','transition':'all 0.5s'});
+			 $('.main-nav').css({'top':'12%'});
+				 // $('.header-section').animate({
+					// 'padding': '30px 0',
+				// },100,'linear');
+		
+    }
+
+});
+});
+jQuery(document).ready(function($){
+	$('#ddlCompany').change(function(){
+		$(this).find("option:selected").each(function(){
+			var otv = $(this).attr('value');
+			if(otv){
+				$('.list').not("." + otv).hide();
+				$('.' + otv).show();
+			}
+			else{
+				$('.list').hide();
+			}
+			
+		});
+	}).change();
+	// $('.main-nav li:nth-child(4) ul li:nth-child(2)').append("<a href='http://careers.linkintime.co.in/' target='_blank'>Careers</a>");
+	// $('.footer-top div:nth-child(4) ul li:nth-child(2)').append("<li><a href='http://careers.linkintime.co.in/' target='_blank'>Careers</a></li>");
+		    $(function(){
+      $("#footerContent").load("../footer.html"); 
+      $("#headerContent").load("../header.html"); 
+    });
+});

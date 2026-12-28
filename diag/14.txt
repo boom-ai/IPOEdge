@@ -1,0 +1,7 @@
+POST https://in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
+body: 
+status: 200 -> https://in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
+type: application/json; charset=utf-8
+cookies: ASP.NET_SessionId
+-----
+{"d":"\u003cNewDataSet\u003e\r\n  \u003cTable\u003e\r\n    \u003ccompany_id\u003e11992\u003c/company_id\u003e\r\n    \u003ccompanyname\u003eNDR Invit Trust - Invit IPO-2026\u003c/companyname\u003e\r\n  \u003c/Table\u003e\r\n  \u003cTable\u003e\r\n    \u003ccompany_id\u003e11991\u003c/company_id\u003e\r\n    \u003ccompanyname\u003eAnjali Labtech Limited - IPO\u003c/companyname\u003e\r\n  \u003c/Table\u003e\r\n  \u003cTable\u003e\r\n    \u003ccompany_id\u003e11989\u003c/company_id\u003e\r\n    \u003ccompanyname\u003eCarlsberg India Limited - IPO\u003c/companyname\u003e\r\n  \u003c/Table\u003e\r\n\u003c/NewDataSet\u003e"}

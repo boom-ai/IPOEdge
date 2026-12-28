@@ -1,0 +1,2 @@
+GET https://linkintime.co.in/Initial_Offer/public-issues.html
+ERR fetch failed

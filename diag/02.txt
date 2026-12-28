@@ -1,0 +1,817 @@
+GET https://in.mpms.mufg.com/Initial_Offer/public-issues.html
+body: -
+status: 200 -> https://in.mpms.mufg.com/Initial_Offer/public-issues.html
+type: text/html
+cookies: 
+-----
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="Link Intime" />
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="images/favicon.ico"/>
+<link type="text/css" rel="stylesheet" href="css/styles.css" />
+<link type="text/css" rel="stylesheet" href="../css/styles.css" />
+
+<title>MUFG Intime India Private Limited</title>
+<!-- Analytics -->
+ <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-114588394-1"></script>
+<script type="text/javascript">
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-114588394-1');
+</script>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+   <!-- <link href="css/jquery-ui.css" rel="stylesheet" type="text/css" />-->
+<script type="text/javascript">
+</script>
+<style>
+th, td{
+border-bottom:0px;
+
+}
+.heading_table {
+	background:#E60000;
+	color:white;
+	letter-spacing:2px;
+	
+}
+.table_data{
+	color:#f26729;
+}
+
+.showcss
+        {
+            display: block;
+        }
+        .hidecss
+        {
+            display: none;
+        }
+        
+        
+        @media (max-width: 768px)
+     {
+      
+        
+        .internal-page {
+            height: 103px !important;
+            margin-top: 108px;
+            background-color: #FFF;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        .banner-section
+        {
+            margin-top:17% !important;
+        }
+     }
+    </style>
+    <script type="text/javascript" src="js/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script type="text/javascript" src="js/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="js/custom.js"></script>
+    <script type="text/javascript" src="js/slick.js"></script>
+    <script type="text/javascript">
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'UA-114588394-1');
+        
+        $('#copy-right').html('© Copyright ' + new Date().getFullYear() + ' Link Intime India Pvt Ltd');
+        window.onscroll = function() {scrollFunction()};
+        function scrollFunction() {
+          if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            document.getElementById("scroll_top").style.display = "block";
+          } else {
+            document.getElementById("scroll_top").style.display = "none";
+          }
+        }
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+          document.body.scrollTop = 0; // For Safari
+          document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+    </script>
+
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="CS6WF-XJ8SV-DDJYB-4D9FE-K35BG",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"CS6WF-XJ8SV-DDJYB-4D9FE-K35BG";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="csvsliqx2lmi62zsngxq-f-79bb2061e-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1780647","ak.ai":parseInt("1286222",10),"ak.ol":"0","ak.cr":9,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"72012a83","ak.r":51978,"ak.a2":n,"ak.m":"","ak.n":"essl","ak.cport":64576,"ak.gh":"23.210.14.15","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1798465967","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==zshAWwJ2+NwK5zGFrMlhQHsArER+HkXSl0Qx30chBD76k7is0sVH4k8vk8JvQFAvWBnJN9gMo32Xoww0jZvr6zYRp3sUKJShfB0xIHsLjyjJdS20ZSzvBxGzVLUGMi/G01isZeZ45SdAV7DF0CNBWdZUWTH5x0Wu1P0P+/8cYzeVCLYJzQ0AwT6ocPppmlg2672uowM5QcxlUFSK/Ewp3l/rxWMEq0cnYFgbTYnc212Te/o5LCQH7MLLtDhQ+8SgBSZRv5CtGAg6DJ4tg1elDmepxh9B83kIkIM3n37XFdb6GfGsjaCKdslBtv+OwnBltuIs7benhlsHDWJomDvvRfOPY7vn+EwDPIAQboqSGqI/2u8QiS/2JsYdXv0a0bC/JSv5sJBf/rKKSOErQ1GuI02bNs2iGAhI8rEVwvXCZsQ=","ak.pv":"1","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    <!-- Header -->
+    <div id="headerContent">
+    </div>
+    <!-- End Header -->
+    <!-- Banner -->
+    <div class="banner-section internal-page">
+        <div class="container">
+            <div class="banner-text">
+                <h1>
+                    Public Issues</h1>
+					<input type="hidden" id="hidToken" />
+            </div>
+        </div>
+    </div>
+    <!-- End Banner -->
+    <div class="body-section" style="">
+        <div class="container">
+            <div class="row " style="margin-bottom: 50px;">
+                <div class="three columns ">
+                    <h4 style="margin-top: 0px;">
+                        <a href="public-issues.html">Application Status</a></h4>
+                    <div class="public-issues-sidebar" id="public-issues-sidebar-desk" style="font-size: 19px !important;">
+                        <strong>India’s No. 1 Registrar for Mainboard IPOs - 14 out of last 20 years </strong>
+                    </div>
+                </div>
+                <div class="five columns ipo-list public-issues">
+                    <p>
+                        Please select company:</p>
+                    <select name="ddlCompany" id="ddlCompany">
+                    </select>
+                    <label class="radio-inline" for="349">
+                        <input type="radio" id="349" name="gender" value="PAN" checked />
+                        PAN</label>
+                    <label class="radio-inline" for="350">
+                        <input type="radio" id="350" name="gender" value="APP" />
+                        App. No.</label>
+                    <label class="radio-inline" for="351">
+                        <input type="radio" id="351" name="gender" value="other" />
+                        DP/Client ID</label>
+                    <label class="radio-inline" for="352">
+                        <input type="radio" id="352" name="gender" value="accountNo" />
+                        Account No / IFSC</label>
+                    <input id="txtStat" type="text" class="input-text_new search-input_new new_al" style="" />
+                    <input id="txtIfsc" type="text" class="input-text_new search-input_new new_al" style="display: none;"
+                        placeholder="Enter IFSC" />
+                    <input id="hdnval" type="hidden" class="input-text_new search-input_new new_al" style="" />
+                    <div class="row">
+                        <div class="input-section paddingcnd" style="display:none;">
+                            <div class="six columns six-m" style="">
+                                <input id="txtCaptch" type="text" maxlength="4" class="input-text_new search-input_new"
+                                    onfocus="if (this.value == 'Enter Captcha') this.value = '';" onblur="if (this.value == '') this.value = 'Enter Captcha';"
+                                    value="Enter Captcha" style="" />
+                            </div>
+                            <div class="three columns four-m" style="">
+                                <img id="img_cap" src="CImage.aspx" runat="server" />
+                            </div>
+                            <div class="three columns two-m" style="padding-left: 18px;">
+                                <input type="image" id="btnrefersh" src="images/captcha_refresh.png" onclick="refreshCaptcha();return false;"
+                                    alt="Refresh Captcha" style="" />
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div style="padding-bottom: 15px; border-bottom: 1px solid #F7ECEC;">
+                        <input type="button" id="btnsearc" value="Submit" class="sub-btn-input" onclick="CALLPANSERCH()" /></div>
+                    <div id="tbl_DetSec">
+                    </div>
+                    <div style="float: right; color: #E60000 cursor: pointer; display: none" id="chknextAppln" onclick="topFunction()">
+                        Check Next Application</div>
+                    <br />
+                    <div style="float: right; display: none" id="divupdatebnk">
+                    </div>
+                </div>
+                <div class="four columns ">
+                    <div class="row">
+                        <div class=" columns">
+                            <h2 class="">
+                                Investor Query registration
+                            </h2>
+                            <div class="link-group">
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Public Issues:
+                                            </td>
+                                            <td id="td_email">
+                                                <a href="mailto:ipo.helpdesk@in.mpms.mufg.com">ipo.helpdesk@in.mpms.mufg.com</a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Phone:
+                                            </td>
+                                            <td>
+                                                <a style="text-decoration: none">(0) 810 811 4949</a>
+                                            </td>
+                                            
+                                        </tr>
+                                        <tr>
+                                        <td></td>
+                                            <td > 
+                                                <a id ="basisOfAllotment" href="#" target="_blank" style="display:none"> Basis Of Allotment</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="full columns ">
+                    <div class="public-issues-sidebar-mobile">
+                        <strong>India’s No. 1 Registrar for Mainboard IPOs - 14 out of last 20 years</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <div id="footerContent">
+    </div>
+    <div id="dialog" title="Alert message" style="display: none">
+        <div class="ui-dialog-content ui-widget-content">
+            <p>
+                <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0"></span>
+                <label id="lblMessage">
+                </label>
+            </p>
+        </div>
+    </div>
+    <!-- End Footer -->
+    <a href="javascript:void(0);" id="scroll_top" onclick="topFunction()"><span><i class="fa fa-long-arrow-up">
+    </i></span></a>
+    <!-- End Wrapper -->
+    <!-- Scripts -->    
+   <script src="js/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="js/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script type="text/javascript" src="js/custom.js"></script><script type="text/javascript" src="js/slick.js"></script>
+<script src="js/aes.js" type="text/javascript"></script>
+ <!--<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>-->
+<script type="text/javascript">
+  $('#copy-right').html('© Copyright ' + new Date().getFullYear() + 'Link Intime India Pvt Ltd');
+window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+          if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            document.getElementById("scroll_top").style.display = "block";
+          } else {
+            document.getElementById("scroll_top").style.display = "none";
+          }
+        }
+
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+          document.body.scrollTop = 0; // For Safari
+          document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+        }
+</script>
+</body>
+
+<script type="text/javascript">
+     $(document).ready(function() {
+         $('.network-slider').slick({
+             autoplay: true,
+             autoplaySpeed: 5000,
+             speed: 500,
+             dots: true,
+             prevArrow: false,
+             nextArrow: false,
+             infinite: true,
+             slidesToShow: 1,
+             slidesToScroll: 1
+         });
+         $("#txtStat").prop("placeholder", "Enter PAN").val("").focus().blur();
+         $("#txtStat").attr("maxlength", 10);
+         $("#hdnval").val("1");
+         $('#txtStat').keyup(function() {
+             var $th = $(this);
+this.value=this.value.toUpperCase();
+             $th.val($th.val().replace(/[^a-zA-Z0-9]/g, function(str) { ShowCustomDialog('You typed " ' + str + ' ".\n\nPlease use only letters and numbers.');  return ''; }));
+         });
+     });
+    </script>
+<script type="text/javascript" language="javascript">
+
+        function CheckingCaptcha() { var var_ret = "0"; $.ajax({ type: "POST", url: "CaptchaImage.aspx/CheckCaptcha", data: "{}", contentType: "application/json; charset=utf-8", dataType: "json", async: false, success: function(response) { var_ret = response.d; }, failure: function(msg) { var_ret = "0"; } }); return var_ret; }
+        function enablebtn() {
+            $("#btnsearc").removeAttr("disabled");
+        }
+        
+
+
+        $(document).ready(function() {
+        GenToken();
+         $('#chknextAppln').click(function() {
+                $("#btnsearc").removeAttr("disabled");
+                $("#tbl_DetSec").hide();
+                $('#chknextAppln').hide();
+                $('#divupdatebnk').hide();                
+                $("body").scrollTop(0);
+		$('input:radio[id=349]').prop('checked', true);
+                $("#txtStat").prop("placeholder", "Enter PAN").val("").focus().blur();
+                $("#txtStat").attr("maxlength", 10);
+                $("#hdnval").val("1");
+            });   
+            $('#txtStat').focus(function() {
+                $("#btnsearc").removeAttr("disabled");
+                $("#tbl_DetSec").hide();
+            });
+            $('#img_cap').bind('contextmenu', function(e) {
+                return false;
+            });
+            $('#txtCaptch').bind('contextmenu', function(e) {
+                return false;
+            });
+            $('#txtCaptch').bind("cut copy paste", function(e) {
+                e.preventDefault();
+            });
+     });
+    function CheckingCaptcha() 
+    {
+        var var_ret = "0"; 
+        $.ajax({ 
+            type: "POST", 
+            url: "CaptchaImage.aspx/CheckCaptcha", 
+            //data: "{}", 
+            contentType: "application/json; charset=utf-8", 
+            dataType: "json", 
+            async: false,         
+            success: function(response) 
+            { 
+                var_ret = response.d; 
+            }, 
+            failure: function(msg) 
+            { 
+                var_ret = "0"; 
+            } 
+        }); 
+        return var_ret; 
+    }
+    function enablebtn() {
+        $("#btnsearc").removeAttr("disabled");
+    }
+    $(function Details() 
+    {
+        $("#tbl_DetSec").hide();
+        $.ajax({
+            type: "POST",
+            url: "IPO.aspx/GetDetails",
+            contentType: "application/json;charset:utf-8",
+            dataType: "json",
+            async:false,
+            success: refreshDataBind,
+            failure: function(response) {
+                alert(response.d);
+            },
+            error: function(xhr, status, error) {
+                var err = eval("(" + xhr.responseText + ")");
+                alert(err.Message);
+            }
+        });
+    });
+    function refreshDataBind(response) 
+    {
+        var xmlDoc = $.parseXML(response.d);
+        var xml = $(xmlDoc);
+        var customers = xml.find("Table");
+        //$("#tbl_detsec2").hide();
+        $("#ddlCompany").empty();
+        $("#ddlCompany").append($("<option></option>").val(0).html('----Select Company----'));
+        if (customers.length > 0) {             
+            $.each(customers, function() {
+            $("#ddlCompany").append($("<option></option>").val($(this).find("company_id").text()).html($(this).find("companyname").text()));
+        });
+        }
+    }
+    var characterReg = /^\s*[a-zA-Z0-9,\s]+\s*$/;
+    function CALLPANSERCH() {
+    
+        $("#btnsearc").attr("disabled", "disabled");
+        var appnum;
+        var ifscCode;
+        appnum = $('#txtStat').val();
+        appnum = appnum.trim();
+        ifscCode = $('#txtIfsc').val();
+        ifscCode = ifscCode.trim();
+        var chkVal = document.getElementById("hdnval").value;
+        var value = CheckingCaptcha();
+        if ($('#ddlCompany').val() == 0) {
+            ShowCustomDialog('Please Select Company');
+                //refreshCaptcha();
+            enablebtn();
+            return false;
+        }
+        if (chkVal == 1) {            
+            if (appnum == '' || appnum == "Enter PAN") {
+                ShowCustomDialog('PAN can not be left blank');
+                    //refreshCaptcha();
+                enablebtn();
+                return false;
+            }
+            else if (appnum.length != 10) {
+                ShowCustomDialog('Enter Valid PAN');
+                    //refreshCaptcha();
+                enablebtn();
+                return false;
+            }
+        }
+        else if (chkVal == 2) {
+            if (appnum == '' || appnum == "Enter Application Number") {
+                ShowCustomDialog('Application Number can not be left blank');
+                //refreshCaptcha();
+                enablebtn();
+                return false;
+            }
+        }
+        else if (chkVal == 3) {
+            if (appnum == '' || appnum == "Enter DPID CLID") {
+                ShowCustomDialog('DP/Client ID can not be left blank');
+                    //refreshCaptcha();
+                enablebtn();
+                return false;
+            }
+            else if (appnum.length != 16) {
+                ShowCustomDialog('Enter Valid DP/Client ID');
+                    //refreshCaptcha();
+                enablebtn();
+                return false;
+            }
+        } 
+        else if (chkVal == 4) {
+            if (appnum == '' || appnum == "Enter Account No") {
+                ShowCustomDialog('Account No can not be left blank');
+               // refreshCaptcha();
+                enablebtn();
+                $('#txtStat').focus();
+                return false;                    
+              }
+            if (ifscCode == '' || ifscCode == "Enter IFSC Code") {
+                ShowCustomDialog('IFSC code can not be left blank');
+                //refreshCaptcha();
+                enablebtn();
+                $('#txtIfsc').focus();
+                return false;                    
+            }
+        }
+        var captchacahr = $('#txtCaptch').val();
+        if ($('#ddlCompany').val() == 0) {
+            ShowCustomDialog('Please Select IPO');
+                //refreshCaptcha();
+            enablebtn();
+            return false;
+        }
+        else if (appnum.length > 0 && characterReg.test(appnum) == false) {
+            ShowCustomDialog('No special characters allowed.');
+                //refreshCaptcha();
+            enablebtn();
+            return false;
+        }
+//            else if (captchacahr == '' || captchacahr == "Enter Captcha") {
+
+//                ShowCustomDialog('Enter Valid Captcha Letters');
+//            //refreshCaptcha();
+//            enablebtn();
+//            return false;
+//            }
+//            else if (captchacahr != value) {
+
+//                ShowCustomDialog('Enter Valid Captcha');
+//            refreshCaptcha();
+//            enablebtn();
+//            return false;
+//            }
+        else {
+        
+            $.ajax({
+                type: "POST",
+                url: "IPO.aspx/SearchOnPan",
+                //data: "{'MODE': '" + mode + "'}",
+                //data: "{'clientid': '" + $('#ddlCompany').val() + "','PAN': '" + $('#txtStat').val() + "','CHKVAL': '" + $('#hdnval').val() + "'}",
+                //data: "{'clientid': '" + $('#ddlCompany').val() + "','PAN': '" + $('#txtStat').val() + "','IFSC': '" + ifscCode + "','CHKVAL': '" + $('#hdnval').val() + "'}",
+                data: "{'clientid': '" + $('#ddlCompany').val() + "','PAN': '" + $('#txtStat').val() + "','IFSC': '" + ifscCode + "','CHKVAL': '" + $('#hdnval').val() + "','token': '" + $('#hidToken').val() + "'}",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                async:false,
+                //success: OnSuccess,
+                success: onDataBindPAN,
+                failure: function(response) {
+                    alert("failure");
+                    alert(response.d);
+                },
+                error: function(response) {
+                    alert(response.d);
+                }
+            });
+        }
+    }
+    function onDataBindPAN(response) 
+    {
+        var xmlDoc = $.parseXML(response.d);
+        var xml = $(xmlDoc);
+        var maindiv;
+        var submaindiv;
+        var loaderdiv;
+        var sliderdiv;
+        var navigatordiv;
+        var alt_count_color = 0;
+        var astyle;
+        var pan = "";
+        var pan_old = "";
+        var _flag_msg=0;
+        /* new design code starts from here */
+        $('#txtCaptch').val("Enter Captcha");
+        var firstlevelchilds = xml.find("Table");
+        var firstlevelchilds1 = xml.find("Table1");
+        var _COUNTROW=0
+        var _COUNTROW1=0
+        var inner_content = "";
+        
+        
+         if (firstlevelchilds1.length > 0) {
+            //COUNTROW=firstlevelchilds.length
+            $.each(firstlevelchilds1, function() 
+            {
+               
+              var msg=$(this).find("Msg").text();
+              _flag_msg=1;
+                alert(msg);
+                GenToken();
+                return false;
+                
+            });
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        if(_flag_msg==0)
+        {
+        
+        
+        if (firstlevelchilds.length > 0) {
+            COUNTROW=firstlevelchilds.length
+            $.each(firstlevelchilds, function() 
+            {
+                $("#tbl_DetSec").show();
+                $("#tbl_DetSec").empty();
+                // $("#tbl_detsec1").show();
+                var roundAmt = $(this).find("RFNDAMT").text(); // Convert.ToInt32(ds.Tables[0].Rows[0]["RFNDAMT"]);
+                var pull = $(this).find("pull").text(); // ds.Tables[0].Rows[0]["pull"].ToString();
+                var match = $(this).find("match").text(); //ds.Tables[0].Rows[0]["match"].ToString();
+                var allot = $(this).find("ALLOT").text(); //Convert.ToInt32(ds.Tables[0].Rows[0]["ALLOT"]);   
+                inner_content=inner_content+"<table  border='1'  style='padding:0!important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); margin:30px 0; width:100%;'>";
+                inner_content=inner_content+"<tr class='heading_table'><th colspan='4' ><span >Application Details - "+$(this).find("PEMNDG").text()+"</span></th></tr>";
+                inner_content=inner_content+"<tr><td class='table_data_name' >Sole / 1st Applicant</td><td colspan='4' style='color: #E60000;' class='table_data'  >"+$(this).find("NAME1").text()+"</td></tr>";
+                //inner_content=inner_content+"<tr><td  >Sole / 1st Applicant</td><td colspan='4'  >"+$(this).find("NAME1").text()+"</td></tr>"
+                inner_content=inner_content+"<tr><td >Securities applied</td><td style='color: #E60000;' class='table_data'>"+$(this).find("SHARES").text()+"</td><td >Cut off Price</td><td style='color: #E60000;' class='table_data' >"+$(this).find("offer_price").text()+"</td></tr>";
+                
+               
+                         inner_content=inner_content+"<tr><td>Securities Allotted</td><td style='color: #E60000;' class='table_data' >"+$(this).find("ALLOT").text()+"</td><td >Amount Adjusted</td><td  style='color: #E60000;' class='table_data'>"+$(this).find("AMTADJ").text()+"</td></tr>";
+                 if ($('#ddlCompany').val()=='11657')
+{
+                    inner_content=inner_content+"<tr><td colspan='4'>Price on Application (50%) : Rs 1,638 per FPO Equity Share and an upfront discount of Rs. 64 per FPO Equity Share was offered to Retail Individual Bidders.</td></tr>";
+                   }
+                    
+                   if ($(this).find("INVCODE").text()==91 && $(this).find("BNKCODE").text()==0 )
+                    {
+                         inner_content=inner_content+"<tr><td colspan='4'><span style='color:red'>*</span>Application bidded but amount not blocked</td></tr>";
+                    }
+                   
+                
+                
+                
+                inner_content=inner_content+"</table>";
+                _COUNTROW1=_COUNTROW1+1;
+            });
+            $("#chknextAppln").show()
+            $("#tbl_DetSec").append(inner_content);
+            GenToken();
+            //refreshCaptcha();
+            enablebtn();
+            var scrollTo = $('#btnsearc');
+            var container = $('html, body');            
+            container.animate({
+                scrollTop: scrollTo.offset().top - container.scrollTop()
+            },1000);
+        }
+        else 
+        {
+            ShowCustomDialog('No Record Found!!');
+                //refreshCaptcha();
+                GenToken();
+            enablebtn();
+        }
+        }
+    }
+    function onDataBindClient(response) 
+    {
+        var xmlDoc = $.parseXML(response.d);
+        var xml = $(xmlDoc);
+        var maindiv;
+        var submaindiv;
+        var loaderdiv;
+        var sliderdiv;
+        var navigatordiv;
+        var alt_count_color = 0;
+        var astyle;
+        var pan = "";
+        var pan_old = "";
+        /* new design code starts from here */
+        $('#txtCaptch').val("Enter Captcha");
+        var firstlevelchilds = xml.find("Table");
+        var inner_detail;
+        if (firstlevelchilds.length > 0) {
+            $.each(firstlevelchilds, function() 
+            {                    
+                inner_detail="<a href='mailto:"+$(this).find("InvestorEmail").text()+"'>"+$(this).find("InvestorEmail").text()+"</a>";                  
+                $('#td_email').html(inner_detail);
+                enablebtn();
+            });
+        }
+        else 
+        {
+            inner_detail = "<a href='mailto:ipo.helpdesk@in.mpms.mufg.com'>ipo.helpdesk@in.mpms.mufg.com</a>";                  
+            $('#td_email').html(inner_detail);                
+                //refreshCaptcha();
+            enablebtn();
+        }
+        BindBasicOFAllotment()
+        
+    }
+    $(function() {
+        $('#ddlCompany').change(function() {
+	
+		$('#txtStat').val("");
+                $('#txtIfsc').val("");
+		
+
+            var drop_down_1_value = $('#ddlCompany').val();
+            $('#ddlCompany').val();
+            $("#tbl_DetSec").hide();
+            if (drop_down_1_value == 0) {
+                $('#td_email').html('<a href="mailto:ipo.helpdesk@in.mpms.mufg.com">ipo.helpdesk@in.mpms.mufg.com</a>');
+            }
+            else 
+            {                
+                $(this).find('option').css('color', '#000'); $(this).find('option:selected').css('color', '#FE651F');
+                $.ajax({
+                    type: "POST",
+                    url: "IPO.aspx/GetDetails_CLT",
+                    //data: "{'MODE': '" + mode + "'}",
+                    data: "{'CLIENTID': '" + $('#ddlCompany').val() + "'}",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    async:false,
+                    //success: OnSuccess,
+                    success: onDataBindClient,
+                    failure: function(response) {
+                        alert("failure");
+                        alert(response.d);
+                    },
+                    error: function(response) {                            
+                        alert(response.d);
+                    }                    
+                });
+            }
+
+        });
+    });
+    function refreshCaptcha() {
+        $('#txtCaptch').val("Enter Captcha");
+        $.ajax({
+            url: '\CImage.aspx',
+            async:false,
+            processData: false
+        }).always(function(b64data) {
+            $("#img_cap").attr('src', '');
+            var d = new Date();
+            var n = d.valueOf();
+            $("#img_cap").attr("src", "CImage.aspx?" + n + "");
+        });
+    }
+    $('input:radio[name="gender"]').change(
+        function() {
+			refreshCaptcha();
+            if ($(this).is(':checked') && $(this).val() == 'PAN') {
+                $("#txtStat").prop("placeholder", "Enter PAN").val("").focus().blur();
+                $("#txtStat").attr("maxlength", 10);
+                $("#hdnval").val("1");
+                $("#txtIfsc").hide();
+            }
+            if ($(this).is(':checked') && $(this).val() == 'APP') {
+                $("#txtStat").prop("placeholder", "Enter Application Number").val("").focus().blur();
+                $("#txtStat").attr("maxlength", 25);
+                $("#hdnval").val("2");
+                $("#txtIfsc").hide();
+            }
+            if ($(this).is(':checked') && $(this).val() == 'other') {
+                $("#txtStat").prop("placeholder", "Enter DPID CLID").val("").focus().blur();
+                $("#txtStat").attr("maxlength", 16);
+                $("#hdnval").val("3");
+                $("#txtIfsc").hide();
+            }
+            if ($(this).is(':checked') && $(this).val() == 'accountNo') {
+                $("#txtStat").prop("placeholder", "Enter Account No").val("").focus().blur();
+                $("#txtStat").attr("maxlength", 16);
+                $("#txtIfsc").show();
+                $("#hdnval").val("4");
+            }
+    });        
+    function ShowCustomDialog(msg) 
+    {
+        ShowDialogBox('Alert', msg, 'Ok', '', 'GoToAssetList', null);
+    }
+    function ShowDialogBox(title, content, btn1text, btn2text, functionText, parameterList) {
+        var btn1css;
+        var btn2css;
+        if (btn1text == '') 
+        {
+            btn1css = "hidecss";
+        } 
+        else 
+        {
+            btn1css = "showcss";
+        }
+        $("#lblMessage").html(content);
+        $("#dialog").dialog({
+            resizable: false,
+            title: title,
+            modal: true,
+            width: '330px',
+            height: 'auto',
+            bgiframe: false,
+            hide: { effect: 'scale', duration: 400 },
+            buttons: [
+                        {
+                            text: btn1text,
+                            "class": btn1css,
+                            click: function() 
+                            {
+                                $("#dialog").dialog('close');
+                            }
+                        }
+                    ]
+        });
+    }
+     function GenToken()
+{
+  
+  $.ajax({
+        type: "POST",
+        url: "IPO.aspx/generateToken",
+        //data: '{cid: "' + $('#ddlCompany').val() + '",mob: "' + $('#mobileNo').val() + '",folio: "' + $('#dpNo').val() + '",email: "' + $('#emailId').val() + '"}',
+        contentType: "application/json;charset:utf-8",
+        dataType: "json",
+        async: false,
+        success: function(response) {
+            $('#hidToken').val(encVal(response.d));
+            //alert(encVal($('#hidToken').val()));
+        },
+        failure: function(response) {
+            alert(response.d);
+        },
+        error: function(xhr, status, error) {
+            var err = eval("(" + xhr.responseText + ")");
+            alert(err.Message);
+        }
+    });
+}
+function encVal(vl) {
+                    var key = CryptoJS.enc.Utf8.parse('8080808080808080');
+                    var iv = CryptoJS.enc.Utf8.parse('8080808080808080');
+
+                    var encryptedVal = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(vl), key,
+                    {
+                        keySize: 128 / 8,
+                        iv: iv,
+                        mode: CryptoJS.mode.CBC,
+                        padding: CryptoJS.pad.Pkcs7
+                    });
+               return encryptedVal;
+           }
+  
+    function BindBasicOFAllotment()
+    {      
+       
+//        var url ='Template/'+$('#ddlCompany').val()+'/BasisOfAllotment.pdf'
+        var url ="/Initial_Offer/PDF/"+$('#ddlCompany').val()+"/BasisOfAllotment.pdf";
+        
+        $.ajax({
+        url:url,
+        type:'GET',
+        error : function(){
+        $('#basisOfAllotment').hide();
+        },
+        success: function(){
+        $("#basisOfAllotment").attr('href',url)
+        $('#basisOfAllotment').show();
+        }
+        });
+    
+    }
+    
+    
+    
+</script>
+</html>
