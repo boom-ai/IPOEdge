@@ -1,0 +1,7 @@
+POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+body: {}
+status: 200 -> https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+type: application/json; charset=utf-8
+cookies: ASP.NET_SessionId
+-----
+{"d":"940712303"}

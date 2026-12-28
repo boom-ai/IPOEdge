@@ -39,3 +39,16 @@
 39 401 91 POST https://webnew.in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
 40 401 91 POST https://webnew.in.mpms.mufg.com/initial_offer/IPO.aspx/GetDetails
 41 401 91 POST https://webnew.in.mpms.mufg.com/initial_offer/IPO.aspx/generateToken
+42 200 626 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails
+43 200 17 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+check mode encrypted
+44 200 32 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/SearchOnPan
+{"d":"\u003cNewDataSet /\u003e"}
+45 200 17 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+check mode raw
+46 200 32 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/SearchOnPan
+{"d":"\u003cNewDataSet /\u003e"}
+47 200 17 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/generateToken
+check mode none
+48 200 32 POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/SearchOnPan
+{"d":"\u003cNewDataSet /\u003e"}

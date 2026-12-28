@@ -4,4 +4,4 @@ status: 200 -> https://in.mpms.mufg.com/initial_offer/IPO.aspx/generateToken
 type: application/json; charset=utf-8
 cookies: ASP.NET_SessionId
 -----
-{"d":"752647336"}
+{"d":"075830185"}

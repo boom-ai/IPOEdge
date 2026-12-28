@@ -1,0 +1,7 @@
+POST https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/SearchOnPan
+body: {"clientid":"11991","PAN":"AAAPA0000A","IFSC":"","CHKVAL":"1","token":"940712303"}
+status: 200 -> https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/SearchOnPan
+type: application/json; charset=utf-8
+cookies: ASP.NET_SessionId
+-----
+{"d":"\u003cNewDataSet /\u003e"}
