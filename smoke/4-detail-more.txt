@@ -1,3 +1,9 @@
+sNII < ₹10L
+4.8%
+Retail
+35.1%
+Market Maker
+5%
 Timeline
 Opens
 28 Dec 2026
@@ -30,17 +36,6 @@ B-HNI
 ₹10,36,800
 Subscription
 as of 28 Dec, 5:00 pm
-Full subscription breakdown
-Category
-Subscribed
-QIB (ex-anchor)
-0.01x
-NII (HNI)
-57.12x
-bNII (above ₹10L)
-62.69x
-sNII (₹2–10L)
-46x
 Back
 Conceptia Technologies Limited
 Add to watchlist
