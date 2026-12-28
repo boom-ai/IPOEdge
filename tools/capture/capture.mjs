@@ -185,6 +185,17 @@ await get("investorgain-api-v2", "json", `https://webnodejs.investorgain.com/clo
 await get("investorgain-page", "html", "https://www.investorgain.com/report/live-ipo-gmp/331/", { Accept: "text/html,*/*" });
 await get("ipowatch-gmp", "html", "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/", { Accept: "text/html,*/*" });
 
+// ---- independent sites that still publish GMP openly (page + its robots rules)
+for (const [name, url] of [
+  ["gmpwala", "https://gmpwala.in/"],
+  ["ipomaster", "https://ipomaster.net/ipo-gmp"],
+  ["mainboardgmp", "https://mainboardgmp.com/"],
+  ["alphave", "https://www.alphave.in/ipo"],
+]) {
+  await get(`gmp-${name}`, "html", url, { Accept: "text/html,*/*" });
+  await get(`gmp-${name}-robots`, "txt", new URL("/robots.txt", url).href);
+}
+
 // ---- chittorgarh
 const CH = "https://www.chittorgarh.com";
 const dash = await get("chittorgarh-dashboard", "html", `${CH}/ipo/ipo_dashboard.asp`, { Accept: "text/html,*/*" });

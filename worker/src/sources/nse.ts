@@ -299,12 +299,14 @@ export const NSE_HEADERS: Record<string, string> = {
 };
 
 export async function nseSession(ctx: Pick<SourceCtx, "fetch">): Promise<Record<string, string>> {
-  const r = await fetchWithTimeout(ctx.fetch, BASE + "/", {
-    headers: { ...NSE_HEADERS, Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
-  });
-  const cookies = setCookies(r);
-  if (!cookies.length) throw new Error(`NSE handshake returned no cookies (HTTP ${r.status})`);
-  return { ...NSE_HEADERS, Cookie: cookies.join("; ") };
+  // The home page often answers 403 without cookies from cloud servers while the JSON endpoints work, so cookies are optional.
+  let cookies: string[] = [];
+  try {
+    cookies = setCookies(await fetchWithTimeout(ctx.fetch, BASE + "/", {
+      headers: { ...NSE_HEADERS, Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
+    }));
+  } catch (e) { if (e instanceof BudgetExceeded) throw e; }
+  return cookies.length ? { ...NSE_HEADERS, Cookie: cookies.join("; ") } : { ...NSE_HEADERS };
 }
 
 /** Stage A: the two list endpoints (handshake + 2 calls). */

@@ -35,9 +35,13 @@ describe("NSE adapter (mock fetch)", () => {
     expect(a.fields).toMatchObject({ openDate: "2026-12-11", subscription: { total: 1.5 } });
     expect(res.records).toHaveLength(3);
   });
-  it("throws when the handshake yields no cookies (blocked)", async () => {
-    const f = fakeFetch({ "nseindia.com": () => new Response("denied", { status: 403 }) });
-    await expect(runNseLists({ fetch: f, now: NOW, previous: [], known: [] })).rejects.toThrow(/handshake/);
+  it("still reads the lists when the home page is refused", async () => {
+    const f = fakeFetch({
+      "/api/all-upcoming-issues": () => new Response(fixture("nse_upcoming.json")),
+      "/api/ipo-current-issue": () => new Response(fixture("nse_current.json")),
+      "nseindia.com/": () => new Response("denied", { status: 403 }),
+    });
+    expect((await runNseLists({ fetch: f, now: NOW, previous: [], known: [] })).records).toHaveLength(3);
   });
   it("throws when both lists fail", async () => {
     const f = fakeFetch({ "/api/": () => new Response("x", { status: 401 }), "nseindia.com/": () => new Response("", { headers: { "set-cookie": "a=b" } }) });
