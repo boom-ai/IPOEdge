@@ -1,0 +1,613 @@
+{
+  "capturedAt": "2026-12-28T13:06:41.812Z",
+  "node": "v20.20.2",
+  "entries": [
+    {
+      "name": "nse-home",
+      "file": "nse-home.html",
+      "url": "https://www.nseindia.com/",
+      "status": 403,
+      "bytes": 368,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "nse-upcoming",
+      "file": "nse-upcoming.json",
+      "url": "https://www.nseindia.com/api/all-upcoming-issues?category=ipo",
+      "status": 200,
+      "bytes": 2,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-current",
+      "file": "nse-current.json",
+      "url": "https://www.nseindia.com/api/ipo-current-issue",
+      "status": 200,
+      "bytes": 2282,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail",
+      "file": "nse-detail.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=OSWALCABLE&series=EQ",
+      "status": 200,
+      "bytes": 14606,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-bid-details",
+      "file": "nse-bid-details.json",
+      "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=OSWALCABLE&series=EQ",
+      "status": 200,
+      "bytes": 2557,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-2",
+      "file": "nse-detail-2.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=SFIL&series=EQ",
+      "status": 200,
+      "bytes": 14546,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-bid-details-2",
+      "file": "nse-bid-details-2.json",
+      "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=SFIL&series=EQ",
+      "status": 200,
+      "bytes": 2866,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-3",
+      "file": "nse-detail-3.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=CONCEPTIA&series=SME",
+      "status": 200,
+      "bytes": 11994,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-bid-details-3",
+      "file": "nse-bid-details-3.json",
+      "url": "https://www.nseindia.com/api/ipo-bid-details?symbol=CONCEPTIA&series=SME",
+      "status": 200,
+      "bytes": 1983,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-past-issues",
+      "file": "nse-past-issues.json",
+      "url": "https://www.nseindia.com/api/public-past-issues?index=equities&start_date=01-01-2020&end_date=31-12-2026",
+      "status": 200,
+      "bytes": 474613,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-past1",
+      "file": "nse-detail-past1.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=ANJALILAB&series=EQ",
+      "status": 200,
+      "bytes": 14155,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-past2",
+      "file": "nse-detail-past2.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=INDOFARM&series=EQ",
+      "status": 200,
+      "bytes": 13035,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-past3",
+      "file": "nse-detail-past3.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=CMSINFO&series=EQ",
+      "status": 200,
+      "bytes": 10557,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-past4",
+      "file": "nse-detail-past4.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=ANYA&series=SME",
+      "status": 200,
+      "bytes": 10506,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-detail-past5",
+      "file": "nse-detail-past5.json",
+      "url": "https://www.nseindia.com/api/ipo-detail?symbol=ANLON&series=SME",
+      "status": 200,
+      "bytes": 10389,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-bhavcopy-listing",
+      "file": "nse-bhavcopy-listing.csv",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_07012025.csv",
+      "status": 200,
+      "bytes": 315147,
+      "contentType": "text/csv",
+      "error": null
+    },
+    {
+      "name": "nse-quote",
+      "file": "nse-quote.json",
+      "url": "https://www.nseindia.com/api/quote-equity?symbol=OSWALCABLE",
+      "status": 403,
+      "bytes": 399,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "nse-historical",
+      "file": "nse-historical.json",
+      "url": "https://www.nseindia.com/api/historical/cm/equity?symbol=RELIANCE&series=%5B%22EQ%22%5D&from=18-12-2026&to=28-12-2026",
+      "status": 200,
+      "bytes": 22082,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "yahoo-chart",
+      "file": "yahoo-chart.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=1mo&interval=1d",
+      "status": 200,
+      "bytes": 3006,
+      "contentType": "application/json;charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "yahoo-chart-sm",
+      "file": "yahoo-chart-sm.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AATMAJ.NS?range=max&interval=1d",
+      "status": 200,
+      "bytes": 17019,
+      "contentType": "application/json;charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "yahoo-chart-bo",
+      "file": "yahoo-chart-bo.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/544666.BO?range=max&interval=1d",
+      "status": 404,
+      "bytes": 108,
+      "contentType": "application/json;charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "yahoo-chart-ipo",
+      "file": "yahoo-chart-ipo.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GKSL.NS?range=max&interval=1d",
+      "status": 200,
+      "bytes": 25862,
+      "contentType": "application/json;charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "nse-bhavcopy",
+      "file": "nse-bhavcopy.csv",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_28122026.csv",
+      "status": 200,
+      "bytes": 405759,
+      "contentType": "text/csv",
+      "error": null
+    },
+    {
+      "name": "nse-bhavcopy-10062022",
+      "file": "nse-bhavcopy-10062022.csv",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_10062022.csv",
+      "status": 200,
+      "bytes": 247789,
+      "contentType": "text/csv",
+      "error": null
+    },
+    {
+      "name": "nse-bhavcopy-15092020",
+      "file": "nse-bhavcopy-15092020.csv",
+      "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_15092020.csv",
+      "status": 200,
+      "bytes": 218059,
+      "contentType": "text/csv",
+      "error": null
+    },
+    {
+      "name": "bse-bhavcopy",
+      "file": "bse-bhavcopy.csv",
+      "url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261228_F_0000.CSV",
+      "status": 200,
+      "bytes": 902534,
+      "contentType": "application/octet-stream",
+      "error": null,
+      "truncatedTo": 40000
+    },
+    {
+      "name": "bse-issues",
+      "file": "bse-issues.html",
+      "url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p",
+      "status": 200,
+      "bytes": 16804,
+      "contentType": "text/html",
+      "error": null
+    },
+    {
+      "name": "bse-api-public-issue",
+      "file": "bse-api-public-issue.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1",
+      "status": 200,
+      "bytes": 14234,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "bse-api-public-issue-filter",
+      "file": "bse-api-public-issue-filter.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1&status=&exchange=&ir_flag=IPO",
+      "status": 200,
+      "bytes": 1706,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "bse-api-tracker-2025",
+      "file": "bse-api-tracker-2025.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/IPOTrackerN/w?Fromdt=2025",
+      "status": 200,
+      "bytes": 213,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "bse-api-more-company",
+      "file": "bse-api-more-company.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/MoreCompanyN/w?Fromdt=2025&company=&flag=1&type=2",
+      "status": 200,
+      "bytes": 35609,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "bse-api-ipoyear",
+      "file": "bse-api-ipoyear.json",
+      "url": "https://api.bseindia.com/BseIndiaAPI/api/IPOYear/w",
+      "status": 200,
+      "bytes": 222,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "investorgain-api",
+      "file": "investorgain-api.json",
+      "url": "https://webnodejs.investorgain.com/cloud/report/data-read/331/1/12/2026/2026-27/0/all",
+      "status": 200,
+      "bytes": 99,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "investorgain-api-v2",
+      "file": "investorgain-api-v2.json",
+      "url": "https://webnodejs.investorgain.com/cloud/v2/report/data-read/331/1/12/2026/2026-27/0/all?search=&v=1",
+      "status": 200,
+      "bytes": 43081,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "investorgain-page",
+      "file": "investorgain-page.html",
+      "url": "https://www.investorgain.com/report/live-ipo-gmp/331/",
+      "status": 200,
+      "bytes": 263673,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ipowatch-gmp",
+      "file": "ipowatch-gmp.html",
+      "url": "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
+      "status": 200,
+      "bytes": 244825,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-dashboard",
+      "file": "chittorgarh-dashboard.html",
+      "url": "https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
+      "status": 200,
+      "bytes": 137819,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-list82",
+      "file": "chittorgarh-list82.html",
+      "url": "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/",
+      "status": 200,
+      "bytes": 153212,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail1",
+      "file": "chittorgarh-detail1.html",
+      "url": "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/",
+      "status": 200,
+      "bytes": 363031,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail2",
+      "file": "chittorgarh-detail2.html",
+      "url": "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
+      "status": 200,
+      "bytes": 326795,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail3",
+      "file": "chittorgarh-detail3.html",
+      "url": "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/",
+      "status": 200,
+      "bytes": 363899,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-sub1",
+      "file": "chittorgarh-sub1.html",
+      "url": "https://www.chittorgarh.com/ipo_subscription/oswal-cables-ipo/2677/",
+      "status": 200,
+      "bytes": 203683,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-sub2",
+      "file": "chittorgarh-sub2.html",
+      "url": "https://www.chittorgarh.com/ipo_subscription/shriram-food-industry-ipo/2613/",
+      "status": 200,
+      "bytes": 177857,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-sub3",
+      "file": "chittorgarh-sub3.html",
+      "url": "https://www.chittorgarh.com/ipo_subscription/conceptia-technologies-ipo/3330/",
+      "status": 200,
+      "bytes": 202881,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-detail-old",
+      "file": "chittorgarh-detail-old.html",
+      "url": "https://www.chittorgarh.com/ipo/gujarat-kidney-and-super-speciality-ipo/2289/",
+      "status": 200,
+      "bytes": 394729,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-sub-old",
+      "file": "chittorgarh-sub-old.html",
+      "url": "https://www.chittorgarh.com/ipo_subscription/gujarat-kidney-and-super-speciality-ipo/2289/",
+      "status": 200,
+      "bytes": 222633,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-cur",
+      "file": "ch-list-cur.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2026/2026-27/0/all?search=&v=1",
+      "status": 200,
+      "bytes": 477241,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-cur-main",
+      "file": "ch-list-cur-main.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2026/2026-27/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 187505,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-prevmonth",
+      "file": "ch-list-prevmonth.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/11/2026/2026-27/0/all?search=&v=1",
+      "status": 200,
+      "bytes": 477241,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2025-main-p1",
+      "file": "ch-list-2025-main-p1.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 7113,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2025-main-p2",
+      "file": "ch-list-2025-main-p2.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/2/12/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 6582,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2025-main-m0",
+      "file": "ch-list-2025-main-m0.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/0/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 47,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2025-main-noq",
+      "file": "ch-list-2025-main-noq.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/mainboard",
+      "status": 200,
+      "bytes": 7115,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2025-main-ref",
+      "file": "ch-list-2025-main-ref.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 7113,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2024-sme-p1",
+      "file": "ch-list-2024-sme-p1.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2024/2024-25/0/sme?search=&v=1",
+      "status": 200,
+      "bytes": 6753,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-list-2021-main-p1",
+      "file": "ch-list-2021-main-p1.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/82/1/12/2021/2021-22/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 6751,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep236-cur-main",
+      "file": "ch-rep236-cur-main.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/1/12/2026/2026-27/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 59042,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep236-2025-main-p2",
+      "file": "ch-rep236-2025-main-p2.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/2/12/2025/2025-26/0/mainboard?search=&v=1",
+      "status": 200,
+      "bytes": 2371,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep236-cur-sme",
+      "file": "ch-rep236-cur-sme.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/236/1/12/2026/2026-27/0/sme?search=&v=1",
+      "status": 200,
+      "bytes": 91257,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep25-all",
+      "file": "ch-rep25-all.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/25/1/12/2026/2026-27/0/all?search=&v=1",
+      "status": 200,
+      "bytes": 38,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "ch-rep25-0",
+      "file": "ch-rep25-0.json",
+      "url": "https://webnodejs.chittorgarh.com/cloud/report/data-read/25/1/12/2026/2026-27/0/0?search=&v=1",
+      "status": 200,
+      "bytes": 42,
+      "contentType": "application/json; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-hist-main-2025",
+      "file": "chittorgarh-hist-main-2025.html",
+      "url": "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/mainboard/?year=2025",
+      "status": 200,
+      "bytes": 143652,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "name": "chittorgarh-hist-sme-2025",
+      "file": "chittorgarh-hist-sme-2025.html",
+      "url": "https://www.chittorgarh.com/report/ipo-in-india-list-main-board-sme/82/sme/?year=2025",
+      "status": 200,
+      "bytes": 144593,
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    }
+  ],
+  "nseCookieNames": [],
+  "nseSymbol": "OSWALCABLE",
+  "nsePicks": [
+    "OSWALCABLE/EQ",
+    "SFIL/EQ",
+    "CONCEPTIA/SME"
+  ],
+  "pastPicks": [
+    "ANJALILAB/Equity/18-DEC-2026/28-DEC-2026",
+    "INDOFARM/Equity/31-DEC-2024/07-JAN-2025",
+    "CMSINFO/Equity/21-DEC-2021/31-DEC-2021",
+    "ANYA/SME/26-DEC-2024/02-JAN-2025",
+    "ANLON/SME/29-DEC-2022/10-JAN-2023"
+  ],
+  "bhavcopyDate": "28122026",
+  "bhavcopyLines": 3602,
+  "bhavcopy10062022Lines": 2202,
+  "bhavcopy15092020Lines": 1965,
+  "bseScripts": 4,
+  "bseApiCandidates": [
+    "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1",
+    "https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w?flag=1&status=&exchange=&ir_flag=IPO",
+    "https://api.bseindia.com/BseIndiaAPI/api/IPOTrackerN/w?Fromdt=2025",
+    "https://api.bseindia.com/BseIndiaAPI/api/MoreCompanyN/w?Fromdt=2025&company=&flag=1&type=2",
+    "https://api.bseindia.com/BseIndiaAPI/api/IPOYear/w"
+  ],
+  "chittorgarhLinksFound": 23,
+  "chittorgarhDetailUrls": [
+    "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/",
+    "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
+    "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/"
+  ],
+  "chittorgarhSubUrls": [
+    "https://www.chittorgarh.com/ipo_subscription/oswal-cables-ipo/2677/",
+    "https://www.chittorgarh.com/ipo_subscription/shriram-food-industry-ipo/2613/",
+    "https://www.chittorgarh.com/ipo_subscription/conceptia-technologies-ipo/3330/"
+  ],
+  "chittorgarhOld": "https://www.chittorgarh.com/ipo/gujarat-kidney-and-super-speciality-ipo/2289/",
+  "chittorgarhScripts": 24
+}

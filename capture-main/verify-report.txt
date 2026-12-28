@@ -1,0 +1,242 @@
+
+> ipoedge-worker@0.1.0 verify-captures
+> tsx scripts/verify-captures.ts
+
+captures: /home/runner/work/IPOEdge/IPOEdge/capture-out
+   403       368  nse-home
+   200         2  nse-upcoming
+   200      2282  nse-current
+   200     14606  nse-detail
+   200      2557  nse-bid-details
+   200     14546  nse-detail-2
+   200      2866  nse-bid-details-2
+   200     11994  nse-detail-3
+   200      1983  nse-bid-details-3
+   200    474613  nse-past-issues
+   200     14155  nse-detail-past1
+   200     13035  nse-detail-past2
+   200     10557  nse-detail-past3
+   200     10506  nse-detail-past4
+   200     10389  nse-detail-past5
+   200    315147  nse-bhavcopy-listing
+   403       399  nse-quote
+   200     22082  nse-historical
+   200      3006  yahoo-chart
+   200     17019  yahoo-chart-sm
+   404       108  yahoo-chart-bo
+   200     25862  yahoo-chart-ipo
+   200    405759  nse-bhavcopy
+   200    247789  nse-bhavcopy-10062022
+   200    218059  nse-bhavcopy-15092020
+   200    902534  bse-bhavcopy
+   200     16804  bse-issues
+   200     14234  bse-api-public-issue
+   200      1706  bse-api-public-issue-filter
+   200       213  bse-api-tracker-2025
+   200     35609  bse-api-more-company
+   200       222  bse-api-ipoyear
+   200        99  investorgain-api
+   200     43081  investorgain-api-v2
+   200    263673  investorgain-page
+   200    244825  ipowatch-gmp
+   200    137819  chittorgarh-dashboard
+   200    153212  chittorgarh-list82
+   200    363031  chittorgarh-detail1
+   200    326795  chittorgarh-detail2
+   200    363899  chittorgarh-detail3
+   200    203683  chittorgarh-sub1
+   200    177857  chittorgarh-sub2
+   200    202881  chittorgarh-sub3
+   200    394729  chittorgarh-detail-old
+   200    222633  chittorgarh-sub-old
+   200    477241  ch-list-cur
+   200    187505  ch-list-cur-main
+   200    477241  ch-list-prevmonth
+   200      7113  ch-list-2025-main-p1
+   200      6582  ch-list-2025-main-p2
+   200        47  ch-list-2025-main-m0
+   200      7115  ch-list-2025-main-noq
+   200      7113  ch-list-2025-main-ref
+   200      6753  ch-list-2024-sme-p1
+   200      6751  ch-list-2021-main-p1
+   200     59042  ch-rep236-cur-main
+   200      2371  ch-rep236-2025-main-p2
+   200     91257  ch-rep236-cur-sme
+   200        38  ch-rep25-all
+   200        42  ch-rep25-0
+   200    143652  chittorgarh-hist-main-2025
+   200    144593  chittorgarh-hist-sme-2025
+
+== NSE upcoming: 0 rows
+   !! zero rows parsed
+
+== NSE current: 4 rows
+   closeDate            4/4  null   0%
+   exchanges            4/4  null   0%
+   gmp                  0/4  null 100%
+   issueSizeCr          0/4  null 100%
+   lotSize              0/4  null 100%
+   openDate             4/4  null   0%
+   priceBandHigh        4/4  null   0%
+   priceBandLow         4/4  null   0%
+   subscription         4/4  null   0%
+   symbol               4/4  null   0%
+   type                 4/4  null   0%
+   sample: Oswal Cables Limited | Shriram Food Industry Limited | Transline Technologies Limited
+
+== NSE ipo-detail: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, ofsCr, symbol, registrarName, leadManagers, rhpUrl
+   subscription (inside detail): source=COMBINED total=0.42 categories=QIB:0.17 NII:0.41 BNII:0.36 SNII:0.52 RETAIL:0.56 TOTAL:0.42
+== NSE bid-details endpoint: source=NSE total=0.24 categories=QIB:0.06 NII:0.3 BNII:0.29 SNII:0.34 RETAIL:0.32 TOTAL:0.24
+
+== NSE ipo-detail-2: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, symbol, registrarName, leadManagers, rhpUrl
+   subscription (inside detail): source=COMBINED total=2.82 categories=QIB:15.6 NII:8.04 BNII:11.53 SNII:1.06 RETAIL:0.48 EMPLOYEE:1.3 TOTAL:2.82
+== NSE bid-details-2 endpoint: source=NSE total=2.35 categories=QIB:7.89 NII:7.21 BNII:10.34 SNII:0.95 RETAIL:0.27 EMPLOYEE:0.67 TOTAL:2.35
+
+== NSE ipo-detail-3: fields found = openDate, closeDate, priceBandLow, priceBandHigh, lotSize, faceValue, issueSizeCr, freshIssueCr, symbol, registrarName, leadManagers, rhpUrl
+   subscription (inside detail): source=COMBINED total=undefined categories=QIB:null NII:null BNII:null SNII:null TOTAL:null
+== NSE bid-details-3 endpoint: source=NSE total=undefined categories=QIB:null NII:null BNII:null SNII:null TOTAL:null
+
+== NSE quote-equity (no longer used; 403 from datacenters): <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> 
+== NSE historical (no longer used): NOT JSON ( <!DOCTYPE html> <html lang="en"> <head> <meta content="noin)
+
+== BSE page (SPA shell expected): 0 rows
+   !! zero rows parsed
+
+== BSE API bse-api-public-issue.json: 0 rows
+   !! zero rows parsed
+
+== BSE API bse-api-public-issue-filter.json: 0 rows
+   !! zero rows parsed
+
+== BSE API bse-api-tracker-2025.json: 0 rows
+   !! zero rows parsed
+
+== BSE API bse-api-ipoyear.json: 0 rows
+   !! zero rows parsed
+
+== BSE API bse-api-more-company.json: 104 rows
+   closeDate            0/104  null 100%
+   exchanges          104/104  null   0%
+   gmp                  0/104  null 100%
+   issueSizeCr          0/104  null 100%
+   lotSize              0/104  null 100%
+   openDate             0/104  null 100%
+   priceBandHigh      104/104  null   0%
+   priceBandLow       104/104  null   0%
+   symbol               0/104  null 100%
+   type               104/104  null   0%
+   sample: Vikran Engineering Limited | VIDYA WIRES LIMITED | Physicswallah Limited
+
+== investorgain (JSON api v1, 404 expected): 0 rows
+   !! zero rows parsed
+
+== investorgain (JSON api v2): 39 rows
+   allotmentDate       39/39  null   0%
+   closeDate           39/39  null   0%
+   exchanges           17/39  null  56%
+   gmp                  0/39  null 100%
+   gmpUpdatedAt         0/39  null 100%
+   issueSizeCr         39/39  null   0%
+   listingDate         39/39  null   0%
+   listingPrice        28/39  null  28%
+   lotSize             39/39  null   0%
+   openDate            39/39  null   0%
+   priceBandHigh       39/39  null   0%
+   priceBandLow         0/39  null 100%
+   subscription        39/39  null   0%
+   symbol               0/39  null 100%
+   type                39/39  null   0%
+   sample: Conceptia Technologies | Oswal Cables | Transline Technologies
+
+== investorgain (HTML page): 39 rows
+   allotmentDate       39/39  null   0%
+   closeDate           39/39  null   0%
+   exchanges           17/39  null  56%
+   gmp                  0/39  null 100%
+   gmpUpdatedAt         0/39  null 100%
+   issueSizeCr         39/39  null   0%
+   listingDate         39/39  null   0%
+   listingPrice        28/39  null  28%
+   lotSize             39/39  null   0%
+   openDate            39/39  null   0%
+   priceBandHigh       39/39  null   0%
+   priceBandLow         0/39  null 100%
+   subscription        39/39  null   0%
+   symbol               0/39  null 100%
+   type                39/39  null   0%
+   sample: Conceptia Technologies | Oswal Cables | Transline Technologies
+
+== ipowatch: 10 rows
+   closeDate            0/10  null 100%
+   exchanges            0/10  null 100%
+   gmp                  0/10  null 100%
+   issueSizeCr          0/10  null 100%
+   listingDate         10/10  null   0%
+   listingPrice        10/10  null   0%
+   lotSize              0/10  null 100%
+   openDate             0/10  null 100%
+   priceBandHigh       10/10  null   0%
+   symbol               0/10  null 100%
+   type                 0/10  null 100%
+   sample: Anjali Labtech | Apar Advertisers | Ujin Pharma
+
+== chittorgarh-dashboard.html: 19 IPO links (e.g. Oswal Cables -> https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/)
+
+== chittorgarh-list82.html: 14 IPO links (e.g. Transline Technologies -> https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/)
+
+== chittorgarh-detail-old.html: 13 fields; not found: openDate, closeDate, priceBandHigh, lotSize, symbol
+
+== chittorgarh-detail1.html: 13 fields; not found: openDate, closeDate, priceBandHigh, lotSize, symbol
+
+== chittorgarh-detail2.html: 12 fields; not found: openDate, closeDate, priceBandHigh, lotSize, anchor, symbol
+
+== chittorgarh-detail3.html: 12 fields; not found: openDate, closeDate, priceBandHigh, lotSize, objectsOfIssue, symbol
+
+== chittorgarh detail pages (aggregate null ratios; DRHP-stage pages legitimately lack band/dates/lots): 4 rows
+   about                4/4  null   0%
+   anchor               3/4  null  25%
+   closeDate            0/4  null 100%
+   financials           4/4  null   0%
+   gmp                  0/4  null 100%
+   issueSizeCr          0/4  null 100%
+   kpis                 4/4  null   0%
+   leadManagers         4/4  null   0%
+   logoUrl              4/4  null   0%
+   lotSize              0/4  null 100%
+   lots                 4/4  null   0%
+   objectsOfIssue       3/4  null  25%
+   openDate             0/4  null 100%
+   priceBandHigh        0/4  null 100%
+   promoters            4/4  null   0%
+   registrarName        4/4  null   0%
+   reservation          4/4  null   0%
+   rhpUrl               4/4  null   0%
+   symbol               0/4  null 100%
+   website              4/4  null   0%
+   sample: chittorgarh-detail-old.html | chittorgarh-detail1.html | chittorgarh-detail2.html
+
+== chittorgarh-sub-old.html: total=3.42 categories=TOTAL:3.42/apps249303 byDay=0 updatedAt=null
+
+== chittorgarh-sub1.html: total=0.31 categories=ANCHOR:1 QIB_EX_ANCHOR:0.04 NII:0.36 BNII:0.32 SNII:0.44 RETAIL:0.52 TOTAL:0.31 byDay=0 updatedAt=2026-12-28T10:24:52Z
+
+== chittorgarh-sub2.html: total=2.71 categories=QIB_EX_ANCHOR:15.27 NII:7.78 BNII:11.15 SNII:1.04 RETAIL:0.43 EMPLOYEE:1.21 TOTAL:2.71 byDay=0 updatedAt=2026-12-28T11:49:54Z
+
+== chittorgarh-sub3.html: total=24.91 categories=ANCHOR:1 QIB_EX_ANCHOR:0.01 NII:34.76 BNII:38.38 SNII:27.53 TOTAL:24.91 byDay=0 updatedAt=2026-12-28T09:19:59Z
+
+== chittorgarh report 236 (MAINBOARD, current year): 134 rows -> 134 listed; filled symbol: 129/134  listingDate: 134/134  issuePrice: 134/134  issueSizeCr: 134/134  listingClose: 134/134  currentPrice: 134/134  currentGainPercent: 134/134
+
+== chittorgarh report 236 (SME, current year): 212 rows -> 212 listed; filled symbol: 76/212  listingDate: 212/212  issuePrice: 211/212  issueSizeCr: 212/212  listingClose: 211/212  currentPrice: 211/212  currentGainPercent: 211/212
+
+== nse-bhavcopy-10062022.csv: 7 symbols with EQ/SM/BE rows; sample 20MICRONS/EQ o=76.8 c=77, 21STCENMGM/EQ o=21.5 c=21.4
+
+== nse-bhavcopy-15092020.csv: 11 symbols with EQ/SM/BE rows; sample 20MICRONS/EQ o=29.65 c=29.3, 21STCENMGM/EQ o=10.25 c=10.1
+
+== nse-bhavcopy-listing.csv: 1 symbols with EQ/SM/BE rows; sample INDOFARM/EQ o=256 c=273.69
+
+== nse-bhavcopy.csv: 9 symbols with EQ/SM/BE rows; sample RELIANCE/EQ o=1228 c=1230.4, AAKAAR/SM o=57 c=57
+== yahoo-chart-bo.json: no chart result
+== yahoo-chart-ipo.json: GKSL.NS 245 sessions
+== yahoo-chart-sm.json: AATMAJ.NS 184 sessions
+== yahoo-chart.json: RELIANCE.NS 20 sessions
+
+7 problem(s) found
