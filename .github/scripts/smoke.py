@@ -45,9 +45,10 @@ tap("My PANs", last=True); shot("8-pans")
 # AAAPA0000A can never be issued (serial 0000), so nobody's data is looked up
 tap("Add PAN"); shot("8b-add-pan")
 edits = [n for n in nodes() if n.get("class") == "android.widget.EditText"]
-for n, text in zip(edits, ("Test", "AAAPA0000A")):
-    a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
-    adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(1); adb("shell", "input", "text", text); time.sleep(1)
+a, b, c, d = map(int, re.findall(r"\d+", edits[0].get("bounds")))
+adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(2)
+adb("shell", "input", "text", "Test"); adb("shell", "input", "keyevent", "61"); time.sleep(1)   # Tab: the keyboard shifts the dialog
+adb("shell", "input", "text", "AAAPA0000A"); time.sleep(1)
 shot("8c-typed"); tap("Save") or tap("Add")
 tap("Allotment", last=True); tap("Check all PANs"); time.sleep(12); shot("8d-due-ipo")
 tap("Change"); tap("Closed / allotment due only"); tap("Search IPOs"); adb("shell", "input", "text", "Anjali"); time.sleep(2)
