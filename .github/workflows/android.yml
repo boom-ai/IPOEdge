@@ -57,8 +57,37 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Load the signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          store="$RUNNER_TEMP/signing.p12"
+          key=$(printf '%s' "$SIGNING_KEY" | tr -d '[:space:]')
+          if [ -n "$key" ]; then
+            pw="${key%%.*}"; echo "::add-mask::$pw"
+            printf '%s' "${key#*.}" | base64 -d > "$store" || { echo "::error::SIGNING_KEY was not copied completely."; exit 1; }
+          elif [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            pw=$(openssl rand -hex 8); echo "::add-mask::$pw"   # throwaway key: keeps this path tested on branches
+            keytool -genkeypair -storetype PKCS12 -keystore "$store" -storepass "$pw" -alias ipoedge -keyalg EC -groupname secp256r1 -validity 2 -dname CN=test
+          else
+            echo "::warning::SIGNING_KEY secret is not set: this APK cannot update an installed one."; exit 0
+          fi
+          { echo "SIGNING_STORE_FILE=$store"; echo "SIGNING_PASSWORD=$pw"; } >> "$GITHUB_ENV"
+
       - name: Test and build release APK
         run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
+
+      - name: Check the signature
+        env:
+          HAS_KEY: ${{ secrets.SIGNING_KEY != '' }}
+          EXPECTED: 038d07de1a3e0dbc3efcd25c2bcc99fdc4213bdc95f89c69ebcc4b22e01fa6a3
+        run: |
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          got=$("$signer" verify --print-certs app/build/outputs/apk/release/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          echo "Signed by $got" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$HAS_KEY" = "true" ] && [ "$got" != "$EXPECTED" ]; then
+            echo "::error::The APK is not signed with the permanent IPOEdge key. Check the SIGNING_KEY secret."; exit 1
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

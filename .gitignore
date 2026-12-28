@@ -45,3 +45,5 @@ credentials.json
 probe-output.txt
 tools/probe/out/
 *.log
+*.p12
+*signing-key*
