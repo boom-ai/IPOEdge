@@ -4,9 +4,13 @@ Sagar Defence Engineering
 Allotment due
 Registrar: MUFG Intime India Pvt.Ltd.
 Change
-No PANs saved
-Add the PANs you applied with. They stay encrypted on this device.
-Add a PAN
+Check all PANs
+No result yet
+Test
+AAAPA****A
+⏳ Not published
+This IPO isn't listed on the registrar's site yet
+Retry
 IPOs
 GMP
 History

@@ -1,10 +1,7 @@
-My PANs
-Stored encrypted on this phone only. Never sent to our servers, never logged.
-No PANs yet
-Add the PANs you apply with, then check allotment for all of them in one tap.
 Add PAN
-IPOs
-GMP
-History
-Allotment
-My PANs
+Test
+Nickname
+AAAPA0000A
+PAN
+Cancel
+Save
