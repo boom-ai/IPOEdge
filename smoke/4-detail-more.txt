@@ -1,3 +1,5 @@
+Market Maker
+5%
 Timeline
 Opens
 28 Dec 2026
@@ -32,8 +34,6 @@ QIB (ex-anchor)
 0.01x
 HNI (NII)
 57.12x
-bHNI (> ₹10L)
-62.69x
 Back
 Conceptia Technologies
 Add to watchlist

@@ -1,3 +1,7 @@
+Category
+Lots
+Shares
+Amount
 Retail
 2
 3,200
@@ -33,7 +37,6 @@ GMP
 +₹45 (+55.6%)
 Est. listing
 ₹126
-Only one GMP data point so far (+₹45 on 28 Dec).
 Back
 Conceptia Technologies
 Add to watchlist
