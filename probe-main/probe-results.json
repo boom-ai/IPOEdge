@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T13:36:32.186Z",
+  "at": "2026-12-28T15:07:24.754Z",
   "pan": null,
   "rows": [
     {
@@ -11,10 +11,10 @@
     },
     {
       "registrar": "MUFG",
-      "list": "FAIL",
-      "issues": 0,
+      "list": "PASS",
+      "issues": 3,
       "check": "-",
-      "note": "list: in.mpms.mufg.com:HTTP 404; webnew.in.mpms.mufg.com:empty select"
+      "note": ""
     },
     {
       "registrar": "BIGSHARE",
