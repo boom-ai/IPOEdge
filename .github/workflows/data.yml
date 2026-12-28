@@ -1,0 +1,42 @@
+name: IPO data
+# The app's backend. Fetches IPO data and publishes static JSON to the `data` branch, which the app reads directly.
+# GitHub often delays scheduled runs, so on weekdays in IPO hours one run stays up and refreshes every 15 minutes.
+on:
+  schedule:
+    - cron: '7,37 3-13 * * 1-5'
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      once:
+        description: Refresh once and stop
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ipo-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ONCE: ${{ inputs.once }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        working-directory: worker
+        run: npm ci
+      - name: Keep the schedule alive
+        # GitHub pauses schedules after 60 days without repo activity; re-enabling resets that.
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/data.yml/enable" || true
+      - name: Refresh and publish
+        run: .github/scripts/publish-data.sh

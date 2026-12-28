@@ -8,6 +8,7 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "publish-data": "tsx scripts/publish.ts",
     "verify-captures": "tsx scripts/verify-captures.ts"
   },
   "devDependencies": {
