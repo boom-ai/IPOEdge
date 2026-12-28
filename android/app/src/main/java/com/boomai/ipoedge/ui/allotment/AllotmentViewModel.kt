@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.boomai.ipoedge.data.allotment.AllotmentEngine
 import com.boomai.ipoedge.data.allotment.AllotmentResult
 import com.boomai.ipoedge.data.allotment.AllotmentState
+import com.boomai.ipoedge.data.allotment.SavedResults
+import com.boomai.ipoedge.util.Fmt
 import com.boomai.ipoedge.data.pan.PanEntry
 import com.boomai.ipoedge.data.pan.PanVault
 import com.boomai.ipoedge.data.pan.VaultStatus
@@ -47,12 +49,15 @@ data class AllotmentUiState(
     val confirmedCount: Int get() = rows.values.count {
         it is RowState.Done && it.result.state in setOf(AllotmentState.ALLOTTED, AllotmentState.NOT_ALLOTTED, AllotmentState.NOT_APPLIED)
     }
+    /** At least one PAN has no answer because the registrar does not show this IPO. */
+    val notOnRegistrar: Boolean get() = rows.values.any { it is RowState.Done && it.result.state == AllotmentState.NOT_YET_PUBLISHED }
     val hasResults: Boolean get() = rows.values.any { it is RowState.Done }
 }
 
 class AllotmentViewModel(
     repo: IpoRepository,
     private val vault: PanVault,
+    private val saved: SavedResults,
 ) : ViewModel() {
 
     private data class Local(
@@ -77,13 +82,28 @@ class AllotmentViewModel(
             selected = selected,
             pans = pans,
             vaultStatus = vaultStatus,
-            rows = l.rows,
+            rows = withSaved(selected, pans, l.rows),
             running = l.running,
             captcha = l.captcha,
             message = l.message,
             loadingCache = false,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AllotmentUiState())
+
+    /** A stored final answer fills a row that has no live one, e.g. after the registrar removed the IPO. */
+    private fun withSaved(ipo: IpoSummary?, pans: List<PanEntry>, rows: Map<String, RowState>): Map<String, RowState> {
+        if (ipo == null) return rows
+        val out = rows.toMutableMap()
+        for (p in pans) {
+            val live = rows[p.id]
+            if (live == RowState.Loading || (live as? RowState.Done)?.result?.state in FINAL) continue
+            saved.get(ipo.id, p.id, p.pan)?.let { out[p.id] = RowState.Done(it) }
+        }
+        return out
+    }
+
+    private fun save(ipo: IpoSummary, entry: PanEntry, result: AllotmentResult) =
+        saved.put(ipo.id, entry.id, result, Fmt.dateShort(Fmt.todayIst()))
 
     private fun defaultIpo(ipos: List<IpoSummary>): IpoSummary? {
         val candidates = ipos.filter { IpoLogic.isAllotmentCandidate(it.status) }
@@ -109,6 +129,7 @@ class AllotmentViewModel(
         local.update { it.copy(running = true, rows = s.pans.associate { p -> p.id to RowState.Loading }, message = null) }
         viewModelScope.launch {
             val results = runCheck(ipo, s.pans.map { it.pan })
+            s.pans.forEach { p -> results[p.pan]?.let { save(ipo, p, it) } }
             local.update { cur ->
                 cur.copy(
                     running = false,
@@ -123,6 +144,7 @@ class AllotmentViewModel(
         local.update { it.copy(rows = it.rows + (entry.id to RowState.Loading)) }
         viewModelScope.launch {
             val r = runCheck(ipo, listOf(entry.pan))[entry.pan] ?: failure(entry.pan, ipo, "No result returned")
+            save(ipo, entry, r)
             local.update { it.copy(rows = it.rows + (entry.id to RowState.Done(r))) }
         }
     }
@@ -169,4 +191,8 @@ class AllotmentViewModel(
     }
 
     fun closeCaptcha() = local.update { it.copy(captcha = null) }
+
+    private companion object {
+        val FINAL = setOf(AllotmentState.ALLOTTED, AllotmentState.NOT_ALLOTTED, AllotmentState.NOT_APPLIED)
+    }
 }

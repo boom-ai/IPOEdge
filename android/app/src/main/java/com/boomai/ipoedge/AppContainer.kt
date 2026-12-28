@@ -35,6 +35,7 @@ class AppContainer(context: Context) {
 
     val repository = IpoRepository(database, api, json)
     val panVault = PanVault(appContext, appScope)
+    val savedResults = com.boomai.ipoedge.data.allotment.SavedResults(appContext)
     val alertStore = AlertStore(appContext)
     val upiReminders = UpiReminderScheduler(appContext) { alertStore.sentKeys() }
 }

@@ -71,7 +71,7 @@ import com.boomai.ipoedge.util.Pan
 @Composable
 fun AllotmentScreen(initialIpoId: String?, onAddPan: () -> Unit, onBack: () -> Unit) {
     val container = LocalAppContainer.current
-    val vm: AllotmentViewModel = viewModel(factory = vmFactory { AllotmentViewModel(container.repository, container.panVault) })
+    val vm: AllotmentViewModel = viewModel(factory = vmFactory { AllotmentViewModel(container.repository, container.panVault, container.savedResults) })
     val state by vm.state.collectAsStateWithLifecycle()
     var pickerOpen by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
@@ -142,7 +142,17 @@ fun AllotmentScreen(initialIpoId: String?, onAddPan: () -> Unit, onBack: () -> U
                                     }
                                 }
                             }
-                            if (state.hasResults) {
+                            val offSite = state.selected?.takeIf { state.notOnRegistrar && !state.running }?.let { IpoLogic.notOnRegistrar(it, Fmt.todayIst()) }
+                            if (offSite != null) {
+                                item("offsite") {
+                                    Column(Modifier.padding(top = 4.dp)) {
+                                        Text(offSite.first, style = MaterialTheme.typography.titleSmall)
+                                        Spacer(Modifier.height(2.dp))
+                                        Text(offSite.second, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            }
+                            if (state.hasResults && (offSite == null || state.confirmedCount > 0)) {
                                 item("summary") {
                                     Text(
                                         IpoLogic.allotmentSummaryLine(state.allottedCount, state.confirmedCount, state.pans.size),
@@ -316,7 +326,7 @@ private fun statusText(r: AllotmentResult): String = when (r.state) {
         if (r.sharesAllotted != null) "Allotted ${Fmt.count(r.sharesAllotted)} shares" else "Allotted"
     AllotmentState.NOT_ALLOTTED -> "Not allotted"
     AllotmentState.NOT_APPLIED -> "No application found"
-    AllotmentState.NOT_YET_PUBLISHED -> "Not published yet"
+    AllotmentState.NOT_YET_PUBLISHED -> "No result"
     AllotmentState.NEEDS_CAPTCHA -> "Check on site"
     AllotmentState.ERROR -> "Error"
 }
@@ -364,7 +374,8 @@ private fun PanResultRow(entry: PanEntry, row: RowState?, onRetry: () -> Unit, o
                 val details = listOfNotNull(
                     r.sharesApplied?.let { "Applied for ${Fmt.count(it)} shares" },
                     r.category?.takeIf { it.isNotBlank() },
-                    r.message?.takeIf { it.isNotBlank() && r.state != AllotmentState.NOT_APPLIED }?.let { Pan.scrub(it) },
+                    // The reason for NOT_YET_PUBLISHED is the same for every PAN and is shown once above the list.
+                    r.message?.takeIf { it.isNotBlank() && r.state != AllotmentState.NOT_APPLIED && r.state != AllotmentState.NOT_YET_PUBLISHED }?.let { Pan.scrub(it) },
                 )
                 if (details.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
@@ -376,7 +387,7 @@ private fun PanResultRow(entry: PanEntry, row: RowState?, onRetry: () -> Unit, o
                     Spacer(Modifier.height(8.dp))
                     Button(onClick = onCaptcha, shape = MaterialTheme.shapes.medium) { Text("Open registrar page") }
                 }
-                if (r.state == AllotmentState.ERROR || r.state == AllotmentState.NOT_YET_PUBLISHED) {
+                if (r.state == AllotmentState.ERROR) {
                     InlineAction("Check again", onRetry)
                 }
             }

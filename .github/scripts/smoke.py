@@ -67,6 +67,9 @@ tap("Allotment", last=True); tap("Check all PANs"); time.sleep(12); shot("8d-due
 tap("Change"); tap("Closed / allotment due only"); tap("Search IPOs"); adb("shell", "input", "text", "Anjali"); time.sleep(2)
 tap("Anjali Labtech"); tap("Check all PANs"); time.sleep(12); r = shot("8e-mufg-result")
 if not any("No application found" in t for t in r): fail.append("MUFG check did not return a real answer")
+tap("Change"); tap("Closed / allotment due only"); tap("Search IPOs"); adb("shell", "input", "text", "Lalbaba"); time.sleep(2)
+tap("Lalbaba"); tap("Check all PANs"); time.sleep(12); r = shot("8f-removed-ipo")
+if not any("No longer available" in t for t in r): fail.append("old IPO is not explained")
 tap("IPOs", last=True); tap("Calendar"); shot("9-calendar"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Listed"); shot("10-listed")
 for screen in ("GMP", "History", "Allotment", "My PANs"):

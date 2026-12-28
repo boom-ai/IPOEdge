@@ -81,6 +81,17 @@ object IpoLogic {
         return parts[0] to parts.getOrElse(1) { "" }.replaceFirstChar { it.uppercase() }
     }
 
+    /** Why a registrar does not show an IPO: not out yet, or already taken down after listing. */
+    fun notOnRegistrar(ipo: IpoSummary, today: LocalDate): Pair<String, String> {
+        val who = registrarShort(ipo.registrar?.name).takeIf { it != Fmt.DASH } ?: "The registrar"
+        val listed = ipo.status == IpoStatus.LISTED || Fmt.parseDate(ipo.listingDate)?.let { !it.isAfter(today) } == true
+        return if (listed) {
+            "No longer available" to "$who has taken this IPO off its site, which registrars do soon after listing. If you were allotted, the shares are in your demat account."
+        } else {
+            "Not published yet" to "$who hasn't put this IPO on its site yet. Results usually appear by the evening of the allotment date."
+        }
+    }
+
     /** Short registrar name: "MUFG Intime India Pvt.Ltd." -> "MUFG Intime". */
     fun registrarShort(name: String?): String {
         if (name.isNullOrBlank()) return Fmt.DASH
