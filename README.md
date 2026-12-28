@@ -2,6 +2,10 @@
 
 IPOEdge is an Android app for tracking Indian IPOs. It shows open, upcoming, allotment and listed issues in one place, with grey market premium (GMP), estimated listing price, subscription numbers and key dates, and it can check your IPO allotment status across registrars.
 
+
+> **No setup needed.** The "IPO data" workflow in this repo collects the data and publishes it to the `data` branch; the app reads it from there.
+> Install the APK from [Releases](https://github.com/boom-ai/IPOEdge/releases/tag/latest). The Cloudflare Worker is optional and unused by the app.
+
 ## Features
 
 - **Home**: tabs for Open, Upcoming, Allotment (closed and allotted) and Listed issues, with Mainboard/SME filter and search.

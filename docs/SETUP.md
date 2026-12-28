@@ -1,3 +1,12 @@
+# Setup
+
+**You don't need this guide to use the app.** Since version 2.0 the "IPO data" GitHub workflow collects the data and the app reads it
+straight from this repo. Install the APK from the Releases page and open it.
+
+The rest of this page only matters if you want to run the optional Cloudflare Worker yourself. The app no longer uses it or `API_BASE`.
+
+---
+
 # IPOEdge setup guide (for beginners)
 
 This guide takes you from nothing to a working IPOEdge app on your Android phone. You will:

@@ -31,7 +31,7 @@ export function chCategory(label: string): SubCategoryCode | null {
   if (/bnii|(nii|hni).*(>|above|more than)|^above/.test(l)) return "BNII";
   if (/snii|(nii|hni).*(<|below|less than)|^below/.test(l)) return "SNII";
   if (/^total nii|^nii|non[\s-]*inst|^hni/.test(l)) return "NII";
-  if (/retail|^rii/.test(l)) return "RETAIL";
+  if (/retail|^rii|^individual/.test(l)) return "RETAIL";   // SME issues call the retail bucket "Individual Investors"
   if (/^emp/.test(l)) return "EMPLOYEE";
   if (/share\s*holder/.test(l)) return "SHAREHOLDER";
   if (/polic/.test(l)) return "POLICYHOLDER";
@@ -177,12 +177,20 @@ export async function runChsub(ctx: SourceCtx): Promise<SourceResult> {
   const today = istDate(ctx.now);
   const wantUrls = ctx.known.filter((r) => r.source === "chittorgarh" && r.ref?.url);
   const near = (r: SourceRecord): boolean => {
-    const f = r.fields;
+    // The detail page often lacks dates, so take them from whichever source knows this issue.
+    const same = [r, ...ctx.known.filter((k) => k !== r && namesMatch(k.name, r.name))];
+    const f = {
+      openDate: same.find((k) => k.fields.openDate)?.fields.openDate,
+      closeDate: same.find((k) => k.fields.closeDate)?.fields.closeDate,
+      listingDate: same.find((k) => k.fields.listingDate)?.fields.listingDate,
+    };
     const o = f.openDate ?? null, c = f.closeDate ?? null;
     if (o && c && o <= today && today <= addDays(c, 4)) return true;
     return !!f.listingDate && f.listingDate <= today && f.listingDate >= addDays(today, -3);
   };
-  const targets = wantUrls.filter(near).slice(0, 10);
+  const isOpen = (r: SourceRecord): boolean => [r, ...ctx.known.filter((k) => namesMatch(k.name, r.name))]
+    .some((k) => !!k.fields.openDate && !!k.fields.closeDate && k.fields.openDate <= today && today <= k.fields.closeDate);
+  const targets = wantUrls.filter(near).sort((a, b) => Number(isOpen(b)) - Number(isOpen(a))).slice(0, 10);
   const warnings: string[] = [];
   const records: SourceRecord[] = [];
   for (const t of targets) {
@@ -199,4 +207,3 @@ export async function runChsub(ctx: SourceCtx): Promise<SourceResult> {
   if (!records.length && warnings.length) throw new Error(warnings.join("; "));
   return { records, warnings };
 }
-void namesMatch;

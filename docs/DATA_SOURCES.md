@@ -118,3 +118,8 @@ BSE page/API probes, investorgain page/API, ipowatch, chittorgarh dashboard/deta
 ## Ops
 - Health: `GET /v1/health`. Force refresh: `POST /v1/admin/refresh` with `Authorization: Bearer $ADMIN_TOKEN`.
 - Real fixtures live in `worker/test/fixtures/real/` (copied from capture runs); refresh them from `ci-results` when a source changes layout.
+
+## GMP (updated 28 Dec 2026)
+SEBI's advisory of 16 Dec 2026 told exchanges, registered intermediaries and other regulated entities to stop publishing GMP. InvestorGain
+and IPO Watch withdrew their figures. GMP now comes from gmpwala.in and ipomaster.net, which publish it openly and allow automated reading in
+robots.txt (`worker/src/sources/gmpOpen.ts`). When they disagree the app shows gmpwala's figure plus the range. Quotes older than 3 days are dropped.
