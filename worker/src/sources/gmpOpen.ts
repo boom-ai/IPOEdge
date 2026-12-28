@@ -43,8 +43,9 @@ export function parseIpomaster(html: string, _now: Date, fetchedAt: string): Sou
 }
 
 const run = (url: string, parse: (h: string, now: Date, at: string) => SourceRecord[]) => async (ctx: SourceCtx): Promise<SourceResult> => {
-  const records = parse(await getText(ctx.fetch, url, { headers: { "User-Agent": BROWSER_UA, Accept: "text/html,*/*" } }), ctx.now, ctx.now.toISOString());
-  if (!records.length) throw new Error(`no GMP rows parsed from ${url}`);
+  const html = await getText(ctx.fetch, url, { headers: { "User-Agent": BROWSER_UA, Accept: "text/html,*/*", "Accept-Language": "en-US,en;q=0.9" } });
+  const records = parse(html, ctx.now, ctx.now.toISOString());
+  if (!records.length) throw new Error(`no GMP rows parsed from ${url} (${html.length} chars, ${(html.match(/<table/gi) ?? []).length} tables, title "${html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? ""}")`);
   return { records, warnings: [] };
 };
 export const runGmpwala = run(GMPWALA_URL, parseGmpwala);
