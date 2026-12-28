@@ -1,0 +1,18 @@
+name: MUFG diagnostic
+on:
+  push:
+    branches: ['mufg*']
+    paths: ['tools/diag/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/diag/mufg.mjs | tee diag.txt; cp diag.txt diag-out/00-summary.txt
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .github/scripts/publish-results.sh diag-out diag
