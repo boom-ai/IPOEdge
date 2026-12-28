@@ -56,7 +56,7 @@ class IpoLogicTest {
 
     @Test fun statusLabels() {
         assertEquals("Open", IpoLogic.statusLabel(IpoStatus.OPEN))
-        assertEquals("Allotment out", IpoLogic.statusLabel(IpoStatus.ALLOTTED))
+        assertEquals("Allotment due", IpoLogic.statusLabel(IpoStatus.ALLOTTED))
         assertEquals("Listed", IpoLogic.statusLabel(IpoStatus.LISTED))
     }
 
@@ -87,7 +87,9 @@ class IpoLogicTest {
     }
 
     @Test fun allotmentSummary() {
-        assertEquals("2 of 5 allotted", IpoLogic.allotmentSummaryLine(2, 5))
+        assertEquals("2 of 5 allotted", IpoLogic.allotmentSummaryLine(2, 5, 5))
+        assertEquals("1 allotted, 2 not confirmed yet", IpoLogic.allotmentSummaryLine(1, 3, 5))
+        assertEquals("No result yet", IpoLogic.allotmentSummaryLine(0, 0, 1))
         assertTrue(IpoLogic.isAllotmentCandidate(IpoStatus.CLOSED))
         assertFalse(IpoLogic.isAllotmentCandidate(IpoStatus.LISTED))
     }

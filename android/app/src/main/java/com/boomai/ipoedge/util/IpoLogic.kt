@@ -35,7 +35,7 @@ object IpoLogic {
         IpoStatus.UPCOMING -> "Upcoming"
         IpoStatus.OPEN -> "Open"
         IpoStatus.CLOSED -> "Closed"
-        IpoStatus.ALLOTTED -> "Allotment out"
+        IpoStatus.ALLOTTED -> "Allotment due"
         IpoStatus.LISTED -> "Listed"
         IpoStatus.UNKNOWN -> "—"
     }
@@ -97,7 +97,12 @@ object IpoLogic {
     /** IPOs the allotment picker offers by default. */
     fun isAllotmentCandidate(status: IpoStatus): Boolean = status == IpoStatus.ALLOTTED || status == IpoStatus.CLOSED
 
-    fun allotmentSummaryLine(allotted: Int, total: Int): String = "$allotted of $total allotted"
+    /** [confirmed]: PANs for which the registrar gave a real answer. Unanswered ones are never counted as "not allotted". */
+    fun allotmentSummaryLine(allotted: Int, confirmed: Int, total: Int): String = when {
+        confirmed == 0 -> "No result yet"
+        confirmed < total -> "$allotted allotted, ${total - confirmed} not confirmed yet"
+        else -> "$allotted of $total allotted"
+    }
 }
 
 /** Listing-gain calculator: lots x lotSize x (estimated listing price - issue price). */

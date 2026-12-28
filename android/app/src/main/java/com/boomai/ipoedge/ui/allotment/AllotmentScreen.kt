@@ -150,7 +150,7 @@ fun AllotmentScreen(initialIpoId: String?, onAddPan: () -> Unit) {
                             if (state.hasResults) {
                                 item("summary") {
                                     Text(
-                                        IpoLogic.allotmentSummaryLine(state.allottedCount, state.pans.size),
+                                        IpoLogic.allotmentSummaryLine(state.allottedCount, state.confirmedCount, state.pans.size),
                                         style = MaterialTheme.typography.titleSmall,
                                         color = if (state.allottedCount > 0) MaterialTheme.extra.gain else MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.padding(top = 4.dp),
@@ -270,7 +270,7 @@ private fun IpoPickerSheet(
             FilterChip(
                 selected = allotmentOnly,
                 onClick = { allotmentOnly = !allotmentOnly },
-                label = { Text("Closed / allotment out only") },
+                label = { Text("Closed / allotment due only") },
             )
             Spacer(Modifier.height(4.dp))
             if (list.isEmpty()) {
@@ -322,7 +322,7 @@ private fun statusText(r: AllotmentResult): String = when (r.state) {
     AllotmentState.NOT_ALLOTTED -> "❌ Not allotted"
     AllotmentState.NOT_APPLIED -> "➖ No application found"
     AllotmentState.NOT_YET_PUBLISHED -> "⏳ Not published"
-    AllotmentState.NEEDS_CAPTCHA -> "🔐 Needs captcha"
+    AllotmentState.NEEDS_CAPTCHA -> "Check on site"
     AllotmentState.ERROR -> "⚠ Error"
 }
 

@@ -43,6 +43,10 @@ data class AllotmentUiState(
     val loadingCache: Boolean = true,
 ) {
     val allottedCount: Int get() = rows.values.count { it is RowState.Done && it.result.state == AllotmentState.ALLOTTED }
+    /** PANs with a real answer from the registrar. */
+    val confirmedCount: Int get() = rows.values.count {
+        it is RowState.Done && it.result.state in setOf(AllotmentState.ALLOTTED, AllotmentState.NOT_ALLOTTED, AllotmentState.NOT_APPLIED)
+    }
     val hasResults: Boolean get() = rows.values.any { it is RowState.Done }
 }
 

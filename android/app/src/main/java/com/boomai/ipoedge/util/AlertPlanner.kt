@@ -35,7 +35,7 @@ object AlertPlanner {
 
             val prev = previousStatus[ipo.id]
             if (ipo.status == IpoStatus.ALLOTTED && prev != null && prev != IpoStatus.ALLOTTED && prev != IpoStatus.LISTED) {
-                out.add(IpoAlert(ipo.id, AlertKind.ALLOTMENT_OUT, "${ipo.name} allotment is out", "Open IPOEdge to check your saved PANs."))
+                out.add(IpoAlert(ipo.id, AlertKind.ALLOTMENT_OUT, "${ipo.name} allotment is due", "Results usually appear by evening. Open IPOEdge to check your PANs."))
             }
 
             if (Fmt.parseDate(ipo.listingDate) == today) {

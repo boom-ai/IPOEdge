@@ -42,6 +42,17 @@ tap("History", last=True); time.sleep(6); h = shot("6-history")
 if not any("₹" in t for t in h): fail.append("history has no data")
 tap("Allotment", last=True); shot("7-allotment")
 tap("My PANs", last=True); shot("8-pans")
+# AAAPA0000A can never be issued (serial 0000), so nobody's data is looked up
+tap("Add PAN"); shot("8b-add-pan")
+edits = [n for n in nodes() if n.get("class") == "android.widget.EditText"]
+for n, text in zip(edits, ("Test", "AAAPA0000A")):
+    a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
+    adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(1); adb("shell", "input", "text", text); time.sleep(1)
+shot("8c-typed"); tap("Save") or tap("Add")
+tap("Allotment", last=True); tap("Check all PANs"); time.sleep(12); shot("8d-due-ipo")
+tap("Change"); tap("Closed / allotment due only"); tap("Search IPOs"); adb("shell", "input", "text", "Anjali"); time.sleep(2)
+tap("Anjali Labtech"); tap("Check all PANs"); time.sleep(12); r = shot("8e-mufg-result")
+if not any("No application found" in t for t in r): fail.append("MUFG check did not return a real answer")
 tap("IPOs", last=True); tap("Calendar"); shot("9-calendar"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Listed"); shot("10-listed")
 log = adb("logcat", "-d", "-v", "brief", "AndroidRuntime:E", "*:S"); (OUT / "crash.txt").write_text(log)
