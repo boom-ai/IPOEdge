@@ -8,33 +8,40 @@ Times
 Shares offered
 Shares bid
 QIB (ex-anchor)
-—
-—
+0.01x
+4,92,800
 4,800
 NII (HNI)
-—
-—
+57.12x
+3,74,400
 2,13,15,200
 bNII (> ₹10L)
-—
-—
+62.69x
+2,49,600
 1,56,46,400
 sNII (₹2–10L)
-—
-—
+46x
+1,24,800
 56,68,800
+Retail
+50.42x
+8,67,200
+4,37,28,000
+Anchor
+1x
+7,36,000
+7,36,000
 Total
 34.46x
 18,65,600
 2,13,20,000
 Day-wise subscription
 times
+ QIB
+ NII
+ Retail
  Total
 Day-wise table
-Date
-Total
-28 Dec
-34.46x
 Back
 Subscription
 Refresh
