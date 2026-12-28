@@ -26,6 +26,8 @@ def tap(text, last=False):
     adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(3); return True
 print(adb("install", "-r", sys.argv[1]))
 adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
+adb("shell", "wm", "size", "1080x2376"); adb("shell", "wm", "density", "480")   # 360dp wide, like a typical phone
+adb("shell", "cmd", "uimode", "night", "yes"); time.sleep(3)
 adb("logcat", "-c")
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"); time.sleep(20)
 fail = []
@@ -35,8 +37,13 @@ tap("GMP", last=True); g = shot("2-gmp")
 if not any(t.startswith("+₹") for t in g): fail.append("GMP tab has no premiums")
 tap("Conceptia") or tap("Oswal"); shot("3-detail")
 for i in range(3): adb("shell", "input", "swipe", "500", "1500", "500", "500", "300"); time.sleep(1)
-shot("4-detail-more"); 
-if tap("Full subscription"): shot("5-subscription"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
+shot("4-detail-more")
+for k in range(3):
+    adb("shell", "input", "swipe", "500", "1700", "500", "500", "400"); time.sleep(1.5); shot(f"4{chr(98+k)}-detail-scroll")
+for i in range(9): adb("shell", "input", "swipe", "500", "600", "500", "1500", "250")
+for i in range(3): adb("shell", "input", "swipe", "500", "1500", "500", "500", "300"); time.sleep(1)
+
+if tap("Full subscription"): shot("5-subscription"); adb("shell", "input", "swipe", "500", "1700", "500", "500", "400"); time.sleep(1); shot("5b-subscription-scroll"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
 adb("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("History", last=True); time.sleep(6); h = shot("6-history")
 if not any("₹" in t for t in h): fail.append("history has no data")
