@@ -1,49 +1,29 @@
+Subscription
+as of 28 Dec, 5:54 pm
+Category
+Subscribed
+QIB (ex-anchor)
+0.01x
+HNI (NII)
+57.12x
+bHNI (> ₹10L)
+62.69x
+sHNI (₹2–10L)
+46x
+Retail
+50.42x
+Total
+37.55x
+Full breakdown and day by day
+Grey market premium
+as of 28 Dec, 7:37 pm
+GMP
++₹45 (+55.6%)
+Est. listing
+₹126
 Only one GMP data point so far (+₹45 on 28 Dec).
 Financials
 ₹ crore
-Jun '26
-Mar '26
-Mar '25
-Mar '24
-Revenue
-16.3
-92.3
-63.4
-68.8
-Profit
-1.1
-6
-1.8
-3.1
-Assets
-42.9
-39.6
-35.5
-26.8
-Net worth
-22.4
-21.2
-15.4
-13.6
-Borrowing
-7
-4.3
-5.3
-2.5
-Key metrics
-ROE
-5%
-ROCE
-5.9%
-PAT margin
-6.8%
-Debt / equity
-0.31
-P/E (post issue)
-17.88
-Anchor investors
-Anchor date
-24 Dec 2026
 Back
 Conceptia Technologies
 Add to watchlist

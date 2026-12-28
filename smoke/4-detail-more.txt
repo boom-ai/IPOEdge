@@ -1,3 +1,17 @@
+Timeline
+Opens
+28 Dec 2026
+Closes
+30 Dec 2026
+Allotment
+31 Dec 2026
+Listing
+4 Jan 2027
+Lot size
+Category
+Lots
+Shares
+Amount
 Retail
 2
 3,200
@@ -11,7 +25,7 @@ bHNI
 12,800
 ₹10,36,800
 Subscription
-as of 28 Dec, 5:00 pm
+as of 28 Dec, 5:54 pm
 Category
 Subscribed
 QIB (ex-anchor)
@@ -20,19 +34,6 @@ HNI (NII)
 57.12x
 bHNI (> ₹10L)
 62.69x
-sHNI (₹2–10L)
-46x
-Retail
-50.42x
-Total
-34.46x
-Full breakdown and day by day
-Grey market premium
-as of 28 Dec, 6:02 pm
-GMP
-+₹45 (+55.6%)
-Est. listing
-₹126
 Back
 Conceptia Technologies
 Add to watchlist

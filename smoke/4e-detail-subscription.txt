@@ -1,3 +1,8 @@
+Lot size
+Category
+Lots
+Shares
+Amount
 Retail
 2
 3,200
@@ -11,7 +16,7 @@ bHNI
 12,800
 ₹10,36,800
 Subscription
-as of 28 Dec, 5:00 pm
+as of 28 Dec, 5:54 pm
 Category
 Subscribed
 QIB (ex-anchor)
@@ -25,15 +30,8 @@ sHNI (₹2–10L)
 Retail
 50.42x
 Total
-34.46x
+37.55x
 Full breakdown and day by day
-Grey market premium
-as of 28 Dec, 6:02 pm
-GMP
-+₹45 (+55.6%)
-Est. listing
-₹126
-Only one GMP data point so far (+₹45 on 28 Dec).
 Back
 Conceptia Technologies
 Add to watchlist

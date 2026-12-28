@@ -1,6 +1,6 @@
 Conceptia Technologies
-Updated 17:00 IST
-Source: NSE + BSE combined
+Updated 17:54 IST
+Source: Chittorgarh
 Auto-refreshes every 5 minutes while this screen is open
 By category
 Category
@@ -14,7 +14,7 @@ QIB (ex-anchor)
 HNI (NII)
 57.12x
 3.74 L
-2.13 Cr
+2.14 Cr
 bHNI (> ₹10L)
 62.69x
 2.50 L
@@ -22,7 +22,7 @@ bHNI (> ₹10L)
 sHNI (₹2–10L)
 46x
 1.25 L
-56.69 L
+57.41 L
 Retail
 50.42x
 8.67 L
@@ -32,30 +32,23 @@ Anchor
 7.36 L
 7.36 L
 Total
-34.46x
-18.66 L
-2.13 Cr
+37.55x
+17.34 L
+6.51 Cr
 Offered and bid are in shares. L = lakh, Cr = crore.
 Category
-Applications
 Amount (₹ Cr)
 QIB (ex-anchor)
-—
 0.04
 HNI (NII)
-—
 173.24
 bHNI (> ₹10L)
-—
 126.74
 sHNI (₹2–10L)
-—
 46.50
 Retail
-—
 354.20
 Anchor
-—
 5.96
 Back
 Subscription

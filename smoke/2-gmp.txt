@@ -1,6 +1,6 @@
 Back
 GMP
-Grey market premium. Unofficial, can change quickly.
+Grey market premium (unofficial)
 Sort
 All
 Mainboard
@@ -16,19 +16,19 @@ Est. listing
 ₹126
 Est. profit/lot
 +₹72,000
-Sites quote ₹45 to ₹50 · as of 28 Dec, 6:02 pm
+Sites quote ₹45 to ₹50 · as of 28 Dec, 7:37 pm
 Shriram Food Industry
 Mainboard
 Open
-+₹5
-+8.8%
++₹4
++7%
 Issue price
 ₹57
 Est. listing
-₹62
+₹61
 Est. profit/lot
-+₹1,300
-As of 28 Dec, 6:02 pm
++₹1,040
+As of 28 Dec, 7:37 pm
 SC
 Supreet Chemicals
 Mainboard
@@ -41,12 +41,15 @@ Est. listing
 ₹150
 Est. profit/lot
 +₹840
-Sites quote ₹6 to ₹8 · as of 28 Dec, 6:02 pm
+Sites quote ₹6 to ₹8 · as of 28 Dec, 7:37 pm
 Oswal Cables
 Mainboard
 Open
 +₹3
 +2.8%
+Issue price
+Est. listing
+Est. profit/lot
 IPOs
 GMP
 History
