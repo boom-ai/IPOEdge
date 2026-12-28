@@ -1,5 +1,6 @@
 package com.boomai.ipoedge.ui.calendar
 
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -80,17 +81,13 @@ fun CalendarScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
     fun goto(m: YearMonth) { monthKey = m.year * 100 + m.monthValue }
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
+        Column(Modifier.padding(padding).fillMaxSize()) {
+        ScreenHeader("Calendar", null, onBack)
         LazyColumn(
-            Modifier.padding(padding).fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
+            Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item("title") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                    Text("Calendar", style = MaterialTheme.typography.headlineSmall)
-                }
-            }
             item("nav") {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { goto(month.minusMonths(1)) }) {
@@ -162,6 +159,7 @@ fun CalendarScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
                 }
             }
             items(dayEvents, key = { "${it.ipoId}:${it.kind}" }) { e -> EventRow(e, onClick = { onOpenIpo(e.ipoId) }) }
+        }
         }
     }
 }

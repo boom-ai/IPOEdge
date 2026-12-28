@@ -1,5 +1,7 @@
 package com.boomai.ipoedge.ui.history
 
+import com.boomai.ipoedge.ui.components.SortMenu
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -57,26 +59,21 @@ import com.boomai.ipoedge.util.IpoLogic
 import com.boomai.ipoedge.util.TypeFilter
 
 @Composable
-fun HistoryScreen(onOpenIpo: (String) -> Unit) {
+fun HistoryScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: HistoryViewModel = viewModel(factory = vmFactory { HistoryViewModel(container.repository) })
     val state by vm.state.collectAsStateWithLifecycle()
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
-                Text("History", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "Past IPOs and how they listed",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            ScreenHeader("History", "Past IPOs and how they listed", onBack) {
+                SortMenu(HistorySort.entries, state.sort, { it.label }, vm::setSort)
             }
 
             OutlinedTextField(
                 value = state.query,
                 onValueChange = vm::setQuery,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                 placeholder = { Text("Search past IPOs") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
@@ -119,11 +116,6 @@ fun HistoryScreen(onOpenIpo: (String) -> Unit) {
                 TypeFilter.entries.forEach { t ->
                     FilterChip(selected = state.type == t, onClick = { vm.selectType(t) }, label = { Text(t.label) }, colors = chipColors)
                 }
-                Spacer(Modifier.size(8.dp))
-                Text("Sort", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HistorySort.entries.forEach { s ->
-                    FilterChip(selected = state.sort == s, onClick = { vm.setSort(s) }, label = { Text(s.label) }, colors = chipColors)
-                }
             }
 
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -158,14 +150,14 @@ private fun StatsHeader(stats: HistoryStats) {
         Column(Modifier.padding(14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatBlock("IPOs", stats.count.toString(), Modifier.weight(1f))
-                StatBlock("Avg listing gain", Fmt.percent(stats.averageGain, signed = true, decimals = 1), Modifier.weight(1.3f), signColor(stats.averageGain))
+                StatBlock("Avg gain", Fmt.percent(stats.averageGain, signed = true, decimals = 1), Modifier.weight(1.3f), signColor(stats.averageGain))
                 StatBlock("Median", Fmt.percent(stats.medianGain, signed = true, decimals = 1), Modifier.weight(1f), signColor(stats.medianGain))
                 StatBlock("Positive", Fmt.percent(stats.positivePercent, decimals = 0), Modifier.weight(1f))
             }
             if (stats.withGain < stats.count) {
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Gain stats use the ${stats.withGain} IPOs with a known listing price.",
+                    "Listing gains, from the ${stats.withGain} IPOs with a known listing price.",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -187,11 +179,11 @@ private fun HistoryRow(ipo: HistoryIpo, onClick: () -> Unit) {
                 LogoImage(ipo.logoUrl, ipo.name, 40.dp)
                 Spacer(Modifier.size(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(ipo.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(Fmt.shortName(ipo.name), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         TypeChip(IpoLogic.typeLabel(ipo.type))
                         Text(
-                            "Listed ${Fmt.dateLong(ipo.listingDate)}",
+                            Fmt.dateLong(ipo.listingDate),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

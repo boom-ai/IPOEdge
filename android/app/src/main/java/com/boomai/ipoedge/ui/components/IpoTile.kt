@@ -1,5 +1,6 @@
 package com.boomai.ipoedge.ui.components
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -59,7 +60,7 @@ fun IpoTile(
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            ipo.name,
+                            Fmt.shortName(ipo.name),
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -88,46 +89,41 @@ fun IpoTile(
 
             Spacer(Modifier.height(12.dp))
 
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatBlock("Price band", Fmt.priceBand(ipo.priceBandLow, ipo.priceBandHigh), Modifier.weight(1.3f))
-                if (ipo.status == IpoStatus.LISTED) {
-                    StatBlock("Listing open", Fmt.rupee(ipo.listingPrice), Modifier.weight(1f))
-                    StatBlock("Current", Fmt.rupee(ipo.currentPrice), Modifier.weight(1f))
-                } else {
-                    StatBlock(
-                        "GMP",
-                        gmpText(ipo.gmp, ipo.gmpPercent),
-                        Modifier.weight(1.3f),
-                        signColor(ipo.gmp),
-                    )
+            // Both rows share the same three columns so labels and values line up.
+            val (dateLabel, dateValue) = IpoLogic.keyDate(ipo, today)
+            if (ipo.status == IpoStatus.LISTED) {
+                TileRow {
+                    StatBlock("Issue price", Fmt.rupee(ipo.priceBandHigh), Modifier.weight(1.2f))
+                    StatBlock("Listed at", Fmt.rupee(ipo.listingPrice), Modifier.weight(1.4f))
+                    StatBlock("Now", Fmt.rupee(ipo.currentPrice), Modifier.weight(1f))
+                }
+                Spacer(Modifier.height(10.dp))
+                TileRow {
+                    StatBlock(dateLabel, dateValue, Modifier.weight(1.2f))
+                    StatBlock("Listing gain", Fmt.percent(ipo.listingGainPercent, signed = true, decimals = 1), Modifier.weight(1.4f), signColor(ipo.listingGainPercent))
+                    val cg = HomeLogic.currentGainPercent(ipo)
+                    StatBlock("Gain now", Fmt.percent(cg, signed = true, decimals = 1), Modifier.weight(1f), signColor(cg))
+                }
+            } else {
+                TileRow {
+                    StatBlock("Price", Fmt.priceBandShort(ipo.priceBandLow, ipo.priceBandHigh), Modifier.weight(1.2f))
+                    StatBlock("GMP", gmpText(ipo.gmp, ipo.gmpPercent), Modifier.weight(1.4f), signColor(ipo.gmp))
                     StatBlock("Est. listing", Fmt.rupee(ipo.estListingPrice), Modifier.weight(1f))
                 }
-            }
-
-            Spacer(Modifier.height(10.dp))
-
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-                if (ipo.status == IpoStatus.LISTED) {
-                    StatBlock("Listing gain", Fmt.percent(ipo.listingGainPercent, signed = true), Modifier.weight(1.3f), signColor(ipo.listingGainPercent))
-                    val cg = HomeLogic.currentGainPercent(ipo)
-                    StatBlock("Current gain", Fmt.percent(cg, signed = true), Modifier.weight(1f), signColor(cg))
-                } else {
-                    StatBlock("Subscription", Fmt.times(ipo.subscriptionTotal), Modifier.weight(1.3f))
-                    StatBlock("Lot size", Fmt.count(ipo.lotSize), Modifier.weight(1f))
+                Spacer(Modifier.height(10.dp))
+                TileRow {
+                    StatBlock("Lot size", Fmt.count(ipo.lotSize), Modifier.weight(1.2f))
+                    StatBlock("Subscribed", Fmt.times(ipo.subscriptionTotal), Modifier.weight(1.4f))
+                    StatBlock(dateLabel, dateValue, Modifier.weight(1f))
                 }
-                val line = IpoLogic.keyDateLine(ipo, today)
-                Text(
-                    text = line ?: Fmt.DASH,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.End,
-                )
             }
         }
     }
+}
+
+@Composable
+private fun TileRow(content: @Composable RowScope.() -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 
 /** "+₹23 (23.0%)" - each half falls back to a dash independently. */

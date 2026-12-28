@@ -1,5 +1,6 @@
 package com.boomai.ipoedge.ui.detail
 
+import com.boomai.ipoedge.ui.components.InlineAction
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -116,7 +117,7 @@ fun DetailScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(summary?.name ?: "IPO", maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
+                title = { Text(summary?.name?.let { Fmt.shortName(it) } ?: "IPO", maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },
@@ -201,7 +202,6 @@ fun DetailScreen(
                             item("people") { PeopleCard(extras) }
                             item("docs") { DocumentsCard(extras) }
                             item("calc") { CalculatorCard(summary) }
-                            item("sources") { SourcesCard(extras) }
                         }
                         item("footer") {
                             Text(
@@ -236,7 +236,7 @@ private fun HeaderCard(summary: IpoSummary, extras: IpoExtras?, applied: Boolean
                 LogoImage(summary.logoUrl, summary.name, 56.dp)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(summary.name, style = MaterialTheme.typography.titleMedium)
+                    Text(Fmt.shortName(summary.name), style = MaterialTheme.typography.titleMedium)
                     val sub = listOfNotNull(summary.symbol, summary.exchanges.takeIf { it.isNotEmpty() }?.joinToString(", ") { it.replace('_', ' ') })
                     if (sub.isNotEmpty()) {
                         Text(sub.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -250,7 +250,7 @@ private fun HeaderCard(summary: IpoSummary, extras: IpoExtras?, applied: Boolean
             }
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatBlock("Price band", Fmt.priceBand(summary.priceBandLow, summary.priceBandHigh), Modifier.weight(1.4f))
+                StatBlock("Price", Fmt.priceBandShort(summary.priceBandLow, summary.priceBandHigh), Modifier.weight(1.4f))
                 StatBlock("Lot size", Fmt.count(summary.lotSize), Modifier.weight(1f))
                 StatBlock("Issue size", Fmt.crore(summary.issueSizeCr), Modifier.weight(1.2f))
             }
@@ -307,15 +307,16 @@ private fun OverviewCard(summary: IpoSummary, extras: IpoExtras) {
                 overflow = TextOverflow.Ellipsis,
             )
             if (about.length > 200) {
-                TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Show less" else "Read more") }
+                InlineAction(if (expanded) "Show less" else "Read more") { expanded = !expanded }
             }
             Spacer(Modifier.height(8.dp))
         }
         KeyValueRow("Issue size", Fmt.crore(summary.issueSizeCr))
-        KeyValueRow("Fresh issue", Fmt.crore(extras.freshIssueCr))
-        KeyValueRow("Offer for sale", Fmt.crore(extras.ofsCr))
-        KeyValueRow("Face value", Fmt.rupee(extras.faceValue))
-        KeyValueRow("Market cap (post issue)", Fmt.crore(extras.marketCapCr))
+        // Rows without a published value are left out instead of showing a column of dashes.
+        extras.freshIssueCr?.let { KeyValueRow("Fresh issue", Fmt.crore(it)) }
+        extras.ofsCr?.let { KeyValueRow("Offer for sale", Fmt.crore(it)) }
+        extras.faceValue?.let { KeyValueRow("Face value", Fmt.rupee(it)) }
+        extras.marketCapCr?.let { KeyValueRow("Market cap (post issue)", Fmt.crore(it)) }
         KeyValueRow("Registrar", summary.registrar?.name ?: Fmt.DASH)
         if (extras.reservation.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
@@ -338,7 +339,7 @@ internal fun timelineEvents(s: IpoSummary): List<TimelineEvent> = listOf(
     TimelineEvent("Refunds", s.refundDate),
     TimelineEvent("Shares credited", s.creditDate),
     TimelineEvent("Listing", s.listingDate),
-)
+).filter { it.iso != null || (it.label != "Refunds" && it.label != "Shares credited") }
 
 @Composable
 private fun TimelineCard(summary: IpoSummary, today: LocalDate) {
@@ -384,8 +385,8 @@ private fun TimelineCard(summary: IpoSummary, today: LocalDate) {
 
 private fun categoryLabel(raw: String?): String = when (raw) {
     "RETAIL" -> "Retail"
-    "S_HNI" -> "S-HNI"
-    "B_HNI" -> "B-HNI"
+    "S_HNI" -> "sHNI"
+    "B_HNI" -> "bHNI"
     null -> Fmt.DASH
     else -> raw
 }
@@ -406,8 +407,7 @@ private fun LotsCard(summary: IpoSummary, extras: IpoExtras) {
                     }
                     listOf(categoryLabel(l.category), lots, Fmt.count(l.shares), Fmt.rupee(l.amount))
                 },
-                firstColWidth = 84.dp,
-                colWidth = 84.dp,
+                weights = listOf(1f, 0.8f, 1f, 1.3f),
             )
         }
     }
@@ -421,14 +421,13 @@ private fun SubscriptionCard(summary: IpoSummary, extras: IpoExtras, onOpenFull:
     val updated = Fmt.parseInstant(sub?.updatedAt ?: summary.subscriptionUpdatedAt)
     SectionCard("Subscription", trailing = updated?.let { "as of ${Fmt.dateTimeIst(it)}" }) {
         val total = sub?.total ?: summary.subscriptionTotal
-        TextButton(onClick = onOpenFull) { Text("Full subscription breakdown") }
         val cats = sub?.categories.orEmpty()
         val qibExAnchor = cats.any { it.category == "QIB_EX_ANCHOR" } && cats.none { it.category == "QIB" }
         val categories = listOf(
             (if (qibExAnchor) "QIB (ex-anchor)" else "QIB") to sub?.qib,
-            "NII (HNI)" to sub?.nii,
-            "bNII (above ₹10L)" to sub?.bnii,
-            "sNII (₹2–10L)" to sub?.snii,
+            "HNI (NII)" to sub?.nii,
+            "bHNI (> ₹10L)" to sub?.bnii,
+            "sHNI (₹2–10L)" to sub?.snii,
             "Retail" to sub?.retail,
             "Employee" to sub?.employee,
             "Shareholder" to sub?.shareholder,
@@ -441,26 +440,13 @@ private fun SubscriptionCard(summary: IpoSummary, extras: IpoExtras, onOpenFull:
         DataTable(
             headers = listOf("Category", "Subscribed"),
             rows = categories.map { listOf(it.first, Fmt.times(it.second)) } + listOf(listOf("Total", Fmt.times(total))),
-            firstColWidth = 180.dp,
-            colWidth = 100.dp,
             boldLastRow = true,
         )
         if (sub?.applications != null) {
             Spacer(Modifier.height(8.dp))
             KeyValueRow("Applications", Fmt.count(sub.applications))
         }
-        val days = sub?.byDay.orEmpty()
-        if (days.isNotEmpty()) {
-            Spacer(Modifier.height(12.dp))
-            Text("Day-wise", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(4.dp))
-            DataTable(
-                headers = listOf("Date", "QIB", "NII", "Retail", "Total"),
-                rows = days.map { listOf(Fmt.dateShort(it.date), Fmt.times(it.qib), Fmt.times(it.nii), Fmt.times(it.retail), Fmt.times(it.total)) },
-                firstColWidth = 64.dp,
-                colWidth = 72.dp,
-            )
-        }
+        InlineAction("Full breakdown and day by day", onOpenFull)
     }
 }
 
@@ -488,22 +474,22 @@ private fun FinancialsCard(extras: IpoExtras) {
         if (extras.financials.isEmpty()) {
             Text("Financials not available.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
+            // Newest four periods as columns, so nothing is cut off on a phone.
+            val f = extras.financials.take(4)
+            fun row(label: String, pick: (com.boomai.ipoedge.data.remote.FinancialRow) -> Double?) =
+                if (f.any { pick(it) != null }) listOf(label) + f.map { Fmt.number(pick(it), 1, padDecimals = true) } else null
             DataTable(
-                headers = listOf("Period", "Revenue", "PAT", "Assets", "Net worth", "Borrowing"),
-                rows = extras.financials.map {
-                    listOf(
-                        it.period ?: Fmt.DASH,
-                        Fmt.croreBare(it.revenueCr),
-                        Fmt.croreBare(it.patCr),
-                        Fmt.croreBare(it.assetsCr),
-                        Fmt.croreBare(it.netWorthCr),
-                        Fmt.croreBare(it.borrowingCr),
-                    )
-                },
-                firstColWidth = 84.dp,
-                colWidth = 88.dp,
+                headers = listOf("") + f.map { Fmt.periodShort(it.period) },
+                rows = listOfNotNull(
+                    row("Revenue") { it.revenueCr },
+                    row("Profit") { it.patCr },
+                    row("Assets") { it.assetsCr },
+                    row("Net worth") { it.netWorthCr },
+                    row("Borrowing") { it.borrowingCr },
+                ),
+                weights = listOf(1.2f) + f.map { 1f },
                 cellColors = { r, c ->
-                    val v = if (c == 2) extras.financials.getOrNull(r)?.patCr else null
+                    val v = if (c > 0 && r == (if (f.any { it.revenueCr != null }) 1 else 0)) f.getOrNull(c - 1)?.patCr else null
                     if (v != null && v < 0) lossColor else null
                 },
             )
@@ -609,20 +595,6 @@ private fun DocumentsCard(extras: IpoExtras) {
                 }
                 if (i != docs.lastIndex) SoftDivider()
             }
-        }
-    }
-}
-
-@Composable
-private fun SourcesCard(extras: IpoExtras) {
-    if (extras.sources.isEmpty()) return
-    SectionCard("Data sources") {
-        extras.sources.forEach { s ->
-            val fetched = Fmt.parseInstant(s.fetchedAt)
-            KeyValueRow(
-                s.field ?: Fmt.DASH,
-                listOfNotNull(s.source, fetched?.let { Fmt.dateTimeIst(it) }).joinToString(" · ").ifEmpty { Fmt.DASH },
-            )
         }
     }
 }

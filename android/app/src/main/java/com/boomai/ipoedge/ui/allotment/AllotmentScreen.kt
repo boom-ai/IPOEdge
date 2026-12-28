@@ -1,5 +1,7 @@
 package com.boomai.ipoedge.ui.allotment
 
+import com.boomai.ipoedge.ui.components.InlineAction
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +69,7 @@ import com.boomai.ipoedge.util.Pan
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AllotmentScreen(initialIpoId: String?, onAddPan: () -> Unit) {
+fun AllotmentScreen(initialIpoId: String?, onAddPan: () -> Unit, onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: AllotmentViewModel = viewModel(factory = vmFactory { AllotmentViewModel(container.repository, container.panVault) })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -88,14 +90,7 @@ fun AllotmentScreen(initialIpoId: String?, onAddPan: () -> Unit) {
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp)) {
-                Text("Allotment", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "Checked on this phone, straight with the registrar.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            ScreenHeader("Allotment", "Checked straight with the registrar", onBack)
 
             when {
                 state.loadingCache -> LoadingView()
@@ -211,12 +206,12 @@ private fun IpoPickerCard(selected: IpoSummary?, onClick: () -> Unit) {
                 LogoImage(selected.logoUrl, selected.name, 40.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(selected.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(Fmt.shortName(selected.name), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatusChip(selected.status)
                         Text(
-                            "Registrar: ${selected.registrar?.name ?: Fmt.DASH}",
+                            IpoLogic.registrarShort(selected.registrar?.name),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -294,7 +289,7 @@ private fun IpoPickerSheet(
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    ipo.name,
+                                    Fmt.shortName(ipo.name),
                                     style = MaterialTheme.typography.bodyMedium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -318,12 +313,12 @@ private fun IpoPickerSheet(
 
 private fun statusText(r: AllotmentResult): String = when (r.state) {
     AllotmentState.ALLOTTED ->
-        if (r.sharesAllotted != null) "✅ Allotted ${Fmt.count(r.sharesAllotted)} shares" else "✅ Allotted"
-    AllotmentState.NOT_ALLOTTED -> "❌ Not allotted"
-    AllotmentState.NOT_APPLIED -> "➖ No application found"
-    AllotmentState.NOT_YET_PUBLISHED -> "⏳ Not published"
+        if (r.sharesAllotted != null) "Allotted ${Fmt.count(r.sharesAllotted)} shares" else "Allotted"
+    AllotmentState.NOT_ALLOTTED -> "Not allotted"
+    AllotmentState.NOT_APPLIED -> "No application found"
+    AllotmentState.NOT_YET_PUBLISHED -> "Not published yet"
     AllotmentState.NEEDS_CAPTCHA -> "Check on site"
-    AllotmentState.ERROR -> "⚠ Error"
+    AllotmentState.ERROR -> "Error"
 }
 
 @Composable
@@ -369,7 +364,7 @@ private fun PanResultRow(entry: PanEntry, row: RowState?, onRetry: () -> Unit, o
                 val details = listOfNotNull(
                     r.sharesApplied?.let { "Applied for ${Fmt.count(it)} shares" },
                     r.category?.takeIf { it.isNotBlank() },
-                    r.message?.takeIf { it.isNotBlank() }?.let { Pan.scrub(it) },
+                    r.message?.takeIf { it.isNotBlank() && r.state != AllotmentState.NOT_APPLIED }?.let { Pan.scrub(it) },
                 )
                 if (details.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
@@ -382,8 +377,7 @@ private fun PanResultRow(entry: PanEntry, row: RowState?, onRetry: () -> Unit, o
                     Button(onClick = onCaptcha, shape = MaterialTheme.shapes.medium) { Text("Open registrar page") }
                 }
                 if (r.state == AllotmentState.ERROR || r.state == AllotmentState.NOT_YET_PUBLISHED) {
-                    Spacer(Modifier.height(4.dp))
-                    TextButton(onClick = onRetry) { Text("Retry") }
+                    InlineAction("Check again", onRetry)
                 }
             }
         }

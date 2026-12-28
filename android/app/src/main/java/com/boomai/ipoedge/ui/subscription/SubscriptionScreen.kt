@@ -127,12 +127,13 @@ fun SubscriptionScreen(ipoId: String, onBack: () -> Unit) {
                         val series = SubscriptionRows.activeSeries(days)
                         if (days.isNotEmpty() && series.isNotEmpty()) {
                             item("daytable") {
-                                SectionCard("Day-wise table") {
+                                SectionCard("Day by day", trailing = "times") {
+                                    // One row per category so every category fits, whatever the number of categories.
+                                    val shown = days.takeLast(4)
                                     DataTable(
-                                        headers = listOf("Date") + series.map { it.label },
-                                        rows = days.map { d -> listOf(Fmt.dateShort(d.date)) + series.map { Fmt.times(it.pick(d)) } },
-                                        firstColWidth = 64.dp,
-                                        colWidth = 76.dp,
+                                        headers = listOf("Category") + shown.map { Fmt.dateShort(it.date) },
+                                        rows = series.map { s -> listOf(s.label) + shown.map { Fmt.times(s.pick(it)) } },
+                                        boldLastRow = series.last().label == "Total",
                                     )
                                 }
                             }
@@ -148,7 +149,7 @@ fun SubscriptionScreen(ipoId: String, onBack: () -> Unit) {
 private fun Header(summary: IpoSummary, sub: Subscription?, isOpen: Boolean) {
     val updated = Fmt.parseInstant(sub?.updatedAt ?: summary.subscriptionUpdatedAt)
     Column {
-        Text(summary.name, style = MaterialTheme.typography.titleMedium)
+        Text(Fmt.shortName(summary.name), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(2.dp))
         Text(
             "Updated ${Fmt.timeIst(updated)}",
@@ -176,22 +177,25 @@ private fun CategoryTable(summary: IpoSummary, sub: Subscription?) {
             Text("Category-wise subscription is not published yet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             return@SectionCard
         }
+        val totalLast = rows.last().key == "TOTAL"
         DataTable(
-            headers = listOf("Category", "Times", "Shares offered", "Shares bid", "Applications", "Amount (₹ Cr)"),
-            rows = rows.map {
-                listOf(
-                    it.label,
-                    Fmt.times(it.data.times),
-                    Fmt.count(it.data.sharesOffered),
-                    Fmt.count(it.data.sharesBid),
-                    Fmt.count(it.data.applications),
-                    Fmt.croreBare(it.data.amountCr),
-                )
-            },
-            firstColWidth = 112.dp,
-            colWidth = 100.dp,
-            boldLastRow = rows.last().key == "TOTAL",
+            headers = listOf("Category", "Times", "Offered", "Bid for"),
+            rows = rows.map { listOf(it.label, Fmt.times(it.data.times), Fmt.countCompact(it.data.sharesOffered), Fmt.countCompact(it.data.sharesBid)) },
+            weights = listOf(1.6f, 1f, 1f, 1f),
+            boldLastRow = totalLast,
         )
+        Spacer(Modifier.height(8.dp))
+        Text("Offered and bid are in shares. L = lakh, Cr = crore.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val more = rows.filter { it.data.applications != null || it.data.amountCr != null }
+        if (more.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            DataTable(
+                headers = listOf("Category", "Applications", "Amount (₹ Cr)"),
+                rows = more.map { listOf(it.label, Fmt.count(it.data.applications), Fmt.number(it.data.amountCr, 2, padDecimals = true)) },
+                weights = listOf(1.4f, 1f, 1.1f),
+                boldLastRow = more.last().key == "TOTAL",
+            )
+        }
     }
 }
 

@@ -43,7 +43,13 @@ for k in range(3):
 for i in range(9): adb("shell", "input", "swipe", "500", "600", "500", "1500", "250")
 for i in range(3): adb("shell", "input", "swipe", "500", "1500", "500", "500", "300"); time.sleep(1)
 
-if tap("Full subscription"): shot("5-subscription"); adb("shell", "input", "swipe", "500", "1700", "500", "500", "400"); time.sleep(1); shot("5b-subscription-scroll"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
+for k in range(8):
+    if any(label(n) == "Full breakdown and day by day" for n in nodes()): break
+    adb("shell", "input", "swipe", "500", "1500", "500", "900", "400"); time.sleep(1)
+shot("4e-detail-subscription")
+if tap("Full breakdown and day by day"):
+    shot("5-subscription"); adb("shell", "input", "swipe", "500", "1700", "500", "500", "400"); time.sleep(1); shot("5b-subscription-scroll"); tap("Back")
+else: fail.append("no link to the full subscription screen")
 adb("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("History", last=True); time.sleep(6); h = shot("6-history")
 if not any("₹" in t for t in h): fail.append("history has no data")
@@ -63,6 +69,9 @@ tap("Anjali Labtech"); tap("Check all PANs"); time.sleep(12); r = shot("8e-mufg-
 if not any("No application found" in t for t in r): fail.append("MUFG check did not return a real answer")
 tap("IPOs", last=True); tap("Calendar"); shot("9-calendar"); adb("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Listed"); shot("10-listed")
+for screen in ("GMP", "History", "Allotment", "My PANs"):
+    tap(screen, last=True); tap("Back")
+    if not any(t.startswith("Search IPOs") for t in map(label, nodes())): fail.append(f"back button on {screen} did not return home")
 log = adb("logcat", "-d", "-v", "brief", "AndroidRuntime:E", "*:S"); (OUT / "crash.txt").write_text(log)
 if "FATAL EXCEPTION" in log: fail.append("app crashed"); print(log[:3000])
 (OUT / "result.txt").write_text("FAIL: " + "; ".join(fail) if fail else "PASS"); print((OUT / "result.txt").read_text())

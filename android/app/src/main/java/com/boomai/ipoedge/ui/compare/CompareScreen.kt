@@ -47,7 +47,7 @@ private class CompareRow(val label: String, val color: (@Composable (IpoSummary)
 private val ROWS = listOf(
     CompareRow("Type") { IpoLogic.typeLabel(it.type) },
     CompareRow("Status") { IpoLogic.statusLabel(it.status) },
-    CompareRow("Price band") { Fmt.priceBand(it.priceBandLow, it.priceBandHigh) },
+    CompareRow("Price band") { Fmt.priceBandShort(it.priceBandLow, it.priceBandHigh) },
     CompareRow("Lot size") { Fmt.count(it.lotSize) },
     CompareRow("Issue size") { Fmt.crore(it.issueSizeCr) },
     CompareRow("GMP", { signColor(it.gmp) }) { gmpText(it.gmp, it.gmpPercent) },
@@ -61,7 +61,7 @@ private val ROWS = listOf(
     CompareRow("Listing gain", { signColor(it.listingGainPercent) }) { Fmt.percent(it.listingGainPercent, signed = true) },
     CompareRow("Current price") { Fmt.rupee(it.currentPrice) },
     CompareRow("Current gain", { signColor(HomeLogic.currentGainPercent(it)) }) { Fmt.percent(HomeLogic.currentGainPercent(it), signed = true) },
-    CompareRow("Registrar") { it.registrar?.name ?: Fmt.DASH },
+    CompareRow("Registrar") { IpoLogic.registrarShort(it.registrar?.name) },
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,7 +95,7 @@ fun CompareScreen(ids: List<String>, onBack: () -> Unit) {
                         LogoImage(ipo.logoUrl, ipo.name, 40.dp)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            ipo.name,
+                            Fmt.shortName(ipo.name),
                             style = MaterialTheme.typography.labelMedium,
                             textAlign = TextAlign.Center,
                             maxLines = 3,

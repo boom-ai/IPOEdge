@@ -1,5 +1,8 @@
 package com.boomai.ipoedge.ui.gmp
 
+import androidx.compose.material3.FilterChipDefaults
+import com.boomai.ipoedge.ui.components.SortMenu
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -61,7 +64,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GmpScreen(onOpenIpo: (String) -> Unit) {
+fun GmpScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
     val repo = LocalAppContainer.current.repository
     val ipos by repo.ipos.collectAsStateWithLifecycle(initialValue = emptyList())
     var type by rememberSaveable { mutableStateOf(TypeFilter.ALL) }
@@ -73,34 +76,21 @@ fun GmpScreen(onOpenIpo: (String) -> Unit) {
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
-                Text("GMP", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "Grey market premium. Unofficial, and can change quickly.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Row(
-                Modifier
-                    .horizontalScroll(rememberScrollState())
-                    .padding(start = 16.dp, end = 16.dp, top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                TypeFilter.entries.forEach { t ->
-                    FilterChip(selected = type == t, onClick = { type = t }, label = { Text(t.label) })
-                }
+            ScreenHeader("GMP", "Grey market premium. Unofficial, can change quickly.", onBack) {
+                SortMenu(GmpSort.entries, sort, { it.label }) { sort = it }
             }
             Row(
                 Modifier
                     .horizontalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Sort", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                GmpSort.entries.forEach { s ->
-                    FilterChip(selected = sort == s, onClick = { sort = s }, label = { Text(s.label) })
+                val chipColors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                TypeFilter.entries.forEach { t ->
+                    FilterChip(selected = type == t, onClick = { type = t }, label = { Text(t.label) }, colors = chipColors)
                 }
             }
             error?.let { InlineNotice("$it. Pull down to try again.") }
@@ -143,7 +133,7 @@ private fun GmpRow(ipo: IpoSummary, onClick: () -> Unit) {
                 LogoImage(ipo.logoUrl, ipo.name, 40.dp)
                 Spacer(Modifier.size(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(ipo.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(Fmt.shortName(ipo.name), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(4.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         TypeChip(IpoLogic.typeLabel(ipo.type))
@@ -168,30 +158,31 @@ private fun GmpRow(ipo: IpoSummary, onClick: () -> Unit) {
                 val profit = GmpLogic.profitPerLot(ipo)
                 StatBlock("Est. profit/lot", Fmt.rupeeSigned(profit), Modifier.weight(1.2f), signColor(profit))
             }
-            GmpLogic.quoteRange(ipo)?.let { range ->
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    "Sites quote $range",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
             val points = ipo.gmpTrend.mapNotNull { it.gmp }
-            if (ipo.gmpChange != null || ipo.gmpUpdatedAt != null) {
+            val change = ipo.gmpChange
+            val notes = listOfNotNull(
+                GmpLogic.quoteRange(ipo)?.let { "Sites quote $it" },
+                Fmt.parseInstant(ipo.gmpUpdatedAt)?.let { "as of ${Fmt.dateTimeIst(it)}" },
+            )
+            if (notes.isNotEmpty() || change != null) {
                 Spacer(Modifier.height(10.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    val change = ipo.gmpChange
-                    val text = when {
-                        change == null -> "GMP as of ${Fmt.dateTimeIst(Fmt.parseInstant(ipo.gmpUpdatedAt))}"
-                        change == 0.0 -> "No change since the previous day"
-                        else -> "${Fmt.rupeeSigned(change)} since the previous day"
+                    Column(Modifier.weight(1f)) {
+                        if (change != null) {
+                            Text(
+                                if (change == 0.0) "No change since the previous day" else "${Fmt.rupeeSigned(change)} since the previous day",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (change == 0.0) MaterialTheme.colorScheme.onSurfaceVariant else signColor(change),
+                            )
+                        }
+                        if (notes.isNotEmpty()) {
+                            Text(
+                                notes.joinToString(" · ").replaceFirstChar { it.uppercase() },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
-                    Text(
-                        text,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (change != null && change != 0.0) signColor(change) else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f),
-                    )
                     if (points.size >= 2) Sparkline(points, MaterialTheme.colorScheme.primary)
                 }
             }

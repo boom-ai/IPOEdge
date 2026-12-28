@@ -87,6 +87,10 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
         }
     }
 
+    val goBack: () -> Unit = {
+        if (!navController.popBackStack()) navController.navigate(Routes.IPOS) { launchSingleTop = true }
+    }
+
     val showBottomBar = TOP_LEVEL.any { item -> destination?.hierarchy?.any { it.route?.startsWith(item.route) == true } == true }
 
     Scaffold(
@@ -130,27 +134,27 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
             composable(Routes.CALENDAR) {
                 CalendarScreen(
                     onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") },
-                    onBack = { navController.popBackStack() },
+                    onBack = goBack,
                 )
             }
             composable(Routes.GMP) {
-                GmpScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+                GmpScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") }, onBack = goBack)
             }
             composable(Routes.HISTORY) {
-                HistoryScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") })
+                HistoryScreen(onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") }, onBack = goBack)
             }
             composable(
                 route = Routes.COMPARE_PATTERN,
                 arguments = listOf(navArgument("ids") { type = NavType.StringType }),
             ) { entry ->
                 val ids = entry.arguments?.getString("ids").orEmpty().split(",").filter { it.isNotBlank() }
-                CompareScreen(ids = ids, onBack = { navController.popBackStack() })
+                CompareScreen(ids = ids, onBack = goBack)
             }
             composable(
                 route = Routes.SUBSCRIPTION_PATTERN,
                 arguments = listOf(navArgument("id") { type = NavType.StringType }),
             ) { entry ->
-                SubscriptionScreen(ipoId = entry.arguments?.getString("id").orEmpty(), onBack = { navController.popBackStack() })
+                SubscriptionScreen(ipoId = entry.arguments?.getString("id").orEmpty(), onBack = goBack)
             }
             composable(
                 route = Routes.ALLOTMENT_PATTERN,
@@ -158,14 +162,15 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
             ) { entry ->
                 AllotmentScreen(
                     initialIpoId = entry.arguments?.getString("ipoId"),
+                    onBack = goBack,
                     onAddPan = { navController.navigate(Routes.PANS) { launchSingleTop = true } },
                 )
             }
-            composable(Routes.PANS) { PansScreen() }
+            composable(Routes.PANS) { PansScreen(onBack = goBack) }
             composable(Routes.WATCHLIST) {
                 WatchlistScreen(
                     onOpenIpo = { navController.navigate("${Routes.DETAIL}/${android.net.Uri.encode(it)}") },
-                    onBack = { navController.popBackStack() },
+                    onBack = goBack,
                 )
             }
             composable(
@@ -175,7 +180,7 @@ fun AppNav(openIpoId: String?, onOpenIpoHandled: () -> Unit) {
                 val id = entry.arguments?.getString("id").orEmpty()
                 DetailScreen(
                     ipoId = id,
-                    onBack = { navController.popBackStack() },
+                    onBack = goBack,
                     onOpenSubscription = { navController.navigate("${Routes.SUBSCRIPTION}/${android.net.Uri.encode(it)}") },
                     onCheckAllotment = { ipoId ->
                         navController.navigate("${Routes.ALLOTMENT}?ipoId=${android.net.Uri.encode(ipoId)}") {

@@ -11,9 +11,9 @@ object SubscriptionRows {
     val ORDER: List<Pair<String, String>> = listOf(
         "QIB" to "QIB",
         "QIB_EX_ANCHOR" to "QIB (ex-anchor)",
-        "NII" to "NII (HNI)",
-        "BNII" to "bNII (> ₹10L)",
-        "SNII" to "sNII (₹2–10L)",
+        "NII" to "HNI (NII)",
+        "BNII" to "bHNI (> ₹10L)",
+        "SNII" to "sHNI (₹2–10L)",
         "RETAIL" to "Retail",
         "EMPLOYEE" to "Employee",
         "SHAREHOLDER" to "Shareholder",
@@ -63,9 +63,9 @@ object SubscriptionRows {
 
     val DAY_SERIES: List<Series> = listOf(
         Series("QIB") { it.qib },
-        Series("NII") { it.nii },
-        Series("bNII") { it.bnii },
-        Series("sNII") { it.snii },
+        Series("HNI") { it.nii },
+        Series("bHNI") { it.bnii },
+        Series("sHNI") { it.snii },
         Series("Retail") { it.retail },
         Series("Employee") { it.employee },
         Series("Shareholder") { it.shareholder },

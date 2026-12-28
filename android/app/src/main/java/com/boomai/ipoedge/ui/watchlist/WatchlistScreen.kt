@@ -1,5 +1,6 @@
 package com.boomai.ipoedge.ui.watchlist
 
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,17 +40,7 @@ fun WatchlistScreen(onOpenIpo: (String) -> Unit, onBack: () -> Unit) {
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Row(Modifier.padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                Column {
-                    Text("Watchlist", style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        "You get alerts for starred IPOs: opening day, allotment and listing.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            ScreenHeader("Watchlist", "Alerts on opening, allotment and listing day", onBack)
             when {
                 state.loading -> LoadingView()
                 state.items.isEmpty() -> EmptyView("Nothing starred", "Tap the star on an IPO's page to track it here.")

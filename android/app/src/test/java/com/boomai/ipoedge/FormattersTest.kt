@@ -55,6 +55,21 @@ class FormattersTest {
         assertEquals("—", Fmt.percent(null))
     }
 
+    @Test fun compactForms() {
+        assertEquals("₹95–100", Fmt.priceBandShort(95.0, 100.0))
+        assertEquals("₹100", Fmt.priceBandShort(null, 100.0))
+        assertEquals("4.93 L", Fmt.countCompact(492800.0))
+        assertEquals("2.13 Cr", Fmt.countCompact(21315200.0))
+        assertEquals("4,800", Fmt.countCompact(4800.0))
+        assertEquals("—", Fmt.countCompact(null))
+        assertEquals("Oswal Cables", Fmt.shortName("Oswal Cables Limited"))
+        assertEquals("Limited Editions", Fmt.shortName("Limited Editions Ltd."))
+        assertEquals("Sep '26", Fmt.periodShort("30 Sep 2026"))
+        assertEquals("FY26", Fmt.periodShort("FY26"))
+        assertEquals("MUFG Intime", com.boomai.ipoedge.util.IpoLogic.registrarShort("MUFG Intime India Pvt.Ltd."))
+        assertEquals("Bigshare Services", com.boomai.ipoedge.util.IpoLogic.registrarShort("Bigshare Services Pvt.Ltd."))
+    }
+
     @Test fun priceBand() {
         assertEquals("₹95 – ₹100", Fmt.priceBand(95.0, 100.0))
         assertEquals("₹100", Fmt.priceBand(100.0, 100.0))

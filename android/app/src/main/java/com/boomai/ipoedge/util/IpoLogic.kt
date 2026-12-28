@@ -74,6 +74,21 @@ object IpoLogic {
         return null
     }
 
+    /** [keyDateLine] as label + value for a tile column: "Closes" / "30 Dec". */
+    fun keyDate(ipo: IpoSummary, today: LocalDate): Pair<String, String> {
+        val line = keyDateLine(ipo, today) ?: return "Date" to Fmt.DASH
+        val parts = line.split(" ", limit = 2)
+        return parts[0] to parts.getOrElse(1) { "" }.replaceFirstChar { it.uppercase() }
+    }
+
+    /** Short registrar name: "MUFG Intime India Pvt.Ltd." -> "MUFG Intime". */
+    fun registrarShort(name: String?): String {
+        if (name.isNullOrBlank()) return Fmt.DASH
+        val cut = name.replace(Regex("\\s*(India\\s*)?(Private|Pvt)\\.?\\s*(Limited|Ltd)\\.?\\s*$", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("\\s+(Limited|Ltd\\.?)\\s*$", RegexOption.IGNORE_CASE), "").trim()
+        return cut.ifEmpty { name }
+    }
+
     fun matchesQuery(ipo: IpoSummary, query: String): Boolean {
         val q = query.trim()
         if (q.isEmpty()) return true

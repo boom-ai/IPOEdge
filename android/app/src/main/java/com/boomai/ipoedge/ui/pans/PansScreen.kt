@@ -1,5 +1,6 @@
 package com.boomai.ipoedge.ui.pans
 
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -57,7 +58,7 @@ private sealed interface PanDialog {
 }
 
 @Composable
-fun PansScreen() {
+fun PansScreen(onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val vm: PansViewModel = viewModel(factory = vmFactory { PansViewModel(container.panVault) })
     val state by vm.state.collectAsStateWithLifecycle()
@@ -66,7 +67,7 @@ fun PansScreen() {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
-            if (state.status == VaultStatus.READY) {
+            if (state.status == VaultStatus.READY && state.pans.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = { dialog = PanDialog.Add },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
@@ -79,14 +80,7 @@ fun PansScreen() {
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp)) {
-                Text("My PANs", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "Stored encrypted on this phone only. Never sent to our servers, never logged.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            ScreenHeader("My PANs", "Encrypted on this phone. Sent only to registrars.", onBack)
             when {
                 state.status == VaultStatus.LOADING -> LoadingView()
                 state.status == VaultStatus.UNAVAILABLE -> EmptyView(

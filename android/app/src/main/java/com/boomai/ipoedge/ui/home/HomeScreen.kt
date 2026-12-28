@@ -1,5 +1,7 @@
 package com.boomai.ipoedge.ui.home
 
+import com.boomai.ipoedge.ui.components.SortMenu
+import com.boomai.ipoedge.ui.components.ScreenHeader
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
@@ -80,35 +82,13 @@ fun HomeScreen(
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("IPOs", style = MaterialTheme.typography.headlineSmall)
-                    val updated = state.lastUpdated
-                    Text(
-                        text = if (updated != null) "Updated ${Fmt.relativeAgo(updated, now)}" else if (state.refreshing) "Updating…" else "Not updated yet",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                var sortMenu by remember { mutableStateOf(false) }
-                Box {
-                    IconButton(onClick = { sortMenu = true }) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.Sort,
-                            contentDescription = "Sort",
-                            tint = if (state.sort != HomeSort.DEFAULT) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
-                        HomeSort.entries.forEach { opt ->
-                            DropdownMenuItem(
-                                text = { Text(opt.label) },
-                                leadingIcon = { if (opt == state.sort) Icon(Icons.Filled.Check, contentDescription = "Selected") },
-                                onClick = { vm.setSort(opt); sortMenu = false },
-                            )
-                        }
-                    }
-                }
+            val updated = state.lastUpdated
+            ScreenHeader(
+                title = "IPOs",
+                subtitle = if (updated != null) "Updated ${Fmt.relativeAgo(updated, now)}" else if (state.refreshing) "Updating…" else "Not updated yet",
+                onBack = null,
+            ) {
+                SortMenu(HomeSort.entries, state.sort, { it.label }, vm::setSort)
                 IconButton(onClick = onOpenCalendar) {
                     Icon(Icons.Filled.CalendarMonth, contentDescription = "Calendar", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -117,34 +97,12 @@ fun HomeScreen(
                 }
             }
 
-            if (state.hasAnyData) {
-                Row(
-                    Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    SummaryFilter.entries.forEach { f ->
-                        val n = state.summaryCounts[f] ?: 0
-                        FilterChip(
-                            selected = state.summaryFilter == f,
-                            onClick = { vm.toggleSummary(f) },
-                            label = { Text("${f.label} $n", maxLines = 1) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            ),
-                        )
-                    }
-                }
-            }
-
             OutlinedTextField(
                 value = state.query,
                 onValueChange = vm::setQuery,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
                 placeholder = { Text("Search IPOs") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
@@ -171,27 +129,39 @@ fun HomeScreen(
                     Tab(
                         selected = tab == state.tab && state.summaryFilter == null,
                         onClick = { vm.selectTab(tab) },
-                        text = { Text(if (state.hasAnyData) "${tab.label} $count" else tab.label, maxLines = 1) },
-                    )
+                    ) {
+                        // Own content instead of the text slot: its padding cut "Upcoming" and "Allotment" on 360dp phones.
+                        Column(Modifier.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(tab.label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                            Text(
+                                if (state.hasAnyData) count.toString() else "",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                 }
             }
 
             Row(
                 Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                val chipColors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
                 TypeFilter.entries.forEach { t ->
-                    FilterChip(
-                        selected = state.type == t,
-                        onClick = { vm.selectType(t) },
-                        label = { Text(t.label) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        ),
-                    )
+                    FilterChip(selected = state.type == t, onClick = { vm.selectType(t) }, label = { Text(t.label) }, colors = chipColors)
+                }
+                // Today's events, only when there are any ("Open now" is already the Open tab).
+                SummaryFilter.entries.filter { it != SummaryFilter.OPEN_NOW }.forEach { f ->
+                    val n = state.summaryCounts[f] ?: 0
+                    if (n > 0 || state.summaryFilter == f) {
+                        FilterChip(selected = state.summaryFilter == f, onClick = { vm.toggleSummary(f) }, label = { Text("${f.label} · $n", maxLines = 1) }, colors = chipColors)
+                    }
                 }
             }
 

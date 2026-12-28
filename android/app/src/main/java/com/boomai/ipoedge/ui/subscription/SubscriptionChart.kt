@@ -29,7 +29,7 @@ import com.boomai.ipoedge.ui.theme.extra
 import com.boomai.ipoedge.util.Fmt
 import com.boomai.ipoedge.util.SubscriptionRows
 
-private val CHART_LABELS = listOf("QIB", "NII", "Retail", "Total")
+private val CHART_LABELS = listOf("QIB", "HNI", "Retail", "Total")
 
 /** Grouped bars per day (QIB / NII / Retail / Total) on a Canvas. Null values draw no bar (never a zero bar). */
 @Composable

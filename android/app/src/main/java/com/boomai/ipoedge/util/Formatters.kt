@@ -125,6 +125,28 @@ object Fmt {
         return if (low == high) rupee(high) else "${rupee(low)} – ${rupee(high)}"
     }
 
+    /** Tighter band for tiles: "₹95–100". */
+    fun priceBandShort(low: Double?, high: Double?): String =
+        if (low.isUsable() && high.isUsable() && low != high) "${rupee(low)}–${number(high, 2, padDecimals = true)}" else priceBand(low, high)
+
+    /** Large counts for narrow tables: 95,000 / 4.93 L / 2.13 Cr. */
+    fun countCompact(v: Double?): String = when {
+        !v.isUsable() -> DASH
+        Math.abs(v!!) >= 1e7 -> "${number(v / 1e7, 2, padDecimals = true)} Cr"
+        Math.abs(v) >= 1e5 -> "${number(v / 1e5, 2, padDecimals = true)} L"
+        else -> count(v)
+    }
+
+    /** Company name without the legal suffix, for tight spaces: "Oswal Cables Limited" -> "Oswal Cables". */
+    fun shortName(name: String): String =
+        name.trim().replace(Regex("\\s+(private\\s+)?(limited|ltd\\.?)$", RegexOption.IGNORE_CASE), "").ifEmpty { name }
+
+    /** "30 Sep 2026" -> "Sep '26"; anything else is returned unchanged. */
+    fun periodShort(period: String?): String {
+        val m = Regex("(?:\\d{1,2}\\s+)?([A-Za-z]{3})[a-z]*\\s+\\d{2}(\\d{2})").matchEntire(period?.trim().orEmpty()) ?: return period?.ifBlank { null } ?: DASH
+        return "${m.groupValues[1]} '${m.groupValues[2]}"
+    }
+
     // ---------------------------------------------------------------- dates
 
     /** Parses "yyyy-MM-dd" (also tolerates a longer ISO string by using the first 10 chars). */
