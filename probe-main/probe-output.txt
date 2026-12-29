@@ -1,9 +1,9 @@
   [ALANKIT] list keys: CompanyCode,CompanyName,Category
-IPOEdge registrar probe  2026-12-28T15:07:24.753Z  PAN=(none)
+IPOEdge registrar probe  2026-12-29T12:57:40.300Z  PAN=(none)
 registrar  | list | issues | check | note                                                                                  
 -----------+------+--------+-------+---------------------------------------------------------------------------------------
 KFINTECH   | FAIL | 0      | -     | list: bundle URL served index.html instead of JS (CloudFront error fallback, HTTP 200)
-MUFG       | PASS | 3      | -     |                                                                                       
+MUFG       | PASS | 6      | -     |                                                                                       
 BIGSHARE   | FAIL | 0      | -     | list: ddlCompany not found on any mirror                                              
 MAASHITLA  | PASS | 3      | -     |                                                                                       
 SKYLINE    | PASS | 37     | -     |                                                                                       
