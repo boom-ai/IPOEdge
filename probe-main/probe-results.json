@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T12:10:01.341Z",
+  "at": "2026-12-31T12:39:04.012Z",
   "pan": null,
   "rows": [
     {
@@ -12,7 +12,7 @@
     {
       "registrar": "MUFG",
       "list": "PASS",
-      "issues": 6,
+      "issues": 5,
       "check": "-",
       "note": ""
     },

@@ -1,8 +1,8 @@
 GET https://beetal.in/investor-services/
 req-body: -
 status: 200
-resp-headers: {"cache-control":"no-store, no-cache, must-revalidate","connection":"keep-alive","content-encoding":"gzip","content-security-policy":"frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; upgrade-insecure-requests","content-type":"text/html; charset=UTF-8","date":"Wed, 30 Dec 2026 12:09:51 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","link":"<https://beetal.in/wp-json/>; rel=\"https://api.w.org/\", <https://beetal.in/wp-json/wp/v2/pages/3441>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://beetal.in/?p=3441>; rel=shortlink","permissions-policy":"private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server":"nginx","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"Accept-Encoding, Accept-Encoding","x-content-type-options":"nosniff","x-frame-options":"SAMEORIGIN"}
-length: 489654
+resp-headers: {"cache-control":"no-store, no-cache, must-revalidate","connection":"keep-alive","content-encoding":"gzip","content-security-policy":"frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https:; upgrade-insecure-requests","content-type":"text/html; charset=UTF-8","date":"Thu, 31 Dec 2026 12:38:54 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","link":"<https://beetal.in/wp-json/>; rel=\"https://api.w.org/\", <https://beetal.in/wp-json/wp/v2/pages/3441>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://beetal.in/?p=3441>; rel=shortlink","permissions-policy":"private-state-token-redemption=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\"), private-state-token-issuance=(self \"https://www.google.com\" \"https://www.gstatic.com\" \"https://recaptcha.net\" \"https://challenges.cloudflare.com\" \"https://hcaptcha.com\")","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","server":"nginx","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"Accept-Encoding, Accept-Encoding","x-content-type-options":"nosniff","x-frame-options":"SAMEORIGIN"}
+length: 489580
 -----
 <!DOCTYPE html>
 <html lang="en-US">
@@ -133,7 +133,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <link rel='stylesheet' id='tablepress-default-css' href='https://beetal.in/wp-content/tablepress-combined.min.css?ver=94' media='all' />
 <link rel='stylesheet' id='astra-child-theme-css-css' href='https://beetal.in/wp-content/themes/astra-child/style.css?ver=2.7' media='all' />
 <script id="jquery-core-js-extra">
-var ajax_object = {"ajax_url":"https://beetal.in/wp-admin/admin-ajax.php","nonce":"cda9611017"};
+var ajax_object = {"ajax_url":"https://beetal.in/wp-admin/admin-ajax.php","nonce":"691deda68e"};
 //# sourceURL=jquery-core-js-extra
 </script>
 <script id="jquery-core-js" src="https://beetal.in/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
@@ -902,7 +902,12 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
         <div class="d-flex flex-column text-start w-100 py-4 px-3 change-company-css">
             <p class="m-0 h4 fw-semibold">Recent Issues</p>
         </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="">
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="CAL">
+                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
+                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/12/CAL.png" alt="Comrade Appliances Limited." style="object-fit: contain;" />
+                </div> -->
+                COMRADE APPLIANCES LIMITED.            </div>
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="">
                 <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/11/dcmlogo.png" alt="DCM HYUNDAI LIMITED" style="object-fit: contain;" />
                 </div> -->
@@ -922,11 +927,6 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/08/unnamed.jpg" alt="Shankara Building Products Limited" style="object-fit: contain;" />
                 </div> -->
                 SHANKARA BUILDING PRODUCTS LIMITED            </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="STG">
-                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
-                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/04/stg.png" alt="SWITCHING TECHNOLOGIES GUNTHER LIMITED" style="object-fit: contain;" />
-                </div> -->
-                SWITCHING TECHNOLOGIES GUNTHER LIMITED            </div>
             </div>
         </div>
     </div>
@@ -988,7 +988,7 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
             <label for="company" class="form-label">Please Select Company:</label>
             <select name="offer_company" id="tab2_company_select_tab" class="form-select">
                 <option value="">----Select----</option>
-                <option value='' selected >DCM HYUNDAI LIMITED</option><option value='TUL'  >TUSALDAH LIMITED</option><option value='' selected >CUBICAL FINANCIAL SERVICES LIMITED</option><option value='SBPL'  >Shankara Building Products Limited</option><option value='STG'  >SWITCHING TECHNOLOGIES GUNTHER LIMITED</option><option value='GFL25'  >GRAND FOUNDRY LIMITED</option><option value='SIL'  >Suraj Industries Limited</option><option value='LWS'  >LWS Knitwear Limited</option><option value='OTL'  >Oriental Trimax Limited</option><option value='CLS'  >Chaman Lal Setia Exports Limited</option>                            </select>
+                <option value='CAL'  >Comrade Appliances Limited.</option><option value='' selected >DCM HYUNDAI LIMITED</option><option value='TUL'  >TUSALDAH LIMITED</option><option value='' selected >CUBICAL FINANCIAL SERVICES LIMITED</option><option value='SBPL'  >Shankara Building Products Limited</option><option value='STG'  >SWITCHING TECHNOLOGIES GUNTHER LIMITED</option><option value='GFL25'  >GRAND FOUNDRY LIMITED</option><option value='SIL'  >Suraj Industries Limited</option><option value='LWS'  >LWS Knitwear Limited</option><option value='OTL'  >Oriental Trimax Limited</option><option value='CLS'  >Chaman Lal Setia Exports Limited</option>                            </select>
         </div>
 
         <!-- <div class="radio-button-group">
@@ -1048,7 +1048,12 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
         <div class="d-flex flex-column text-start w-100 py-4 px-3 change-company-css">
             <p class="m-0 h4 fw-semibold">Recent Issues</p>
         </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="">
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="CAL">
+                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
+                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/12/CAL.png" alt="Comrade Appliances Limited." style="object-fit: contain;" />
+                </div> -->
+                COMRADE APPLIANCES LIMITED.            </div>
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="">
                 <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/11/dcmlogo.png" alt="DCM HYUNDAI LIMITED" style="object-fit: contain;" />
                 </div> -->
@@ -1068,11 +1073,6 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/08/unnamed.jpg" alt="Shankara Building Products Limited" style="object-fit: contain;" />
                 </div> -->
                 SHANKARA BUILDING PRODUCTS LIMITED            </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="STG">
-                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
-                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/04/stg.png" alt="SWITCHING TECHNOLOGIES GUNTHER LIMITED" style="object-fit: contain;" />
-                </div> -->
-                SWITCHING TECHNOLOGIES GUNTHER LIMITED            </div>
             </div>
         </div>
     </div>
@@ -1226,7 +1226,12 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
         <div class="d-flex flex-column text-start w-100 py-4 px-3 change-company-css">
             <p class="m-0 h4 fw-semibold">Recent Issues</p>
         </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="">
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="CAL">
+                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
+                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/12/CAL.png" alt="Comrade Appliances Limited." style="object-fit: contain;" />
+                </div> -->
+                COMRADE APPLIANCES LIMITED.            </div>
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="">
                 <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/11/dcmlogo.png" alt="DCM HYUNDAI LIMITED" style="object-fit: contain;" />
                 </div> -->
@@ -1246,11 +1251,6 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/08/unnamed.jpg" alt="Shankara Building Products Limited" style="object-fit: contain;" />
                 </div> -->
                 SHANKARA BUILDING PRODUCTS LIMITED            </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="STG">
-                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
-                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/04/stg.png" alt="SWITCHING TECHNOLOGIES GUNTHER LIMITED" style="object-fit: contain;" />
-                </div> -->
-                SWITCHING TECHNOLOGIES GUNTHER LIMITED            </div>
             </div>
             <!-- <div class="d-flex flex-column gap-2 w-100 pb-4 text-center text-md-start">
                 <div class="px-3 border-bottom">
@@ -1486,7 +1486,12 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
         <div class="d-flex flex-column text-start w-100 py-4 px-3 change-company-css">
             <p class="m-0 h4 fw-semibold">Recent Issues</p>
         </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="">
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="CAL">
+                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
+                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/12/CAL.png" alt="Comrade Appliances Limited." style="object-fit: contain;" />
+                </div> -->
+                COMRADE APPLIANCES LIMITED.            </div>
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="">
                 <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/11/dcmlogo.png" alt="DCM HYUNDAI LIMITED" style="object-fit: contain;" />
                 </div> -->
@@ -1506,11 +1511,6 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/08/unnamed.jpg" alt="Shankara Building Products Limited" style="object-fit: contain;" />
                 </div> -->
                 SHANKARA BUILDING PRODUCTS LIMITED            </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="STG">
-                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
-                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/04/stg.png" alt="SWITCHING TECHNOLOGIES GUNTHER LIMITED" style="object-fit: contain;" />
-                </div> -->
-                SWITCHING TECHNOLOGIES GUNTHER LIMITED            </div>
             </div>
             <!-- <div class="">
                 <div class="d-flex flex-column gap-2 pb-4">
@@ -1695,7 +1695,12 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
         <div class="d-flex flex-column text-start w-100 py-4 px-3 change-company-css">
             <p class="m-0 h4 fw-semibold">Recent Issues</p>
         </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="">
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="CAL">
+                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
+                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/12/CAL.png" alt="Comrade Appliances Limited." style="object-fit: contain;" />
+                </div> -->
+                COMRADE APPLIANCES LIMITED.            </div>
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="">
                 <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/11/dcmlogo.png" alt="DCM HYUNDAI LIMITED" style="object-fit: contain;" />
                 </div> -->
@@ -1715,11 +1720,6 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/08/unnamed.jpg" alt="Shankara Building Products Limited" style="object-fit: contain;" />
                 </div> -->
                 SHANKARA BUILDING PRODUCTS LIMITED            </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="STG">
-                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
-                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/04/stg.png" alt="SWITCHING TECHNOLOGIES GUNTHER LIMITED" style="object-fit: contain;" />
-                </div> -->
-                SWITCHING TECHNOLOGIES GUNTHER LIMITED            </div>
             </div>
             </div>
         
@@ -1939,7 +1939,12 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
         <div class="d-flex flex-column text-start w-100 py-4 px-3 change-company-css">
             <p class="m-0 h4 fw-semibold">Recent Issues</p>
         </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="">
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight first-child" data-company="CAL">
+                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
+                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/12/CAL.png" alt="Comrade Appliances Limited." style="object-fit: contain;" />
+                </div> -->
+                COMRADE APPLIANCES LIMITED.            </div>
+                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="">
                 <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/11/dcmlogo.png" alt="DCM HYUNDAI LIMITED" style="object-fit: contain;" />
                 </div> -->
@@ -1959,11 +1964,6 @@ class="post-3441 page type-page status-publish ast-article-single" id="post-3441
                     <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/08/unnamed.jpg" alt="Shankara Building Products Limited" style="object-fit: contain;" />
                 </div> -->
                 SHANKARA BUILDING PRODUCTS LIMITED            </div>
-                    <div class="d-flex align-items-center col-12 cursor-pointer py-3 px-3 text-decoration-none text-black border-muted fs-5 change-company-div change-company-css mycustomClassRight " data-company="STG">
-                <!-- <div class="d-flex align-items-center justify-content-center bg-white p-1 rounded-circle me-2 circle-50-css">
-                    <img decoding="async" src="https://beetal.in/wp-content/uploads/2026/04/stg.png" alt="SWITCHING TECHNOLOGIES GUNTHER LIMITED" style="object-fit: contain;" />
-                </div> -->
-                SWITCHING TECHNOLOGIES GUNTHER LIMITED            </div>
             </div>
         </div>
 
@@ -2451,7 +2451,7 @@ jQuery(document).ready(function($){ $(".searchable-select").select2(); });
 <script id="bootstrap-datepicker-js" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js?ver=1.1.2"></script>
 <script id="bsl-compat-folio-login-js" src="https://beetal.in/wp-content/plugins/beetal-secure-login/assets/js/compat-folio-login.js?ver=2.8.8"></script>
 <script id="csp-grievance-report-js-extra">
-var cspCompanyDocuments = {"quarterInfo":{"quarter":"Q3","fiscal_year_start":2026,"fiscal_year_label":"FY 2026-27","from_date":"2026-10-01","to_date":"2026-12-30","quarter_end_date":"2026-12-31","status":"current","today":"2026-12-30","display_range":"Oct 1, 2026 \u2013 Dec 30, 2026"},"quarters":{"Q1":{"label":"Q1 (Apr 1 \u2013 Jun 30)","from":"2026-04-01","to":"2026-06-30","status":"past"},"Q2":{"label":"Q2 (Jul 1 \u2013 Sep 30)","from":"2026-07-01","to":"2026-09-30","status":"past"},"Q3":{"label":"Q3 (Oct 1 \u2013 Dec 31)","from":"2026-10-01","to":"2026-12-31","status":"current"},"Q4":{"label":"Q4 (Jan 1 \u2013 Mar 31)","from":"2027-01-01","to":"2027-03-31","status":"future"}},"today":"2026-12-30","ajaxurl":"https://beetal.in/wp-admin/admin-ajax.php"};
+var cspCompanyDocuments = {"quarterInfo":{"quarter":"Q3","fiscal_year_start":2026,"fiscal_year_label":"FY 2026-27","from_date":"2026-10-01","to_date":"2026-12-31","quarter_end_date":"2026-12-31","status":"current","today":"2026-12-31","display_range":"Oct 1, 2026 \u2013 Dec 31, 2026"},"quarters":{"Q1":{"label":"Q1 (Apr 1 \u2013 Jun 30)","from":"2026-04-01","to":"2026-06-30","status":"past"},"Q2":{"label":"Q2 (Jul 1 \u2013 Sep 30)","from":"2026-07-01","to":"2026-09-30","status":"past"},"Q3":{"label":"Q3 (Oct 1 \u2013 Dec 31)","from":"2026-10-01","to":"2026-12-31","status":"current"},"Q4":{"label":"Q4 (Jan 1 \u2013 Mar 31)","from":"2027-01-01","to":"2027-03-31","status":"future"}},"today":"2026-12-31","ajaxurl":"https://beetal.in/wp-admin/admin-ajax.php"};
 //# sourceURL=csp-grievance-report-js-extra
 </script>
 <script id="csp-grievance-report-js" src="https://beetal.in/wp-content/plugins/custom-support-plugin/assets/generate_grievance_report.js?ver=1.1.3"></script>
