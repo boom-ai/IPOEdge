@@ -1,7 +1,7 @@
 GET https://www.mdpl.in/
 req-body: -
 status: 200
-resp-headers: {"cache-control":"no-store, no-cache, must-revalidate","connection":"Upgrade, Keep-Alive","content-encoding":"gzip","content-length":"16401","content-type":"text/html; charset=UTF-8","date":"Thu, 31 Dec 2026 12:38:59 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","keep-alive":"timeout=5, max=75","pragma":"no-cache","server":"Apache","upgrade":"h2c","vary":"Accept-Encoding"}
+resp-headers: {"cache-control":"no-store, no-cache, must-revalidate","connection":"Upgrade, Keep-Alive","content-encoding":"gzip","content-length":"16400","content-type":"text/html; charset=UTF-8","date":"Fri, 01 Jan 2027 13:05:44 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","keep-alive":"timeout=5, max=75","pragma":"no-cache","server":"Apache","upgrade":"h2c","vary":"Accept-Encoding"}
 length: 95129
 -----
 
@@ -22453,7 +22453,7 @@ Issue Closes on - Monday, September 09, 2024
 
 
 
-        <p style="text-align:center">Copyright @ 2026 | All Rights Reserved | Proudly crafted by <a href="https://notebrains.com/" target="_blank">Notebrains</a></p>
+        <p style="text-align:center">Copyright @ 2027 | All Rights Reserved | Proudly crafted by <a href="https://notebrains.com/" target="_blank">Notebrains</a></p>
 
 
 

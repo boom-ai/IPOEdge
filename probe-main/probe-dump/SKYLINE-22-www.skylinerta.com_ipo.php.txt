@@ -1,15 +1,15 @@
 GET https://www.skylinerta.com/ipo.php
 req-body: -
 status: 200
-resp-headers: {"alt-svc":"h3=\":443\"; ma=86400","cache-control":"no-store, no-cache, must-revalidate","cf-cache-status":"DYNAMIC","cf-ray":"a72957993b25e178-ORD","connection":"keep-alive","content-encoding":"br","content-security-policy":"default-src 'self'; script-src 'self' 'nonce-YAB3oDNMvRUit094unO5FQ==' https://www.google.com https://www.gstatic.com https://code.jquery.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://oss.maxcdn.com https://ajax.googleapis.com; script-src-attr 'none'; style-src 'self' 'nonce-YAB3oDNMvRUit094unO5FQ==' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://recaptcha.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'","content-type":"text/html; charset=UTF-8","date":"Thu, 31 Dec 2026 12:38:36 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","permissions-policy":"geolocation=(), camera=(), microphone=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Pqr%2BsQLV061rG50uZIP1QjeEGfoYvoG6au%2Fu1qSveFM6jFK%2BbLuytRQ7I9qbEwXqvG0ZMZ3wqH4ne6cpYQDvPckLZBPUlrmEXRA%2BQR8CNszEonqoJiZWIl%2Fr2lDuImITSXi25ho%3D\"}]}","server":"cloudflare","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"accept-encoding","x-content-type-options":"nosniff, nosniff","x-frame-options":"DENY, SAMEORIGIN","x-xss-protection":"1; mode=block"}
+resp-headers: {"alt-svc":"h3=\":443\"; ma=86400","cache-control":"no-store, no-cache, must-revalidate","cf-cache-status":"DYNAMIC","cf-ray":"a731bc3b2cb99989-SEA","connection":"keep-alive","content-encoding":"br","content-security-policy":"default-src 'self'; script-src 'self' 'nonce-uzyxlefMBKXMU8DAfsNzqg==' https://www.google.com https://www.gstatic.com https://code.jquery.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://oss.maxcdn.com https://ajax.googleapis.com; script-src-attr 'none'; style-src 'self' 'nonce-uzyxlefMBKXMU8DAfsNzqg==' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://recaptcha.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'","content-type":"text/html; charset=UTF-8","date":"Fri, 01 Jan 2027 13:05:23 GMT","expires":"Thu, 19 Nov 1981 08:52:00 GMT","nel":"{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}","permissions-policy":"geolocation=(), camera=(), microphone=()","pragma":"no-cache","referrer-policy":"strict-origin-when-cross-origin","report-to":"{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=npwdgek4MrA01VA6q8XUGVG6JxwI6Q%2BeNVHNCnjt6uCGwcA8jbJ03hSRTgk1735eNuwFmM6Cuo8RoaaJEqPgDh6GNS6H3XOBL4m3Ihft5T3yGiXJ45HrGva0vcePy1ls%2FEW5gLA%3D\"}]}","server":"cloudflare","strict-transport-security":"max-age=31536000","transfer-encoding":"chunked","vary":"accept-encoding","x-content-type-options":"nosniff, nosniff","x-frame-options":"DENY, SAMEORIGIN","x-xss-protection":"1; mode=block"}
 length: 101039
 -----
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<script nonce="YAB3oDNMvRUit094unO5FQ==" src="/js/csp-events.js" defer></script><meta charset="UTF-8">
+<script nonce="uzyxlefMBKXMU8DAfsNzqg==" src="/js/csp-events.js" defer></script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IPO Information | Skyline Financial Services Pvt Ltd</title>
-<style nonce="YAB3oDNMvRUit094unO5FQ==">
+<style nonce="uzyxlefMBKXMU8DAfsNzqg==">
 html {font-size: 16px;}
 
 /* global */
@@ -193,7 +193,7 @@ position: relative;  -webkit-box-sizing: border-box;  -moz-box-sizing: border-bo
 
 
 
-<script nonce="YAB3oDNMvRUit094unO5FQ==" type="text/javascript">
+<script nonce="uzyxlefMBKXMU8DAfsNzqg==" type="text/javascript">
 function autocompany(selVal)
 {
 	if (selVal.value !== "" && selVal.value !== 0) {
@@ -374,8 +374,8 @@ function displayapplication(disval)
                     <path
                         d="M13.3333 2.6665H2.66659C1.93021 2.6665 1.33325 3.26346 1.33325 3.99984V11.9998C1.33325 12.7362 1.93021 13.3332 2.66659 13.3332H13.3333C14.0696 13.3332 14.6666 12.7362 14.6666 11.9998V3.99984C14.6666 3.26346 14.0696 2.6665 13.3333 2.6665Z"
                         stroke="#1D1D1D" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" />
-                </svg> <a href="/cdn-cgi/l/email-protection#e382878e8a8da390889a8f8a8d86919782cd808c8e">
-                    <span class="__cf_email__" data-cfemail="0c6d686165624c7f6775606562697e786d226f6361">[email&#160;protected]</span></a></p>
+                </svg> <a href="/cdn-cgi/l/email-protection#8aebeee7e3e4caf9e1f3e6e3e4eff8feeba4e9e5e7">
+                    <span class="__cf_email__" data-cfemail="89e8ede4e0e7c9fae2f0e5e0e7ecfbfde8a7eae6e4">[email&#160;protected]</span></a></p>
             <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M6 4.66699H7.33333V8.00033H10.6667V9.33366H6V4.66699Z" fill="black" />
                     <path fill-rule="evenodd" clip-rule="evenodd"
@@ -395,7 +395,7 @@ function displayapplication(disval)
 <div class="fullwidth copyright">
 	<div class="container">
 		<div class="copyright_inner">
-			<div class="left_content"><span> &copy; 2026 www.skylinerta.com All Right Reserved</span>
+			<div class="left_content"><span> &copy; 2027 www.skylinerta.com All Right Reserved</span>
 			</div>
 			<div class="right_content">
 				<a href="https://www.indiainternets.com/" target="_blank">
@@ -409,7 +409,7 @@ function displayapplication(disval)
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
 
-<script nonce="YAB3oDNMvRUit094unO5FQ==" type="text/javascript">
+<script nonce="uzyxlefMBKXMU8DAfsNzqg==" type="text/javascript">
     const buttons = document.querySelectorAll('.font-btn');
     let baseSize = 16; // default font size
     let step = 2; // step size
@@ -436,7 +436,7 @@ function displayapplication(disval)
     });
 </script>
 
-<script nonce="YAB3oDNMvRUit094unO5FQ==">
+<script nonce="uzyxlefMBKXMU8DAfsNzqg==">
 document.getElementById("mobileMenuBtn").addEventListener("click", function () {
     document.getElementById("mainMenu").classList.toggle("show");
 });
