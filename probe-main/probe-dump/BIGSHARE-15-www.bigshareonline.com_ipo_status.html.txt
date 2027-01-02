@@ -1,7 +1,7 @@
 GET https://www.bigshareonline.com/ipo_status.html
 req-body: -
 status: 403
-resp-headers: {"connection":"keep-alive","content-length":"520","content-type":"text/html","date":"Fri, 01 Jan 2027 13:05:13 GMT","server":"awselb/2.0"}
+resp-headers: {"connection":"keep-alive","content-length":"520","content-type":"text/html","date":"Sat, 02 Jan 2027 11:42:00 GMT","server":"awselb/2.0"}
 length: 520
 -----
 <html>
